@@ -240,6 +240,52 @@ Notes:
 **Match rate vs. human answer key:** not applicable — none supplied. Calibrate
 against one before these numbers are used to invoice.
 
+### 2026-08-06 — Ashcroft & Weksler re-verification (no new measurement)
+
+Both source PDFs were supplied again after the original runs. Rather than
+re-running blind, the committed specs were replayed against the actual files and
+the geometry re-derived independently. **No number changed.** Two notes did.
+
+**Reproducibility:** both measurement CSVs came out **byte-identical** to the
+committed versions (`diff` clean) — same engine, same spec, same file, same
+digits. Ashcroft 3.764 / Weksler 0.236 over folios 757–760; Weksler 2.236 /
+Ashcroft 0.764 over 755, 756, 759.
+
+**Folio 759 identity re-confirmed.** `Ashcroft.pdf` p3 and
+`Ashcroft_Weksler.pdf` p3 hash identically over text + drawing geometry
+(`2472a7e9e7c0b7b7`), and the two runs' overlay PNGs for that page are
+md5-identical (`6d7869de…`). The page renders and measures the same in both runs.
+
+**Every claimed boundary independently confirmed.** All separator rules cited in
+the committed specs are present in the page art to within 0.1 pt: 262.19 (757);
+258.08 / 508.72 (758); 325.59 / 581.59 (759); none on 760; 351.77 / 574.75 (755);
+340.98 / 579.73 (756).
+
+**Overlays now exist and have been checked.** The originals were gitignored, so
+no overlay image survived the original runs — the numbers had no audit trail in
+this environment until now. All 7 were regenerated and visually inspected; every
+boundary lands in whitespace, none cuts a table, logo or photo.
+
+**Two note corrections, both on folio 759, neither affecting a number:**
+
+1. The Ashcroft spec gave the two-column tier's marks as "y=356.0 and y=358.2".
+   The correct origins are **x=36.0 y=356.2** (left column) and **x=305.2 y=356.0**
+   (right column); 358.2/358.5 are the *second path rects* of those same two
+   marks, not separate marks. Each Ashcroft mark is drawn as two brand-fill rects.
+2. The Weksler spec said folio 759 carries "two Ashcroft marks". It carries
+   **three** — the right-column mark at x=305.2 was missed. The Ashcroft run's own
+   count of three was right, so the two specs disagreed about the same page.
+
+**New fingerprint recorded.** Ashcroft's brand fill is `0.0, 0.542, 0.764`;
+Weksler's is `0.0, 0.441, 0.674`. They are close blues, and on the shared page
+both are present — this pair is what separates them. Now stored in `brand_fills`
+in both specs so it is a lookup rather than a rediscovery.
+
+**What this run does not establish:** it is a reproducibility and self-consistency
+check, not a validation against ground truth. Both runs could be identically
+wrong about a business convention (area vs. slot, the Weksler roll-up). A human
+answer key is still owed before invoicing.
+
 ### Pending
 
 Badger Meter — not yet run. Three suppliers are now known to hold billable space

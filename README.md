@@ -95,8 +95,8 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 
 | Supplier | Source extract | Folios | Result |
 |---|---|---|---|
-| Ashcroft | `Ashcroft.pdf` | 757–760 | **3.764** pages, 0 flags — done |
-| Weksler | `Ashcroft_Weksler.pdf` | 755, 756, 759 | **2.236** pages, 0 flags — done |
+| Ashcroft | `Ashcroft.pdf` | 757–760 | **3.764** pages, 0 flags — done, re-verified |
+| Weksler | `Ashcroft_Weksler.pdf` | 755, 756, 759 | **2.236** pages, 0 flags — done, re-verified |
 | API Heat Transfer | `API_Heat_Transfer_...pdf` | 670, 671, 673, 674 | **3.092** pages, 0 flags — done |
 | Badger Meter | `Badger_Meter_Blancett.pdf` | 665 | not yet run |
 | Anchor Wiping Cloth Co. | `Anchor_Wiping_Cloth_Co.pdf` | 184 | **0.545** pages, 0 flags — done |

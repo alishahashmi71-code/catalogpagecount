@@ -7,8 +7,8 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 
 | Brand (as logo'd on the page) | Bills to | Basis | Status |
 |---|---|---|---|
-| Ashcroft | Ashcroft | Own logo | Confirmed from page art |
-| Weksler | Weksler | Own logo | **Roll-up unresolved** — see below |
+| Ashcroft | Ashcroft | Own logo — vector, brand fill `0.0, 0.542, 0.764`, two rects per mark | Confirmed from page art (folios 757–760) |
+| Weksler | Weksler | Own logo — vector, brand fill `0.0, 0.441, 0.674` | **Roll-up unresolved** — see below |
 | Thermal Transfer Products (TTP) | API Heat Transfer | Logo lockup reads "AN **API** HEAT TRANSFER COMPANY" — vector art | Confirmed from page art (folios 670, 671, 673, 674) |
 | Warren Electric Heating Technologies | Warren Electric | Own logo — **raster** image, no API lockup | **Roll-up unresolved** — see below |
 | Blancett | Badger Meter | Badger Meter industrial flow brand | Confirmed by extract naming (`Badger_Meter_Blancett.pdf`) |
@@ -68,6 +68,18 @@ Re-derive per edition; these are the values confirmed for the pages measured her
 Osborn and Blancett marks on these pages return nothing from
 `get_image_info()`. Always run the `get_drawings()` fill-cluster scan before
 concluding a page is single-supplier.
+
+**Count marks by clustering, not by counting rects.** An Ashcroft mark is drawn as
+*two* brand-fill rects roughly 2 pt apart in y, so a raw rect count doubles the
+logo count and the second rect's y looks like a separate mark sitting 2 pt below a
+real one. This is what produced the two wrong folio-759 notes corrected on
+2026-08-06. Group rects into marks (same x within ~20 pt, same y within ~8 pt)
+before reporting positions.
+
+**Ashcroft and Weksler blues are close but distinct** — `0.0, 0.542, 0.764` vs
+`0.0, 0.441, 0.674`. On folio 759, where both appear, this pair is the whole basis
+for telling the two suppliers apart. Both values are stored in `brand_fills` in
+each run's `regions.json`.
 
 **But not always — run both scans on every page.** On folio 184 the Anchor "A+"
 mark is a genuine raster image while the three Osborn wordmarks on the same page
