@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "catalog": "Applied Industrial Technologies master catalog - 5 supplier extracts",
+    "page_size_pt": [603, 783],
+    "header_h": 45.0,
+    "footer_y": 746.9,
+    "basis": "Boundaries are the layout's own full-width separator rules and the printed column divider at x=299.3 on folio 665. Regions run full-bleed to the page edges so margin whitespace is attributed rather than left unaccounted."
+  },
+  "regions": [
+    {"page": 1, "supplier": "Anchor Wiping Cloth", "section": "Rags & Wiping Cloths",
+     "rect": [0, 45.0, 603, 427.7], "billable": true,
+     "note": "Logo raster [40.5,54.0,90.4,104.4]; ends at separator rule y=427.7"},
+    {"page": 1, "supplier": "Osborn", "section": "PRO Floor Broom / Floor Brush Brace / Metal Handle with Threads",
+     "rect": [0, 427.7, 603, 746.9], "billable": true,
+     "note": "Three Osborn sections across a two-column tier; single supplier so the tier is one region"},
+
+    {"page": 2, "supplier": "Lake Monitors", "section": "Flow Rate Transmitter",
+     "rect": [0, 45.0, 299.3, 332.8], "billable": true,
+     "note": "Left column; printed column divider at x=299.3; ends at left-column rule y=332.8"},
+    {"page": 2, "supplier": "Blancett", "section": "Model 1100 Turbine Flow Meter",
+     "rect": [0, 332.8, 299.3, 618.0], "billable": true,
+     "note": "Left column, below rule y=332.8, down to the house Technical Training box"},
+    {"page": 2, "supplier": "Blancett", "section": "Model 1100 Repair Kit / B2900 Flow Monitor",
+     "rect": [299.3, 45.0, 603, 618.0], "billable": true,
+     "note": "Right column; both sections Blancett so the column is one region"},
+    {"page": 2, "supplier": "Applied (house)", "section": "Technical Training / MaintenancePRO promo",
+     "rect": [0, 618.0, 603, 746.9], "billable": false,
+     "note": "House promo box [36.5,618.0,562.0,738.1]; excluded, not redistributed"},
+
+    {"page": 3, "supplier": "Warren Electric", "section": "\"HL\" Series Electric Immersion Tank Heater",
+     "rect": [0, 45.0, 603, 347.7], "billable": true,
+     "note": "Warren Electric Heating Technologies logo [39.5,53.0,157.2,76.8]; NOT an API Heat Transfer mark"},
+    {"page": 3, "supplier": "Thermal Transfer Products", "section": "RM Series Air Cooled Rear Mount / BOL Series Air Over Oil Cooler",
+     "rect": [0, 347.7, 603, 746.9], "billable": true,
+     "note": "Two TTP sections (rule y=545.4 between them); same supplier so merged"},
+
+    {"page": 4, "supplier": "Thermal Transfer Products", "section": "AOC Series / Brazed Plate Heat Exchanger / Water Cooled Cool Loop",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Full page, three TTP sections"},
+
+    {"page": 5, "supplier": "Thermal Transfer Products", "section": "Electronic Temperature Control / Air Cooled Cool Loop / EKS Series",
+     "rect": [0, 45.0, 603, 660.9], "billable": true,
+     "note": "Three TTP sections; ends at the top of the house box"},
+    {"page": 5, "supplier": "Applied (house)", "section": "\"Not Finding What You Need?\" callout",
+     "rect": [0, 660.9, 603, 746.9], "billable": false,
+     "note": "House box [36.5,660.9,562.0,737.5]; excluded, not redistributed"},
+
+    {"page": 6, "supplier": "Thermal Transfer Products", "section": "SB Series Water Over Oil Cooler / Modulating Water Valve / Bulb Well",
+     "rect": [0, 45.0, 603, 498.3], "billable": true,
+     "note": "Three TTP sections; ends at separator rule y=498.3"},
+    {"page": 6, "supplier": "Parker", "section": "Bladder Accumulator",
+     "rect": [0, 498.3, 603, 746.9], "billable": true,
+     "note": "Parker logo is vector fill [40.5,506.4,106.2,531.6], below rule y=498.3; heading at y=512.3"},
+
+    {"page": 7, "supplier": "Weksler", "section": "SS Cased Liquid Filled Pressure Gauge / Vacuum Gauge / U-Clamp Kit",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Full page, three Weksler sections"},
+
+    {"page": 8, "supplier": "Weksler", "section": "Steel Cased Dry Pressure Gauge / Pressure Gauge EA14 / Steel Cased Dry Vacuum Gauge",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Full page, three Weksler sections"},
+
+    {"page": 9, "supplier": "Ashcroft", "section": "Series 1490 Low Pressure Diaphragm Gauge / Duralife Pressure Gauge",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Full page, two Ashcroft sections"},
+
+    {"page": 10, "supplier": "Ashcroft", "section": "Type 1008AL / Type 1008SL / Type 1279 Duragauge",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Full page, three Ashcroft sections"},
+
+    {"page": 11, "supplier": "Ashcroft", "section": "Series EI Bi-metal Thermometer / Panel Mounting Kit / B-Series Type 400 Pressure Switch",
+     "rect": [0, 45.0, 603, 581.6], "billable": true,
+     "note": "Full-width tier plus a two-column tier, both Ashcroft; ends at rule y=581.6"},
+    {"page": 11, "supplier": "Weksler", "section": "Pressure Snubber",
+     "rect": [0, 581.6, 603, 746.9], "billable": true,
+     "note": "Weksler logo below rule y=581.6. Folio 759 appears in BOTH Ashcroft.pdf and Ashcroft_Weksler.pdf (byte-identical) - measured once"},
+
+    {"page": 12, "supplier": "Ashcroft", "section": "E2G Pressure Transducer",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Full page, single Ashcroft section in a four-quadrant table layout"}
+  ]
+}

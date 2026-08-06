@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Turn a measurement CSV into a supplier space billing workbook (.xlsx).
+
+    python3 catalog_billing_workbook.py <measure.csv> <pages> <out.xlsx> [ad_pages] [note]
+
+<pages> maps each measured PDF page to the number PRINTED on it:
+  * an integer offset for a contiguous run (printed = pdf page + offset), or
+  * a path to a folio-map JSON for a non-contiguous extract: {"1": 272, "2": 278}
+
+Supplier extracts pull scattered pages, so the folio map is the common case.
+Unmapped pages are labelled "~N?" rather than silently mislabelled.
+
+<ad_pages>  comma-separated PRINTED page numbers to report separately rather
+            than fold into the main total (full-page third-party ads / promos).
+<note>      provenance stamp (engine + version, catalog, flag count).
+
+Every sheet is stamped DRAFT - FOR FINANCE REVIEW - NOT FOR INVOICING. That is
+unconditional: this tool does not finalize supplier charges.
+"""
+
+import csv
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mini_xlsx import Style, Workbook  # noqa: E402
+
+DRAFT_STAMP = "DRAFT - FOR FINANCE REVIEW - NOT FOR INVOICING"
+
+# Brand-as-logo'd  ->  the billing entity it rolls up to.
+# Extend as new brand families are confirmed; see references/supplier-registry.md.
+MAP = {
+    "Thermal Transfer Products": "API Heat Transfer",
+    "Blancett": "Badger Meter",
+    "Lake Monitors": "Badger Meter",
+    "Anchor Wiping Cloth": "Anchor Wiping Cloth Co.",
+    "Osborn": "Osborn",
+    "Ashcroft": "Ashcroft",
+    "Weksler": "Weksler",
+    "Warren Electric": "Warren Electric",
+    "Parker": "Parker Hannifin",
+}
+
+# Entity groupings that are SUSPECTED but not confirmed by the catalog art.
+# Reported as an clearly-labelled extra subtotal, never folded into the main total.
+PENDING_FAMILIES = {
+    "Ashcroft / Weksler (if Weksler rolls up to Ashcroft)": ["Ashcroft", "Weksler"],
+    "API Heat Transfer / Warren Electric (if Warren Electric rolls up to API)":
+        ["API Heat Transfer", "Warren Electric"],
+}
+
+HDR = Style(bold=True, bg="1F3864", color="FFFFFF", size=11)
+SUB = Style(bold=True, bg="D9E1F2")
+TOTAL = Style(bold=True, bg="FFF2CC")
+DRAFTS = Style(bold=True, color="C00000", size=12)
+NOTE = Style(italic=True, size=9, color="595959")
+NUM3 = Style(fmt="0.000")
+NUM3B = Style(bold=True, fmt="0.000")
+PCT = Style(fmt="0.0%")
+HOUSE = Style(italic=True, color="7F7F7F")
+
+
+def load_folio(spec):
+    """Return a function mapping a 1-based PDF page number to its printed folio."""
+    try:
+        off = int(spec)
+        return lambda p: p + off
+    except (ValueError, TypeError):
+        pass
+    with open(spec) as fh:
+        raw = json.load(fh)
+    table = {int(k): v for k, v in raw.items()}
+    return lambda p: table.get(p)
+
+
+def stamp(sheet, note, ncols=1):
+    sheet.row([DRAFT_STAMP], style=DRAFTS)
+    if note:
+        sheet.row([note], style=NOTE)
+    sheet.blank()
+
+
+def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note=""):
+    folio_of = load_folio(pages_spec)
+    ads = {int(p.strip()) for p in ad_pages.split(",") if p.strip()} if ad_pages else set()
+
+    rows = []
+    with open(csv_path) as fh:
+        for r in csv.DictReader(fh):
+            pno = int(r["page"])
+            f = folio_of(pno)
+            rows.append({
+                "pdf_page": pno,
+                "folio": f if f is not None else f"~{pno}?",
+                "folio_sort": f if f is not None else 10 ** 6 + pno,
+                "brand": r["supplier"],
+                "entity": MAP.get(r["supplier"], r["supplier"]),
+                "sq_pts": float(r["sq_pts"]),
+                "pct_content": float(r["pct_of_content_page"]),
+                "pct_billable": float(r["pct_of_billable"]),
+                "billable": r["billable"] == "yes",
+                "coords": r["region_coordinates"],
+                "section": r.get("section", ""),
+                "note": r.get("note", ""),
+            })
+    rows.sort(key=lambda r: (r["folio_sort"], r["coords"]))
+
+    wb = Workbook()
+
+    # ---------------- Sheet 1: Page Counts --------------------------------
+    sh = wb.add_sheet("Page Counts")
+    sh.set_widths([46, 14, 62, 14])
+    stamp(sh, note)
+    sh.row(["Supplier (billing entity)", "Total pages", "Per-page detail (printed page: share)",
+            "Ad pages"], style=HDR)
+    sh.freeze(row=len(sh.rows))
+
+    ent = {}
+    for r in rows:
+        if not r["billable"]:
+            continue
+        d = ent.setdefault(r["entity"], {"total": 0.0, "ad": 0.0, "pages": {}})
+        bucket = "ad" if r["folio"] in ads else "total"
+        d[bucket] += r["pct_content"]
+        d["pages"][r["folio"]] = d["pages"].get(r["folio"], 0.0) + r["pct_content"]
+
+    for name in sorted(ent, key=lambda k: -ent[k]["total"]):
+        d = ent[name]
+        detail = ", ".join(f"{p}: {v:.3f}" for p, v in sorted(
+            d["pages"].items(), key=lambda kv: (isinstance(kv[0], str), kv[0])))
+        sh.row([name, round(d["total"], 3), detail, round(d["ad"], 3) or ""],
+               styles=[None, NUM3, None, NUM3])
+
+    sh.blank()
+    sh.row(["GRAND TOTAL (billable)", round(sum(d["total"] for d in ent.values()), 3), "",
+            round(sum(d["ad"] for d in ent.values()), 3) or ""],
+           styles=[TOTAL, NUM3B, TOTAL, NUM3B])
+
+    house = [r for r in rows if not r["billable"]]
+    if house:
+        sh.blank()
+        sh.row(["House / excluded content (not billed, not redistributed)"], style=SUB)
+        for r in house:
+            sh.row([f"  {r['brand']} - {r['section']}".rstrip(" -"),
+                    round(r["pct_content"], 3), f"printed page {r['folio']}", ""],
+                   styles=[HOUSE, NUM3, HOUSE, None])
+        sh.row(["  Subtotal house / excluded", round(sum(r["pct_content"] for r in house), 3), "", ""],
+               styles=[SUB, NUM3B, SUB, SUB])
+
+    pend = []
+    for label, members in PENDING_FAMILIES.items():
+        present = [m for m in members if m in ent]
+        if len(present) > 1:
+            pend.append((label, sum(ent[m]["total"] for m in present)))
+    if pend:
+        sh.blank()
+        sh.row(["Family subtotals PENDING CONFIRMATION (informational - not added to the total above)"],
+               style=SUB)
+        for label, v in pend:
+            sh.row([f"  {label}", round(v, 3), "", ""], styles=[HOUSE, NUM3, None, None])
+
+    sh.blank()
+    sh.row(["Unit: decimal pages. 1.000 = one full printed page (content area, "
+            "header/footer excluded)."], style=NOTE)
+    sh.row(["Measured from exact PDF coordinate geometry - not OCR, not keyword matching."],
+           style=NOTE)
+
+    # ---------------- Sheet 2: Per-page detail ----------------------------
+    sh2 = wb.add_sheet("Per-page detail")
+    sh2.set_widths([12, 10, 30, 30, 46, 12, 12, 11])
+    stamp(sh2, note)
+    sh2.row(["Printed page", "PDF page", "Brand (as logo'd)", "Bills to (entity)", "Section",
+             "Share of page", "% of billable", "Billable"], style=HDR)
+    sh2.freeze(row=len(sh2.rows))
+    for r in rows:
+        st = None if r["billable"] else HOUSE
+        sh2.row([r["folio"], r["pdf_page"], r["brand"], r["entity"], r["section"],
+                 round(r["pct_content"], 3), round(r["pct_billable"], 4) if r["billable"] else "",
+                 "yes" if r["billable"] else "no (house)"],
+                styles=[st, st, st, st, st, NUM3, PCT, st])
+
+    # ---------------- Sheet 3: Measurements -------------------------------
+    sh3 = wb.add_sheet("Measurements")
+    sh3.set_widths([12, 10, 30, 13, 15, 15, 11, 34, 44])
+    stamp(sh3, note)
+    sh3.row(["Printed page", "PDF page", "Supplier", "Area (sq pt)", "% of content page",
+             "% of billable", "Billable", "Region rect [x0,y0,x1,y1] pt", "Note"], style=HDR)
+    sh3.freeze(row=len(sh3.rows))
+    for r in rows:
+        sh3.row([r["folio"], r["pdf_page"], r["brand"], round(r["sq_pts"], 1),
+                 round(r["pct_content"], 6), round(r["pct_billable"], 6),
+                 "yes" if r["billable"] else "no", r["coords"], r["note"]],
+                styles=[None, None, None, None, NUM3, NUM3, None, None, NOTE])
+
+    wb.save(out_xlsx)
+    print(f"Wrote {out_xlsx}")
+    print(f"  {len(ent)} billing entities, {len(rows)} measured regions")
+    for name in sorted(ent, key=lambda k: -ent[k]["total"]):
+        print(f"    {name:<28} {ent[name]['total']:6.3f}")
+    print(f"    {'GRAND TOTAL':<28} {sum(d['total'] for d in ent.values()):6.3f}")
+    return out_xlsx
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 4:
+        print(__doc__)
+        sys.exit(2)
+    build(sys.argv[1], sys.argv[2], sys.argv[3],
+          sys.argv[4] if len(sys.argv) > 4 else None,
+          sys.argv[5] if len(sys.argv) > 5 else "")

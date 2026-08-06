@@ -1,0 +1,7 @@
+# Catalog content stays with its owner - never commit source PDFs or rendered
+# catalog pages (including audit overlays, which are renderings of real pages).
+*.pdf
+work/pages/
+work/overlays/
+__pycache__/
+*.pyc
