@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "supplier": "Anchor Wiping Cloth Co.",
+    "source_pdf": "Anchor_Wiping_Cloth_Co.pdf",
+    "catalog": "Applied Industrial Technologies master catalog",
+    "printed_folios": [184],
+    "page_size_pt": [603, 783],
+    "header_h": 45.0,
+    "footer_y": 746.9,
+    "basis": "Header band and footer band derived from this PDF's own art (masthead fill 18-45 carrying 'Janitorial Products', full-width rule at 746.9 above the folio line). Section boundary is the layout's own full-width stroked rule at y=427.71 (x 40.5-567.0, lw 0.25). Regions run full-bleed to the page edges so side margins and the page-edge thumb tab are attributed rather than left unaccounted."
+  },
+  "regions": [
+    {"page": 1, "supplier": "Anchor Wiping Cloth",
+     "section": "Rags & Wiping Cloths",
+     "rect": [0, 45.0, 603, 427.71], "billable": true,
+     "note": "Anchor 'A+' logo (raster image, 49.9x50.4 pt at y=54.0-104.4) above the 'Rags & Wiping Cloths' heading; intro copy, product photo and the 20-series/30-series cloth table run to the separator rule at y=427.71. Full-width tier, no gutter. The 'PRE-PACKED QUANTITIES' icon (y=53.9-79.2, x=547.8-567.0) and the page-edge thumb tab (y=240.8-328.0) are house page furniture sitting inside this band, treated as incidental (as in the Ashcroft/Weksler runs). NOTE: the word 'Anchor' appears nowhere in the page text layer - attribution rests on the logo art, the extract naming and the registry entry, not on a text token."},
+
+    {"page": 1, "supplier": "Osborn",
+     "section": "PRO Floor Broom / Floor Brush Brace / Metal Handle with Threads",
+     "rect": [0, 427.71, 603, 746.9], "billable": true,
+     "note": "NOT Anchor - three blue Osborn vector logos (fill 0.0,0.334,0.721, each 84.5x25.2 pt) at [40.4,438.1] left column and [309.7,438.1] + [309.7,633.4] right column, all below the rule at y=427.71. Two-column tier with the printed gutter rule at x=303.75 (y 438.1-738.0); both columns are Osborn, so the tier is measured as one full-bleed band rather than split. Measured here only so folio 184 tiles completely; it belongs on the Osborn billing sheet."}
+  ]
+}

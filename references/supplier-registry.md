@@ -13,8 +13,8 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 | Warren Electric Heating Technologies | Warren Electric | Own logo, no API lockup | **Roll-up unresolved** — see below |
 | Blancett | Badger Meter | Badger Meter industrial flow brand | Confirmed by extract naming (`Badger_Meter_Blancett.pdf`) |
 | Lake Monitors | Badger Meter | Badger Meter industrial flow brand | Inferred — confirm with supplier master |
-| Anchor Wiping Cloth | Anchor Wiping Cloth Co. | Own logo | Confirmed from page art |
-| Osborn | Osborn | Own logo | Confirmed from page art |
+| Anchor Wiping Cloth | Anchor Wiping Cloth Co. | Own logo — raster "A+" device, no wordmark | Logo confirmed from page art (folio 184); **the brand name is not readable from the art** — identity rests on extract naming + product category, worth a nod from the supplier master |
+| Osborn | Osborn | Own logo — blue vector wordmark, fill `0.0,0.334,0.721` | Confirmed from page art |
 | Parker | Parker Hannifin | Own logo | Confirmed from page art |
 | Applied / MaintenancePRO | *(house — not billed)* | Applied's own promo | Confirmed from page art |
 
@@ -40,6 +40,9 @@ Identified by an Applied mark or the absence of any supplier logo:
 - "Not Finding What You Need?" callout box (folio 673)
 - Masthead banner (y 18–45) and footer band (below the rule at y 746.9)
 - Page-edge section thumb tabs (bleed art outside the text block)
+- "PRE-PACKED QUANTITIES" icon (folio 184, x 547.8–567.0, y 53.9–79.2) — an
+  Applied merchandising icon, treated as incidental furniture inside whichever
+  supplier band it sits in, not carved out
 
 ## Edition geometry — Applied master catalog
 
@@ -59,3 +62,12 @@ Re-derive per edition; these are the values confirmed for the pages measured her
 Osborn and Blancett marks on these pages return nothing from
 `get_image_info()`. Always run the `get_drawings()` fill-cluster scan before
 concluding a page is single-supplier.
+
+**But not always — run both scans on every page.** On folio 184 the Anchor "A+"
+mark is a genuine raster image while the three Osborn wordmarks on the same page
+are vector paths. Either scan alone would have missed one of the two suppliers.
+
+**Brand tokens in the text layer are not a supplier index.** Folio 184 contains
+the token "Osborn" once (body copy) and "Anchor" not at all, yet Anchor owns the
+larger share of the page. Text is a navigation layer only; attribution comes from
+the logo art and the separator rules.

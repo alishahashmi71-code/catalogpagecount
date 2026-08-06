@@ -99,7 +99,8 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 | Weksler | `Ashcroft_Weksler.pdf` | 755, 756, 759 | **2.236** pages, 0 flags — done |
 | API Heat Transfer | `API_Heat_Transfer_...pdf` | 670–674 | not yet run |
 | Badger Meter | `Badger_Meter_Blancett.pdf` | 665 | not yet run |
-| Anchor Wiping Cloth Co. | `Anchor_Wiping_Cloth_Co.pdf` | 184 | not yet run |
+| Anchor Wiping Cloth Co. | `Anchor_Wiping_Cloth_Co.pdf` | 184 | **0.545** pages, 0 flags — done |
+| Osborn | *(shares folio 184)* | 184 | 0.455 measured there; no run of its own yet |
 
 See `references/calibration-history.md` for per-run findings and the open
 questions that still need a customer ruling.
@@ -120,10 +121,25 @@ compared):
 - Extract filenames understate supplier counts. Several extracts contain
   suppliers not named in the filename, so each run re-scans every page for
   logos rather than trusting the file name.
+- Folio **184** carries Anchor (0.545) above the rule and Osborn (0.455) below
+  it. Osborn's own run must count that page once, exactly as folio 759 is
+  counted once across the Ashcroft and Weksler runs.
+- **Raster and vector logos coexist on one page.** Folio 184's Anchor mark is a
+  raster image; the Osborn marks beside it are vector paths. Run
+  `get_image_info()` *and* the `get_drawings()` fill-cluster scan on every page —
+  either one alone misses a supplier there.
 
 ## Known gap
 
 Engine B (`catalog_page_counts_poppler.py`, the dependency-free poppler/
 `xpdfimport` fallback for environments where `pip install pymupdf` is blocked)
 is referenced by the method but is not present in this repo. Engine A installed
-cleanly here, so it was not needed for this run.
+cleanly for every run so far (`pip install pymupdf`, 1.28.0), so it has not been
+needed.
+
+A copy of Engine B does exist in the skill package, but it imports
+`area, measure_page, CONFIG` from `catalog_page_counts.py` — names this repo's
+Engine A does not define (it exposes `rect_area`, `measure`, and module-level
+constants). Dropping that file in as-is would fail at import, so it is
+deliberately still absent: porting it to the current Engine A API is the work
+required, not copying it.

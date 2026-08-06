@@ -100,6 +100,70 @@ that run's pages only and is labelled as such.
 **Open question (unchanged):** does Weksler roll up to Ashcroft for invoicing?
 Reported as two separate entities until confirmed.
 
+### 2026-08-06 — Anchor Wiping Cloth Co.
+
+**Source:** `Anchor_Wiping_Cloth_Co.pdf`, 1 page (251 KB), printed folio **184**.
+**Engine:** A (PyMuPDF 1.28.0). Self-test passed; geometry re-derived from this
+PDF's own art — 603 × 783 pt, header 45.0, footer 746.9, both recovered from the
+page (masthead fill 18→45 carrying "Janitorial Products"; full-width rule at
+746.9), independently matching the two prior runs rather than carried over.
+
+**Result: Anchor Wiping Cloth Co. = 0.545 pages.** 2 regions, **0 invariant flags**.
+Anchor 0.545 + Osborn 0.455 = **1.000** exactly, so the content band tiles with
+nothing unattributed.
+
+| Folio | Anchor share | Sections |
+|---|---|---|
+| 184 | 0.545 | Rags & Wiping Cloths |
+
+Notes:
+
+1. **A keyword search would have got this page exactly backwards.** The token
+   "Anchor" appears **zero** times in the page's text layer; the only brand token
+   present is "Osborn" (once, inside body copy). Text matching would bill the
+   whole page to Osborn and Anchor nothing. Attribution here is entirely
+   geometric: the mark above the "Rags & Wiping Cloths" heading, and the
+   separator rule beneath the cloth table.
+2. **Anchor's logo is raster, Osborn's is vector — on the same page.** The Anchor
+   "A+" device is a real image (49.9 × 50.4 pt at y 54.0–104.4, found by
+   `get_image_info()`); the three Osborn wordmarks are vector paths (fill
+   `0.0,0.334,0.721`, each 84.5 × 25.2 pt) invisible to `get_image_info()`. Both
+   scans are needed on the same page — running only one would have missed a
+   supplier either way.
+3. **Anchor's mark carries no wordmark text**, so the brand name is not readable
+   from the art alone. Identity rests on the extract naming, the registry entry
+   (already "Confirmed from page art") and the product category. Worth a nod from
+   whoever owns the supplier master, since it is the one link in this run not
+   established by geometry.
+4. **Boundary is the layout's own rule at y=427.71** (x 40.5→567.0, lw 0.25),
+   not a computed midpoint. Confirmed visually: it lands in the whitespace
+   between the cloth table and the Osborn logos, cutting no table or logo.
+5. **The Osborn tier is two-column** (printed gutter rule at x=303.75, y
+   438.1–738.0) with logos in both columns — left at y 438.1, right at y 438.1
+   and y 633.4. Both columns are Osborn, so the tier is measured as one
+   full-bleed band; no column split was invented where no supplier boundary
+   exists.
+6. **First page in this catalog where the subject supplier owns less than the
+   majority-by-default reading would suggest.** Anchor holds the upper 54.5% of
+   the content band; Osborn holds the lower 45.5% and bills on its own sheet.
+7. Page furniture inside the Anchor band — the "PRE-PACKED QUANTITIES" icon
+   (x 547.8–567.0, y 53.9–79.2) and the page-edge thumb tab (y 240.8–328.0) —
+   treated as incidental, consistent with the Ashcroft and Weksler runs.
+
+**Open questions for the customer:**
+
+- **Area vs. slot convention.** This is the most lopsided page measured so far
+  and the conventions diverge here: exact area gives Anchor 0.545 / Osborn 0.455,
+  while a two-slot convention would give 0.500 / 0.500. Confirm which convention
+  the invoice uses before this number is billed.
+- **Is folio 184 also in the Osborn extract?** Osborn holds 0.455 of this page
+  and has not been run yet. When it is, folio 184 must be counted once — the same
+  care as folio 759 across the Ashcroft/Weksler runs.
+
+**Match rate vs. human answer key:** not applicable — none supplied. Calibrate
+against one before these numbers are used to invoice.
+
 ### Pending
 
-API Heat Transfer, Badger Meter, Anchor Wiping Cloth Co. — not yet run.
+API Heat Transfer, Badger Meter — not yet run. Osborn is now known to hold
+billable space (folio 184) and has no run of its own yet.
