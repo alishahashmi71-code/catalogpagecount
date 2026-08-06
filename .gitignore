@@ -1,10 +1,10 @@
 # Catalog content stays with its owner - never commit source PDFs or rendered
 # catalog pages (including audit overlays, which are renderings of real pages).
 *.pdf
-work/pages/
-work/overlays/
+suppliers/*/overlays/
+suppliers/*/pages/
 # Staging copies assembled for handing files to the user; the originals live in
-# work/ and work/overlays/, so nothing here is a source of truth.
-work/deliver/
+# each supplier's own directory, so nothing here is a source of truth.
+deliver/
 __pycache__/
 *.pyc

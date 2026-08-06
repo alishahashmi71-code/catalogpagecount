@@ -14,8 +14,18 @@ scripts/
 references/
   supplier-registry.md          brand-as-logo'd -> billing entity, + edition geometry
   calibration-history.md        catalogs run so far and what each one taught us
-work/                           a completed run (see below)
+suppliers/<name>/               one self-contained run per supplier (see below)
+  regions.json                  the region spec, with the evidence for each boundary
+  folio_map.json                PDF page -> printed page number
+  measurements.csv              raw geometry behind every number
+  <Name>_page_counts_DRAFT.xlsx the billing workbook
+  overlays/                     audit overlay PNGs (gitignored - catalog content)
 ```
+
+Runs are **one supplier at a time**: each supplier's extract is measured on its
+own, from its own PDF, with geometry re-derived from that file. Nothing is
+shared between runs except the engine and the registry, so a supplier's numbers
+can be rebuilt or corrected without touching anyone else's.
 
 ## Usage
 
@@ -74,13 +84,28 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 - Catalog content stays with its owner — PDFs and rendered pages are not
   committed to this repo.
 
-## Completed run
+## Run status — Applied Industrial Technologies catalog
 
-`work/` holds a full run against 5 Applied Industrial Technologies supplier
-extracts (12 unique printed folios): the regions spec, folio map, measurement
-CSV, billing workbook and 12 audit overlays. 0 invariant flags; billable 11.694
-+ house 0.306 = 12.000 exactly. See `references/calibration-history.md` for the
-findings and the open questions that still need a customer ruling.
+| Supplier | Source extract | Folios | Result |
+|---|---|---|---|
+| Ashcroft | `Ashcroft.pdf` | 757–760 | **3.764** pages, 0 flags — done |
+| Weksler | `Ashcroft_Weksler.pdf` | 755, 756, (759) | not yet run |
+| API Heat Transfer | `API_Heat_Transfer_...pdf` | 670–674 | not yet run |
+| Badger Meter | `Badger_Meter_Blancett.pdf` | 665 | not yet run |
+| Anchor Wiping Cloth Co. | `Anchor_Wiping_Cloth_Co.pdf` | 184 | not yet run |
+
+See `references/calibration-history.md` for per-run findings and the open
+questions that still need a customer ruling.
+
+**Cross-run watch-outs** (recorded because they only show up when runs are
+compared):
+
+- Folio **759** appears byte-identical in both `Ashcroft.pdf` and
+  `Ashcroft_Weksler.pdf`. It is measured in the Ashcroft run; the Weksler run
+  must not count it again.
+- Extract filenames understate supplier counts. Several extracts contain
+  suppliers not named in the filename, so each run re-scans every page for
+  logos rather than trusting the file name.
 
 ## Known gap
 

@@ -1,75 +1,65 @@
 # Calibration history
 
 Catalogs this method has been run against, and what each run taught us.
+Runs are per-supplier: one extract, measured on its own.
 
 ---
 
-## 2026-08-06 — Applied Industrial Technologies master catalog, 5 supplier extracts
+## Applied Industrial Technologies master catalog
 
-**Input:** `Ashcroft_Weksler.pdf` (3 pp), `Ashcroft.pdf` (4 pp),
-`Badger_Meter_Blancett.pdf` (1 p), `Anchor_Wiping_Cloth_Co.pdf` (1 p),
-`API_Heat_Transfer_Thermal_Transfer_Products.pdf` (4 pp) — 13 PDF pages,
-**12 unique printed folios** (184, 665, 670, 671, 673, 674, 755–760).
+Edition geometry (re-derived and confirmed in each run so far):
+603 × 783 pt; header band 0 → 45.0; footer band 746.9 → 783; content band
+701.9 pt tall = 423,245.7 sq pt.
 
-**Engine:** A (PyMuPDF 1.28.0). Installed from PyPI; `poppler-utils` absent but
-not needed — PyMuPDF renders its own overlay PNGs.
+### 2026-08-06 — Ashcroft
 
-**Result:** 20 regions, **0 invariant flags**. Billable 11.694 + house 0.306 =
-**12.000** exactly, i.e. the regions tile the 12 content bands with nothing
-unattributed. No answer key was available, so this is an uncalibrated first run:
-the numbers are geometrically exact but the *conventions* below still need a
-human ruling.
+**Source:** `Ashcroft.pdf`, 4 pages, printed folios **757, 758, 759, 760**.
+**Engine:** A (PyMuPDF 1.28.0). Self-test passed; geometry derived from this
+PDF's own art, not carried over from another file.
 
-### Rules and gotchas discovered
+**Result: Ashcroft = 3.764 pages.** 5 regions, **0 invariant flags**.
+Ashcroft 3.764 + Weksler 0.236 = **4.000** exactly, so the four content bands
+tile with nothing unattributed.
 
-1. **Extract filenames understate the supplier count.** Every one of the three
-   multi-page extracts contained a supplier not named in its filename:
-   - `Badger_Meter_Blancett.pdf` → also **Lake Monitors** (0.204 of folio 665)
-   - `Anchor_Wiping_Cloth_Co.pdf` → also **Osborn** (0.455 of folio 184)
-   - `API_Heat_Transfer_...pdf` → also **Warren Electric** (0.431 of folio 670)
-     and **Parker** (0.354 of folio 674)
-   Never seed attribution from the filename.
+| Folio | Ashcroft share | Sections |
+|---|---|---|
+| 757 | 1.000 | Series 1490 Low Pressure Diaphragm Gauge; Duralife Pressure Gauge |
+| 758 | 1.000 | Type 1008AL Grade B; Type 1008SL; Type 1279 Duragauge |
+| 759 | 0.764 | Series EI Bi-metal Thermometer; Panel Mounting Kit; B-Series Type 400 Pressure Switch |
+| 760 | 1.000 | E2G Pressure Transducer |
 
-2. **A page appeared in two extracts.** Folio 759 is present in both
-   `Ashcroft.pdf` (p3) and `Ashcroft_Weksler.pdf` (p3), byte-identical by
-   text+drawing hash. Measured **once**. Always hash-dedupe overlapping extracts
-   before summing, or the shared page is billed twice.
+Notes:
 
-3. **Logos are vector, not raster.** `get_image_info()` returned only product
-   photos. The TTP, Parker, Weksler, Ashcroft, Osborn and Blancett marks were
-   all found via `get_drawings()` fill-colour clustering. The Parker logo in
-   particular is a black fill at `[40.5,506.4,106.2,531.6]` — the raster at
-   `[40.5,462.7,152.8,485.1]` on the same page is a *product photo* for the
-   section above it, and trusting it would have moved the Parker boundary ~44 pt
-   too high.
+1. **Folio 759 is shared with Weksler** (0.236, "Pressure Snubber", below the
+   separator rule at y=581.6). Measured in this run so the page tiles; it bills
+   to Weksler, not Ashcroft.
+2. **Folio 759 also appears in `Ashcroft_Weksler.pdf` p3, byte-identical** by
+   text+drawing hash. Counted once, here. The Weksler run must not re-count it.
+3. **Scope is unambiguous.** Ashcroft-branded marks (fill `0.0,0.542,0.764`)
+   appear only on these four pages; `Ashcroft_Weksler.pdf` p1/p2 carry Weksler
+   marks only. So "the Ashcroft extract" and "all Ashcroft-branded space" give
+   the same answer.
+4. **Logos are vector, not raster.** `get_image_info()` returns only product
+   photos on all four pages. Every Ashcroft mark was located by
+   `get_drawings()` fill-colour clustering. Logo counts per page (2 / 3 / 3 / 1)
+   matched the sections found visually.
+5. **Folio 760 has no separator rules at all** — a single section spanning four
+   quadrant spec tables. Rule-count is not a proxy for section count.
+6. Page-edge section thumb tabs (~0.7% of the content band) fall inside the
+   supplier band they sit in, treated as incidental page furniture.
 
-4. **Section headings carry no brand token.** "Bladder Accumulator", "Pressure
-   Snubber", "Flow Rate Transmitter" — nothing in the text layer identifies the
-   owner. Only the logo above the block does. A keyword search would have
-   attributed all of folio 674 to API Heat Transfer.
+**Open questions for the customer:**
 
-5. **The layout's own separator rules are reliable boundaries.** Full-width
-   stroked rules (w > 250 pt, h < 2 pt) matched every visually-confirmed section
-   break across all 12 pages. No geometric-midpoint fallback was needed.
+- Does **Weksler roll up to Ashcroft**? Combined across this extract = 4.000.
+  Reported separately; the merged figure is shown only as a clearly-labelled
+  pending subtotal.
+- **Area vs. slot convention:** this run measures exact area. On folio 759 a
+  slot convention would give Ashcroft 3/4 = 0.750 rather than 0.764 — a small
+  gap here, but it will be larger on more lopsided pages.
 
-6. **Full-bleed regions are what make the page sum to exactly 1.000.** Tiling
-   `x 0 → 603` (and `0 → 299.3 / 299.3 → 603` on the one two-column page)
-   attributes the side margins instead of accumulating them as unattributed area.
+**Match rate vs. human answer key:** not applicable — none supplied. Calibrate
+against one before these numbers are used to invoice.
 
-7. **Page-edge thumb tabs** (section-navigation bleed art, ~0.7% of the content
-   band) fall inside whichever supplier band they sit in. Treated as incidental
-   page furniture, same as margin whitespace. Disclosed, not carved out.
+### Pending
 
-### Open questions handed to the customer
-
-- Does **Weksler** roll up to Ashcroft? Combined = 6.000 vs. 3.764 / 2.236 split.
-- Does **Warren Electric** roll up to API Heat Transfer? Combined = 3.523.
-- Is **Lake Monitors** invoiced under Badger Meter? (Assumed yes.)
-- **Area vs. slot convention:** this run measures exact area. A slot convention
-  (folio 665's four sections = 0.25 each) would give materially different
-  numbers on the lopsided pages — 665 and 759 especially.
-- Are house promo boxes excluded from the page-count denominator, or does the
-  supplier above them absorb that space?
-
-**Match rate vs. human answer key:** not applicable — no answer key supplied.
-Re-run this catalog against one before the numbers are used to invoice.
+Weksler, API Heat Transfer, Badger Meter, Anchor Wiping Cloth Co. — not yet run.

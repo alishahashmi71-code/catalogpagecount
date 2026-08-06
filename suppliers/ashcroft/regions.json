@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "supplier": "Ashcroft",
+    "source_pdf": "Ashcroft.pdf",
+    "catalog": "Applied Industrial Technologies master catalog",
+    "printed_folios": [757, 758, 759, 760],
+    "page_size_pt": [603, 783],
+    "header_h": 45.0,
+    "footer_y": 746.9,
+    "basis": "Header band and footer band derived from this PDF's own art (masthead fill 18-45, full-width rule at 746.9). Section boundaries are the layout's own full-width stroked rules. Regions run full-bleed to the page edges so side margins are attributed rather than left unaccounted."
+  },
+  "regions": [
+    {"page": 1, "supplier": "Ashcroft",
+     "section": "Series 1490 Low Pressure Diaphragm Gauge / Duralife Pressure Gauge",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Two Ashcroft sections, logos at y=54.5 and y=282.3, separator rule y=262.2. Whole page is Ashcroft."},
+
+    {"page": 2, "supplier": "Ashcroft",
+     "section": "Type 1008AL Grade B / Type 1008SL / Type 1279 Duragauge",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Three Ashcroft sections, logos at y=54.5, 280.5, 531.2, rules y=258.1 and y=508.7. Whole page is Ashcroft."},
+
+    {"page": 3, "supplier": "Ashcroft",
+     "section": "Series EI Grade A Bi-metal Thermometer / Panel Mounting Kit / B-Series Type 400 Pressure Switch",
+     "rect": [0, 45.0, 603, 581.6], "billable": true,
+     "note": "Full-width tier (logo y=54.5, rule y=325.6) plus a two-column tier with Ashcroft logos at y=356.0 and y=358.2. Both tiers Ashcroft, so measured as one block ending at rule y=581.6."},
+    {"page": 3, "supplier": "Weksler",
+     "section": "Pressure Snubber",
+     "rect": [0, 581.6, 603, 746.9], "billable": true,
+     "note": "NOT Ashcroft - Weksler logo at y=611.8, below rule y=581.6. Measured here only so folio 759 tiles completely; it belongs on the Weksler billing sheet. Folio 759 is also present, byte-identical, in Ashcroft_Weksler.pdf - count it once."},
+
+    {"page": 4, "supplier": "Ashcroft",
+     "section": "E2G Pressure Transducer",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Single Ashcroft section, logo y=54.5, no separator rules; four quadrant spec tables. Whole page is Ashcroft."}
+  ]
+}
