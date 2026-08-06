@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "supplier": "API Heat Transfer",
+    "source_pdf": "API_Heat_Transfer_Thermal_Transfer_Products.pdf",
+    "catalog": "Applied Industrial Technologies master catalog",
+    "printed_folios": [670, 671, 673, 674],
+    "page_size_pt": [603, 783],
+    "header_h": 45.0,
+    "footer_y": 746.9,
+    "basis": "Header band and footer band derived from this PDF's own art (masthead fill to y=45 carrying 'Hydraulic Products', full-width rule at 746.9 above the folio line). Section boundaries are the layout's own full-width stroked rules (lw 0.25); the house callout boundary on folio 673 is that box's own stroked border. Regions run full-bleed to the page edges so side margins and page-edge thumb tabs are attributed rather than left unaccounted. NOTE: the extract is NON-CONTIGUOUS - folios 670, 671, 673, 674. Folio 672 is not in this file, so a page offset would mislabel every page after the second; a folio map is required."
+  },
+  "regions": [
+    {"page": 1, "supplier": "Warren Electric",
+     "section": "\"HL\" (Hydraulic/Lube) Series Electric Immersion Tank Heater",
+     "rect": [0, 45.0, 603, 347.71], "billable": true,
+     "note": "NOT API - 'WARREN ELECTRIC HEATING TECHNOLOGIES' logo, raster image 117.8x23.8 pt at [39.5,53.0], carrying NO 'AN API HEAT TRANSFER COMPANY' lockup, unlike the TTP marks below it on this same page. Ends at the layout's rule y=347.71. Measured here so folio 670 tiles; the roll-up question is open (see registry)."},
+    {"page": 1, "supplier": "Thermal Transfer Products",
+     "section": "RM Series Air Cooled Rear Mount Oil Cooler for TEFC Mount / BOL Series Aluminum Air Over Oil Cooler",
+     "rect": [0, 347.71, 603, 746.9], "billable": true,
+     "note": "Two TTP sections, vector logos (near-black 0.004,0.005,0.004 + cyan 0.17,0.673,0.888 + red 0.936,0.235,0.163) at y=353.3-372.6 and y=556.8-576.2, interior rule y=545.41. Both read 'AN API HEAT TRANSFER COMPANY', so both bill to API; measured as one band. Page-edge thumb tab (y 567.1-652.0) sits inside this band, treated as incidental."},
+
+    {"page": 2, "supplier": "Thermal Transfer Products",
+     "section": "AOC Series Air Over Oil Cooler / Brazed Plate Heat Exchanger / Water Cooled Cool Loop Offline Fluid Conditioning System",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Three TTP sections, logos at y=54.0-73.3, y=281.2-294.6 and y=513.4-532.7, rules y=268.35 and y=500.60. Fill-cluster scan found no other supplier's brand fill anywhere in the content band - whole page is TTP. Verso page: text block x 36.0-562.5, thumb tab on the right edge (x 569.2-612.0)."},
+
+    {"page": 3, "supplier": "Thermal Transfer Products",
+     "section": "Electronic Temperature Control / Air Cooled Cool Loop Offline Fluid Conditioning System / EKS Series Compact Water Cooled Oil Cooler",
+     "rect": [0, 45.0, 603, 660.9], "billable": true,
+     "note": "Three TTP sections, logos at y=54.0-73.3, y=208.5-221.9 and y=477.9-497.2, rules y=188.88 and y=458.32. Band ends at the top border of the Applied house callout box (stroked rect [36.5,660.9,562.0,737.5]), not at a computed midpoint - the box's own border is the layout's boundary."},
+    {"page": 3, "supplier": "Applied (house)",
+     "section": "\"Not Finding What You Need?\" house callout box",
+     "rect": [0, 660.9, 603, 746.9], "billable": false,
+     "note": "HOUSE CONTENT - NOT BILLED. Applied's own cross-sell box, white-filled black-stroked rect [36.5,660.9,562.0,737.5] with Applied copy and a lightbulb icon; no supplier logo. Excluded from billing and NOT redistributed to TTP above it. The region runs full-bleed to the footer so the 9.4 pt of page-bottom whitespace below the box falls to house rather than inflating a supplier's share."},
+
+    {"page": 4, "supplier": "Thermal Transfer Products",
+     "section": "SB Series Water Over Oil Cooler (Bare Tube Bundle) / Modulating Water Valve / Bulb Well",
+     "rect": [0, 45.0, 603, 498.29], "billable": true,
+     "note": "Three TTP sections, logos at y=54.0-73.3, y=~268 and y=437.0-454.1, rules y=265.79 and y=420.80. Band ends at rule y=498.29, above the Parker section."},
+    {"page": 4, "supplier": "Parker",
+     "section": "Bladder Accumulator",
+     "rect": [0, 498.29, 603, 746.9], "billable": true,
+     "note": "NOT API - Parker wordmark, black vector fill, 65.7x25.2 pt at [40.5,506.4], below the rule y=498.29. Bills to Parker Hannifin. Measured here so folio 674 tiles; it belongs on a Parker billing sheet. Page-edge thumb tab (y 567.1-652.0) sits inside this band, treated as incidental."}
+  ]
+}

@@ -97,10 +97,16 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 |---|---|---|---|
 | Ashcroft | `Ashcroft.pdf` | 757–760 | **3.764** pages, 0 flags — done |
 | Weksler | `Ashcroft_Weksler.pdf` | 755, 756, 759 | **2.236** pages, 0 flags — done |
-| API Heat Transfer | `API_Heat_Transfer_...pdf` | 670–674 | not yet run |
+| API Heat Transfer | `API_Heat_Transfer_...pdf` | 670, 671, 673, 674 | **3.092** pages, 0 flags — done |
 | Badger Meter | `Badger_Meter_Blancett.pdf` | 665 | not yet run |
 | Anchor Wiping Cloth Co. | `Anchor_Wiping_Cloth_Co.pdf` | 184 | **0.545** pages, 0 flags — done |
 | Osborn | *(shares folio 184)* | 184 | 0.455 measured there; no run of its own yet |
+| Warren Electric | *(shares folio 670)* | 670 | 0.431 measured there; roll-up to API unresolved |
+| Parker Hannifin | *(shares folio 674)* | 674 | 0.354 measured there; no run of its own yet |
+
+The API Heat Transfer folios were previously recorded here as "670–674". They are
+**670, 671, 673, 674** — four pages, not five, and not contiguous: folio 672 is
+not in the extract. A page offset would have mislabelled two of the four pages.
 
 See `references/calibration-history.md` for per-run findings and the open
 questions that still need a customer ruling.
@@ -125,9 +131,18 @@ compared):
   it. Osborn's own run must count that page once, exactly as folio 759 is
   counted once across the Ashcroft and Weksler runs.
 - **Raster and vector logos coexist on one page.** Folio 184's Anchor mark is a
-  raster image; the Osborn marks beside it are vector paths. Run
-  `get_image_info()` *and* the `get_drawings()` fill-cluster scan on every page —
-  either one alone misses a supplier there.
+  raster image; the Osborn marks beside it are vector paths. Folio 670 repeats the
+  pattern: raster Warren Electric above vector TTP. Run `get_image_info()` *and*
+  the `get_drawings()` fill-cluster scan on every page — either one alone misses a
+  supplier there.
+- **A pending roll-up figure reproduced exactly.** The registry's "API + Warren =
+  3.523" was carried before the API run existed; measuring from scratch gave
+  3.523279. Independent agreement to three decimals, and it doubles as
+  confirmation of the folio-673 house-box boundary (a midpoint there would have
+  given 3.517).
+- **Extract filenames keep understating supplier counts.** Anchor's extract
+  contained Osborn; API's contained Warren Electric *and* Parker, neither named in
+  the filename.
 
 ## Known gap
 

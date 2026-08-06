@@ -9,13 +9,13 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 |---|---|---|---|
 | Ashcroft | Ashcroft | Own logo | Confirmed from page art |
 | Weksler | Weksler | Own logo | **Roll-up unresolved** — see below |
-| Thermal Transfer Products (TTP) | API Heat Transfer | Logo lockup reads "AN **API** HEAT TRANSFER COMPANY" | Confirmed from page art |
-| Warren Electric Heating Technologies | Warren Electric | Own logo, no API lockup | **Roll-up unresolved** — see below |
+| Thermal Transfer Products (TTP) | API Heat Transfer | Logo lockup reads "AN **API** HEAT TRANSFER COMPANY" — vector art | Confirmed from page art (folios 670, 671, 673, 674) |
+| Warren Electric Heating Technologies | Warren Electric | Own logo — **raster** image, no API lockup | **Roll-up unresolved** — see below |
 | Blancett | Badger Meter | Badger Meter industrial flow brand | Confirmed by extract naming (`Badger_Meter_Blancett.pdf`) |
+| Parker | Parker Hannifin | Own logo — black vector wordmark | Confirmed from page art (folio 674) |
 | Lake Monitors | Badger Meter | Badger Meter industrial flow brand | Inferred — confirm with supplier master |
 | Anchor Wiping Cloth | Anchor Wiping Cloth Co. | Own logo — raster "A+" device, no wordmark | Logo confirmed from page art (folio 184); **the brand name is not readable from the art** — identity rests on extract naming + product category, worth a nod from the supplier master |
 | Osborn | Osborn | Own logo — blue vector wordmark, fill `0.0,0.334,0.721` | Confirmed from page art |
-| Parker | Parker Hannifin | Own logo | Confirmed from page art |
 | Applied / MaintenancePRO | *(house — not billed)* | Applied's own promo | Confirmed from page art |
 
 ### Unresolved roll-ups
@@ -31,13 +31,19 @@ are never silently merged, because either reading changes the invoice.
 2. **Warren Electric → API Heat Transfer?** Warren Electric appears inside the
    API Heat Transfer extract (folio 670) but carries its own logo with no API
    lockup, unlike the TTP mark on the same page. Combined would be **3.523** pages.
+   **Confirmed by measurement 2026-08-06:** API 3.092007 + Warren 0.431272 =
+   3.523279 → 3.523, reproduced independently by the API Heat Transfer run without
+   reference to this figure. Reported separately as 3.092 and 0.431.
 
 ## House / non-billable content seen in this catalog
 
 Identified by an Applied mark or the absence of any supplier logo:
 
 - "Technical Training" / MaintenancePRO promo box (folio 665)
-- "Not Finding What You Need?" callout box (folio 673)
+- "Not Finding What You Need?" callout box (folio 673) — **measured 2026-08-06**:
+  white-filled black-stroked rect `[36.5, 660.9, 562.0, 737.5]`, billed to house
+  at 0.123 of the content page. Its own border is the boundary used, in preference
+  to a whitespace midpoint, on the same principle as a separator rule
 - Masthead banner (y 18–45) and footer band (below the rule at y 746.9)
 - Page-edge section thumb tabs (bleed art outside the text block)
 - "PRE-PACKED QUANTITIES" icon (folio 184, x 547.8–567.0, y 53.9–79.2) — an

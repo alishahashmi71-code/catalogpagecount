@@ -163,7 +163,85 @@ Notes:
 **Match rate vs. human answer key:** not applicable — none supplied. Calibrate
 against one before these numbers are used to invoice.
 
+### 2026-08-06 — API Heat Transfer
+
+**Source:** `API_Heat_Transfer_Thermal_Transfer_Products.pdf`, 4 pages (742 KB),
+printed folios **670, 671, 673, 674**.
+**Engine:** A (PyMuPDF 1.28.0). Self-test passed; geometry re-derived from this
+PDF's own art — same edition values as the three prior runs, confirmed
+independently.
+
+**Result: API Heat Transfer = 3.092 pages.** 7 regions, **0 invariant flags**.
+API 3.092 + Warren Electric 0.431 + Parker 0.354 + house 0.123 = **4.000**
+exactly, so all four content bands tile with nothing unattributed.
+
+| Folio | API share | Sections (all logo'd TTP) |
+|---|---|---|
+| 670 | 0.569 | RM Series Air Cooled Rear Mount Oil Cooler; BOL Series Aluminum Air Over Oil Cooler |
+| 671 | 1.000 | AOC Series Air Over Oil Cooler; Brazed Plate Heat Exchanger; Water Cooled Cool Loop |
+| 673 | 0.877 | Electronic Temperature Control; Air Cooled Cool Loop; EKS Series Compact Water Cooled Oil Cooler |
+| 674 | 0.646 | SB Series Water Over Oil Cooler; Modulating Water Valve; Bulb Well |
+
+Notes:
+
+1. **The extract is non-contiguous: 670, 671, 673, 674 — folio 672 is not in the
+   file.** The run-status table previously recorded this extract as "670–674",
+   which is wrong in two ways: it implies five pages, and it implies a contiguous
+   run. A page offset would have mislabelled pages 3 and 4 as folios 672 and 673.
+   Corrected in the README; a folio map is used.
+2. **Independent confirmation of the pending API/Warren figure.** The registry
+   already carried "combined would be **3.523** pages" for API + Warren Electric.
+   This run, measured from scratch, gives 3.092007 + 0.431272 = **3.523279 →
+   3.523** — a match to three decimals, arrived at without reference to the prior
+   number. That also independently confirms the house-box boundary choice in
+   note 5; a midpoint boundary there would have produced 3.517.
+3. **Warren Electric on folio 670 carries no API lockup.** Its logo is a *raster*
+   image ("WARREN ELECTRIC HEATING TECHNOLOGIES", 117.8 × 23.8 pt), while the two
+   TTP marks below it on the same page are *vector* and both read "AN **API** HEAT
+   TRANSFER COMPANY". The lockup is the whole basis for TTP → API, and its
+   absence is the whole basis for holding Warren Electric separate — the
+   distinction is visible in the art, not in the text layer.
+4. **Parker owns the bottom of folio 674** (0.354, Bladder Accumulator), found by
+   the fill-cluster scan as a 65.7 × 25.2 pt black vector wordmark below the rule
+   at y=498.29. Nothing in the extract's filename hints at Parker; this is the
+   second run in a row where the filename understated the supplier count.
+5. **First measured house-content box.** Folio 673 carries the "Not Finding What
+   You Need?" Applied callout. Its boundary is the box's **own stroked border**
+   (rect `[36.5, 660.9, 562.0, 737.5]`), used in preference to a computed midpoint
+   on the same principle as a separator rule — it is the layout's own line. The
+   region runs full-bleed to the footer so the 9.4 pt of page-bottom whitespace
+   below the box falls to house rather than inflating TTP's share. Billed as
+   0.123, excluded, not redistributed.
+6. **Every page is multi-section but only two are multi-supplier.** Folios 671
+   and 673 are single-supplier (three TTP sections each, no other brand fill in
+   the content band); 670 and 674 each carry one non-API supplier. Rule count is
+   not a proxy for supplier count — as on Ashcroft's folio 760, in the opposite
+   direction.
+7. Page-edge thumb tabs mirror with the folio: left edge (x −9.0 → 33.8) on the
+   even folios 670/674, right edge (x 569.2 → 612.0) on the odd folios 671/673.
+   Each falls inside the supplier band it sits in, treated as incidental.
+
+**Open questions for the customer:**
+
+- **Does Warren Electric roll up to API Heat Transfer?** Unchanged and now
+  measured: separate they are 3.092 and 0.431; combined 3.523. Reported as two
+  entities, with the merged figure shown only as a clearly-labelled pending
+  subtotal.
+- **House-box boundary convention.** This run sets the boundary at the callout
+  box's own border. The alternative — the midpoint of the whitespace between the
+  TTP footnotes (y=651.9) and the box (y=660.9) — would move API's folio-673
+  share from 0.877 to 0.871. Note 2 suggests the box border matches whatever the
+  earlier pass used, but it is worth an explicit ruling since every future house
+  box will follow it.
+- **Is folio 672 genuinely not API's?** It is absent from this extract. Confirm
+  whether it holds API content that simply was not supplied, rather than assuming
+  the gap is meaningful.
+
+**Match rate vs. human answer key:** not applicable — none supplied. Calibrate
+against one before these numbers are used to invoice.
+
 ### Pending
 
-API Heat Transfer, Badger Meter — not yet run. Osborn is now known to hold
-billable space (folio 184) and has no run of its own yet.
+Badger Meter — not yet run. Three suppliers are now known to hold billable space
+with no run of their own: **Osborn** (0.455 on folio 184), **Parker Hannifin**
+(0.354 on folio 674) and **Warren Electric** (0.431 on folio 670).
