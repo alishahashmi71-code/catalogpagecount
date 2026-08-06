@@ -3,5 +3,8 @@
 *.pdf
 work/pages/
 work/overlays/
+# Staging copies assembled for handing files to the user; the originals live in
+# work/ and work/overlays/, so nothing here is a source of truth.
+work/deliver/
 __pycache__/
 *.pyc
