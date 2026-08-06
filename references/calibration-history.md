@@ -60,6 +60,46 @@ Notes:
 **Match rate vs. human answer key:** not applicable — none supplied. Calibrate
 against one before these numbers are used to invoice.
 
+### 2026-08-06 — Weksler
+
+**Source:** `Ashcroft_Weksler.pdf`, 3 pages, printed folios **755, 756, 759**.
+**Engine:** A (PyMuPDF 1.28.0). Self-test passed; geometry re-derived from this
+PDF's own art — same values as the Ashcroft run, confirmed independently rather
+than carried over.
+
+**Result: Weksler = 2.236 pages.** 4 regions, **0 invariant flags**.
+Weksler 2.236 + Ashcroft 0.764 = **3.000** exactly.
+
+| Folio | Weksler share | Sections |
+|---|---|---|
+| 755 | 1.000 | SS Cased Liquid Filled Pressure Gauge; Liquid Filled Vacuum Gauge; U-Clamp Kit |
+| 756 | 1.000 | Steel Cased Dry Pressure Gauge; Pressure Gauge EA14; Steel Cased Dry Vacuum Gauge |
+| 759 | 0.236 | Pressure Snubber |
+
+Notes:
+
+1. **Folios 755 and 756 are single-supplier.** Three Weksler marks each
+   (y = 54.4 / 394.3 / 617.3 and 54.4 / 356.5 / 595.2), and the fill-cluster
+   scan found **no other supplier's brand fill** anywhere in either content
+   band. Both confirmed visually.
+2. **Folio 759 measured identically in both runs.** Independently specified and
+   measured in the Ashcroft run and here, it produced the same rectangles and
+   the same areas to the digit (Ashcroft 323,569.8 sq pt / 0.764496; Weksler
+   99,675.9 sq pt / 0.235504). This is a useful determinism check on the engine.
+3. **Do not add the two runs' all-supplier totals.** Ashcroft run = 4.000 over
+   folios 757–760; Weksler run = 3.000 over 755/756/759. Summing gives 7.000 for
+   what is really **6 unique pages** — folio 759 would be double-counted. Each
+   *supplier's* share is counted once; it is the *page* that must not be counted
+   twice at catalog level.
+
+**Cross-run figure:** Ashcroft + Weksler combined across the catalog =
+3.764 + 2.236 = **6.000** pages over folios 755–760. The per-supplier workbooks
+deliberately do **not** print this; their "pending family" line is scoped to
+that run's pages only and is labelled as such.
+
+**Open question (unchanged):** does Weksler roll up to Ashcroft for invoicing?
+Reported as two separate entities until confirmed.
+
 ### Pending
 
-Weksler, API Heat Transfer, Badger Meter, Anchor Wiping Cloth Co. — not yet run.
+API Heat Transfer, Badger Meter, Anchor Wiping Cloth Co. — not yet run.

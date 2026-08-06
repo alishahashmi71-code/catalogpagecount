@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "supplier": "Weksler",
+    "source_pdf": "Ashcroft_Weksler.pdf",
+    "catalog": "Applied Industrial Technologies master catalog",
+    "printed_folios": [755, 756, 759],
+    "page_size_pt": [603, 783],
+    "header_h": 45.0,
+    "footer_y": 746.9,
+    "basis": "Header and footer bands derived from this PDF's own art (masthead fill 18-45, full-width rule at 746.9). Section boundaries are the layout's own full-width stroked rules. Regions run full-bleed to the page edges so side margins are attributed rather than left unaccounted.",
+    "shared_page": "Folio 759 is byte-identical to Ashcroft.pdf p3 and is ALSO measured in the Ashcroft run. Each supplier's share of it is counted once (Weksler 0.236 here, Ashcroft 0.764 there). At catalog level the PAGE counts once - do not add the two runs' all-supplier totals together."
+  },
+  "regions": [
+    {"page": 1, "supplier": "Weksler",
+     "section": "Stainless Steel Cased Liquid Filled Pressure Gauge / Liquid Filled Vacuum Gauge / U-Clamp Kit",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Three Weksler sections, marks at y=54.4, 394.3, 617.3; rules y=351.8 and y=574.8. No other supplier fill on the page. Whole page is Weksler."},
+
+    {"page": 2, "supplier": "Weksler",
+     "section": "Steel Cased Dry Pressure Gauge / Pressure Gauge EA14 / Steel Cased Dry Vacuum Gauge",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Three Weksler sections, marks at y=54.4, 356.5, 595.2; rules y=341.0 and y=579.7. No other supplier fill on the page. Whole page is Weksler."},
+
+    {"page": 3, "supplier": "Ashcroft",
+     "section": "Series EI Grade A Bi-metal Thermometer / Panel Mounting Kit / B-Series Type 400 Pressure Switch",
+     "rect": [0, 45.0, 603, 581.6], "billable": true,
+     "note": "NOT Weksler - two Ashcroft marks at y=54.5 and y=356.2. Measured here only so folio 759 tiles; it is billed on the Ashcroft sheet, where this same page was measured to the identical rectangle."},
+    {"page": 3, "supplier": "Weksler",
+     "section": "Pressure Snubber",
+     "rect": [0, 581.6, 603, 746.9], "billable": true,
+     "note": "Weksler mark at y=611.8, below rule y=581.6. Shared page - see meta.shared_page."}
+  ]
+}

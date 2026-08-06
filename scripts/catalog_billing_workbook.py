@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a measurement CSV into a supplier space billing workbook (.xlsx).
 
-    python3 catalog_billing_workbook.py <measure.csv> <pages> <out.xlsx> [ad_pages] [note]
+    python3 catalog_billing_workbook.py <measure.csv> <pages> <out.xlsx> [ad_pages] [note] [subject]
 
 <pages> maps each measured PDF page to the number PRINTED on it:
   * an integer offset for a contiguous run (printed = pdf page + offset), or
@@ -13,6 +13,11 @@ Unmapped pages are labelled "~N?" rather than silently mislabelled.
 <ad_pages>  comma-separated PRINTED page numbers to report separately rather
             than fold into the main total (full-page third-party ads / promos).
 <note>      provenance stamp (engine + version, catalog, flag count).
+<subject>   the supplier this run is FOR. Runs are one supplier at a time, but a
+            page can be shared, so other suppliers still get measured to make
+            the page tile. Naming the subject puts its total in the headline and
+            files everyone else under "other suppliers on these pages", so the
+            all-supplier total can never be misread as the subject's number.
 
 Every sheet is stamped DRAFT - FOR FINANCE REVIEW - NOT FOR INVOICING. That is
 unconditional: this tool does not finalize supplier charges.
@@ -81,7 +86,7 @@ def stamp(sheet, note, ncols=1):
     sheet.blank()
 
 
-def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note=""):
+def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject=""):
     folio_of = load_folio(pages_spec)
     ads = {int(p.strip()) for p in ad_pages.split(",") if p.strip()} if ad_pages else set()
 
@@ -112,10 +117,6 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note=""):
     sh = wb.add_sheet("Page Counts")
     sh.set_widths([46, 14, 62, 14])
     stamp(sh, note)
-    sh.row(["Supplier (billing entity)", "Total pages", "Per-page detail (printed page: share)",
-            "Ad pages"], style=HDR)
-    sh.freeze(row=len(sh.rows))
-
     ent = {}
     for r in rows:
         if not r["billable"]:
@@ -125,16 +126,39 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note=""):
         d[bucket] += r["pct_content"]
         d["pages"][r["folio"]] = d["pages"].get(r["folio"], 0.0) + r["pct_content"]
 
-    for name in sorted(ent, key=lambda k: -ent[k]["total"]):
-        d = ent[name]
-        detail = ", ".join(f"{p}: {v:.3f}" for p, v in sorted(
+    def detail_of(d):
+        return ", ".join(f"{p}: {v:.3f}" for p, v in sorted(
             d["pages"].items(), key=lambda kv: (isinstance(kv[0], str), kv[0])))
-        sh.row([name, round(d["total"], 3), detail, round(d["ad"], 3) or ""],
-               styles=[None, NUM3, None, NUM3])
+
+    if subject and subject in ent:
+        sh.row([f"SUPPLIER: {subject}", round(ent[subject]["total"], 3),
+                detail_of(ent[subject]), round(ent[subject]["ad"], 3) or ""],
+               styles=[TOTAL, NUM3B, TOTAL, NUM3B])
+        sh.row(["^ this is the billable page count for this run"], style=NOTE)
+        sh.blank()
+
+    sh.row(["Supplier (billing entity)", "Total pages", "Per-page detail (printed page: share)",
+            "Ad pages"], style=HDR)
+    sh.freeze(row=len(sh.rows))
+
+    ordered = sorted(ent, key=lambda k: (k != subject, -ent[k]["total"]))
+    others_header_done = False
+    for name in ordered:
+        d = ent[name]
+        if subject and name != subject and not others_header_done:
+            sh.row(["Other suppliers sharing these pages "
+                    "(measured so the page tiles; billed on their own sheet)"], style=SUB)
+            others_header_done = True
+        label = f"{name}  <-- THIS RUN" if name == subject else f"  {name}"
+        st = None if name == subject else HOUSE
+        sh.row([label, round(d["total"], 3), detail_of(d), round(d["ad"], 3) or ""],
+               styles=[st, NUM3, st, NUM3])
 
     sh.blank()
-    sh.row(["GRAND TOTAL (billable)", round(sum(d["total"] for d in ent.values()), 3), "",
-            round(sum(d["ad"] for d in ent.values()), 3) or ""],
+    all_total = round(sum(d["total"] for d in ent.values()), 3)
+    total_label = ("Total measured space on these pages (ALL suppliers - not this supplier's bill)"
+                   if subject and len(ent) > 1 else "GRAND TOTAL (billable)")
+    sh.row([total_label, all_total, "", round(sum(d["ad"] for d in ent.values()), 3) or ""],
            styles=[TOTAL, NUM3B, TOTAL, NUM3B])
 
     house = [r for r in rows if not r["billable"]]
@@ -155,10 +179,17 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note=""):
             pend.append((label, sum(ent[m]["total"] for m in present)))
     if pend:
         sh.blank()
-        sh.row(["Family subtotals PENDING CONFIRMATION (informational - not added to the total above)"],
-               style=SUB)
+        # In a per-supplier run these sum only the pages in THIS run, so they are
+        # not the catalog-wide combined figure. Say so, or the number reads as one.
+        scope = (" - THIS RUN'S PAGES ONLY, not catalog-wide"
+                 if subject else "")
+        sh.row([f"Family subtotals PENDING CONFIRMATION{scope} "
+                "(informational - not added to the total above)"], style=SUB)
         for label, v in pend:
             sh.row([f"  {label}", round(v, 3), "", ""], styles=[HOUSE, NUM3, None, None])
+        if subject:
+            sh.row(["  Catalog-wide combined figures require every affected supplier's run; "
+                    "see references/calibration-history.md"], style=NOTE)
 
     sh.blank()
     sh.row(["Unit: decimal pages. 1.000 = one full printed page (content area, "
@@ -196,9 +227,10 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note=""):
     wb.save(out_xlsx)
     print(f"Wrote {out_xlsx}")
     print(f"  {len(ent)} billing entities, {len(rows)} measured regions")
-    for name in sorted(ent, key=lambda k: -ent[k]["total"]):
-        print(f"    {name:<28} {ent[name]['total']:6.3f}")
-    print(f"    {'GRAND TOTAL':<28} {sum(d['total'] for d in ent.values()):6.3f}")
+    for name in ordered:
+        mark = "  <-- THIS RUN" if name == subject else ""
+        print(f"    {name:<28} {ent[name]['total']:6.3f}{mark}")
+    print(f"    {'all suppliers on these pages':<28} {all_total:6.3f}")
     return out_xlsx
 
 
@@ -208,4 +240,5 @@ if __name__ == "__main__":
         sys.exit(2)
     build(sys.argv[1], sys.argv[2], sys.argv[3],
           sys.argv[4] if len(sys.argv) > 4 else None,
-          sys.argv[5] if len(sys.argv) > 5 else "")
+          sys.argv[5] if len(sys.argv) > 5 else "",
+          sys.argv[6] if len(sys.argv) > 6 else "")

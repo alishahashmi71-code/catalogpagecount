@@ -39,8 +39,15 @@ python3 scripts/catalog_page_counts.py selftest <catalog.pdf>
 python3 scripts/catalog_page_counts.py measure <catalog.pdf> <regions.json> <out.csv> [overlay_dir]
 
 # 3. Build the billing workbook (folio map for non-contiguous supplier extracts)
-python3 scripts/catalog_billing_workbook.py <out.csv> <folio_map.json> <billing.xlsx> [ad_pages] [note]
+python3 scripts/catalog_billing_workbook.py <out.csv> <folio_map.json> <billing.xlsx> \
+        [ad_pages] [note] [subject]
 ```
+
+Always pass `subject` on a per-supplier run. A shared page forces you to measure
+other suppliers too (otherwise the page won't tile), so without a subject the
+all-supplier total sits at the bottom of the sheet looking like the supplier's
+bill. Naming the subject puts its number in the headline and files everyone else
+under "other suppliers on these pages".
 
 `regions.json`:
 
@@ -89,7 +96,7 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 | Supplier | Source extract | Folios | Result |
 |---|---|---|---|
 | Ashcroft | `Ashcroft.pdf` | 757–760 | **3.764** pages, 0 flags — done |
-| Weksler | `Ashcroft_Weksler.pdf` | 755, 756, (759) | not yet run |
+| Weksler | `Ashcroft_Weksler.pdf` | 755, 756, 759 | **2.236** pages, 0 flags — done |
 | API Heat Transfer | `API_Heat_Transfer_...pdf` | 670–674 | not yet run |
 | Badger Meter | `Badger_Meter_Blancett.pdf` | 665 | not yet run |
 | Anchor Wiping Cloth Co. | `Anchor_Wiping_Cloth_Co.pdf` | 184 | not yet run |
@@ -101,8 +108,15 @@ questions that still need a customer ruling.
 compared):
 
 - Folio **759** appears byte-identical in both `Ashcroft.pdf` and
-  `Ashcroft_Weksler.pdf`. It is measured in the Ashcroft run; the Weksler run
-  must not count it again.
+  `Ashcroft_Weksler.pdf`, so it is measured in *both* runs — each run needs it
+  to make its own page set tile. That is safe because each **supplier's** share
+  is counted once (Ashcroft 0.764, Weksler 0.236) and both runs produce the
+  identical rectangles. What must not happen is adding the two runs'
+  *all-supplier* totals: 4.000 + 3.000 = 7.000 for what is really 6 unique
+  pages. It is the **page** that counts once, not the supplier's share.
+- Catalog-wide combined figures (e.g. Ashcroft + Weksler = 6.000) exist only
+  across runs. Per-supplier workbooks never print them; their "pending family"
+  line is scoped to that run's pages and labelled as such.
 - Extract filenames understate supplier counts. Several extracts contain
   suppliers not named in the filename, so each run re-scans every page for
   logos rather than trusting the file name.
