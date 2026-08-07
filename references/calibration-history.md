@@ -690,13 +690,117 @@ Windex and Scrubbing Bubbles — and moved four delivered figures:
 Everything else is unchanged, and every shared folio still agrees across runs (19
 comparisons, 0 mismatches).
 
+### 2026-08-07 — Essendant janitorial, second batch (Lysol/Reckitt, Rubbermaid, Simple Green, WypAll)
+
+Four more `Essendant_*` extracts, 8 pages carrying **7 unique folios** — 170, 171,
+172, 174, 183, 185, 186. Only **folio 186 is new**; the other six were all measured
+in the first Essendant batch. That makes this batch mostly a re-verification of that
+batch, and it passes: **every one of the 7 shared folios reproduces the earlier runs'
+rectangles exactly**, region for region, and **not one new logo signature was
+needed** — all 24 marks the deriver found were already registered.
+
+| Extract | Subject as billed | Folios | Subject's space |
+|---|---|---|---|
+| `Essendant_Reckitt_Benckiser_LYSOL.pdf` | Reckitt Benckiser | 170, 171, 172, 174 | **0.784** |
+| `Essendant_Rubbermaid.pdf` | Rubbermaid Commercial | 185, 186 | **0.423** |
+| `Essendant_Simple_Green.pdf` | Simple Green | 174 | **0.212** |
+| `Essendant_WypAll.pdf` | Kimberly-Clark (WypAll 0.652 + Scott 0.245) | 183 | **0.896** |
+
+All four: 0 invariant flags, 0 unresolved cells, every page tiles to 1.000. Overlays
+were checked visually on **all 8 pages**, not sampled.
+
+**LYSOL is not a brand mark here.** The extract is named for Lysol, but no Lysol logo
+heads any section — each one is headed by the **Reckitt Benckiser corporate mark**
+(66×29). Lysol is the product line; the space is Reckitt Benckiser's. The registry
+row now says so, because a reviewer reading only the filename would expect a Lysol
+line item.
+
+**The WypAll extract does not add to Kimberly-Clark.** Folio 183 is page 3 of
+`Essendant_KimberlyClark.pdf`, and its 0.896 is already inside that run's **1.438**.
+The `Essendant_WypAll.pdf` sheet is scoped to the entity and stamped with an explicit
+DO-NOT-ADD warning, and its filename carries the folio (`Kimberly-Clark_folio183_…`)
+so it cannot be mistaken for the entity-wide sheet. WypAll's own brand figure,
+**0.652 over one folio**, is on its sub-brand sheet.
+
+**Folio 186's split Boardwalk.** Boardwalk holds folio 186's full-width top tier
+(0.420) *and* a column cell below it (0.179). These stay two regions: the same-brand
+merge rule joins vertically adjacent cells *within one column*, and a full-width tier
+is not in a column. Boardwalk's folio-186 total is the sum, **0.599** — correct, but
+worth stating because a reader counting rows sees two Boardwalks on one page.
+
+#### The reproducibility failure this batch exposed
+
+The container was recycled between batches. Source PDFs are gitignored by design and
+the signature table was never committed under the name the README documented, so the
+checkout came back with **21 runs' provenance and no way to re-measure any of them**.
+Recovering it surfaced three real gaps, all now closed in committed code:
+
+1. **The band pin lived nowhere.** Every derived run recorded footer 746.9, but
+   `derive_regions.py` returns the raw rule position 746.9375; the difference was
+   being corrected by a hand step that existed only in a shell session. A MuPDF
+   upgrade (1.28 → 1.29) then started reporting that zero-height rule where it
+   previously had not, and **all 14 derived runs silently re-cut their bottom tier**
+   by 0.04 pt. `bands()` now snaps a detected boundary to the edition's calibrated
+   value when it lands within 0.5 pt, and reports anything further off instead of
+   overriding it. Billing geometry must not move when a dependency moves.
+2. **Re-deriving a run destroyed its provenance.** The deriver rewrote `meta` from
+   scratch, discarding `supplier`, `printed_folios`, `basis` and `assembled_from` —
+   the human-written record of what a run is and why its boundaries sit where they
+   do, none of it recoverable from the PDF. It now preserves those keys, and their
+   order, so re-deriving an unchanged run leaves the file byte-for-byte identical.
+3. **Reassembled runs could not be rebuilt.** `badger_meter` and `danfoss` are
+   measured over assembled PDFs whose manifests were committed but whose pages were
+   not. `scripts/assemble_run.py` now rebuilds either one from its own manifest and
+   verifies every page against its source extract by content hash *and* printed
+   folio, refusing to write a run it cannot verify.
+
+With those in place, **all 14 derived runs re-derive byte-identically** from the
+committed signature table, which is the check that says the recovery was faithful and
+that no delivered figure changed. The signature table's committed copy,
+`references/logo-signatures.json`, is now the table the commands actually take.
+
 ### Pending
 
-None of the originally-listed five extracts is outstanding. Suppliers now known to
-hold billable space with no run of their own: **Osborn** 0.455 (folio 184),
-**Warren Electric** 0.431 (670), **Parker Hannifin** 0.354 (674) + 1.730 (644–653)
-= 2.084 measured so far, **Cross** 1.779 (644–653), **GoldSpec** 0.806 (648),
-**Lake Monitors** 0.203 (665), **Danfoss/Vickers** 0.235 (678), **Donaldson**
-0.187 (678). Three suppliers are now known to hold billable space
-with no run of their own: **Osborn** (0.455 on folio 184), **Parker Hannifin**
-(0.354 on folio 674) and **Warren Electric** (0.431 on folio 670).
+No requested extract is outstanding. **25 runs now cover 146 unique printed folios.**
+
+**Suppliers holding billable space with no run of their own.** These figures are
+folio-deduplicated across every run and are complete only for the folios measured so
+far — each is a floor, not a catalog-wide total, because a supplier's other pages may
+sit in folios nobody has extracted yet.
+
+| Supplier | Measured so far | Folios |
+|---|---|---|
+| Parker Hannifin | 3.635 | 8 folios, 576–745 |
+| Martin | 1.797 | 493, 506, 507 |
+| GoldSpec | 1.401 | 648, 707 |
+| Reelcraft | 1.311 | 698, 701 |
+| Boardwalk | 1.189 | 182, 183, 186 |
+| Hi-Tech Duravent | 0.905 | 740, 742 |
+| fantastik | 0.813 | 170, 171, 172, 174 |
+| Nycoil | 0.761 | 608 |
+| Osborn | 0.704 | 184, 185 |
+| Master Lock | 0.504 | 49 |
+| Warren Electric | 0.431 | 670 |
+| Canfield Connector | 0.414 | 646 |
+
+Below 0.35 each, same basis: Raid 0.346, Northpointe Industries 0.291, Permatex 0.270,
+Concrobium 0.263, Windex 0.236, Ziploc 0.227, Loctite 0.224, Precision Brand 0.209,
+Lake Monitors 0.203, Roto-Rooter 0.197, PIP 0.192, Scrubbing Bubbles 0.191, Pure
+Bright 0.189, CRC 0.177, Rust-Oleum 0.175, Legris 0.172, OFF! 0.158, Drano 0.153,
+Sprayon 0.147, Krud Kutter 0.112, Mean Green 0.104.
+
+**Open for a customer ruling, not for measurement.** These do not block any figure
+above; they change how figures are combined on an invoice.
+
+- **The area-vs-slot convention** — every number in this repo is measured area. If
+  co-op billing is by advertising slot rather than area, all of them are restated.
+  This governs the whole repo, not one run.
+- **Roll-up families**: Weksler/Ashcroft; Warren Electric/API; Lake Monitors/Badger
+  Meter; GoldSpec/Brand Hydraulics; Nycoil + Canfield Connector/Danfoss;
+  Legris/Parker Hannifin; the SC Johnson brands (Windex, Ziploc, Drano, fantastik,
+  OFF!, Raid, Scrubbing Bubbles); and **Essendant** — whether the nine `Essendant_*`
+  extracts bill to the distributor or to each brand.
+- **Kimberly-Clark's roll-up rests on extract naming**, not page art: no KC lockup
+  appears on the WypAll, Scott, Kleenex or KleenGuard marks.
+- **"Cross"** has no legal entity name printed on any page it appears on.
+- **Folios 645–647** — whether they belong to Brand Hydraulics.

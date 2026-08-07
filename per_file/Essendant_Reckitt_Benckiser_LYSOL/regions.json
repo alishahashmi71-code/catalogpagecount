@@ -1,0 +1,323 @@
+{
+ "meta": {
+  "source_pdf": "Essendant_Reckitt_Benckiser_LYSOL.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Reckitt Benckiser",
+  "printed_folios": [
+   170,
+   171,
+   172,
+   174
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Janitorial/breakroom pages. Regions derived by scripts/derive_regions.py from the page geometry, then measured by Engine A. These pages are far denser than the industrial ones - a single page carries up to six manufacturers' sections - so most regions are small. The extract arrived named 'Essendant_<brand>': Essendant is a distributor, so if it is the billing entity these extracts' subjects roll up to it. That is UNCONFIRMED and reported as a pending family, never merged. Every logo mark on these pages was already a registered signature from the first Essendant batch - no new signatures were needed, which is itself a check on that batch's registrations. LYSOL is Reckitt Benckiser's product line, not a separate billing entity: the mark printed above every Lysol section is the Reckitt Benckiser corporate logo, so the space is attributed to Reckitt Benckiser. Folios 170, 171 and 172 were already measured in the essendant_clorox run and folio 174 in the essendant_pg and essendant_simplegreen runs; all four reproduce those runs' rectangles exactly.",
+  "per_file_note": "Per-file view of the essendant_lysol run: only the pages that came from Essendant_Reckitt_Benckiser_LYSOL.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Reckitt Benckiser is in suppliers/essendant_lysol/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Krud Kutter",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    201.63
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Krud Kutter@(40.5,54.0)"
+  },
+  {
+   "page": 1,
+   "supplier": "Sprayon",
+   "rect": [
+    0.0,
+    201.63,
+    303.75,
+    405.96
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Sprayon@(40.4,212.1)"
+  },
+  {
+   "page": 1,
+   "supplier": "Reckitt Benckiser",
+   "rect": [
+    0.0,
+    405.96,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Reckitt Benckiser@(40.5,416.2) | + logo Reckitt Benckiser@(40.5,602.4)"
+  },
+  {
+   "page": 1,
+   "supplier": "Clorox Professional Products",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    257.54
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Clorox Professional Products@(309.8,54.3)"
+  },
+  {
+   "page": 1,
+   "supplier": "fantastik",
+   "rect": [
+    303.75,
+    257.54,
+    603.0,
+    553.87
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo fantastik@(309.7,272.1)"
+  },
+  {
+   "page": 1,
+   "supplier": "Applied (house)",
+   "rect": [
+    303.75,
+    553.87,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: In Your Neighborhood We are 3,200+ customer-facing employee associates"
+  },
+  {
+   "page": 2,
+   "supplier": "Windex",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    378.36
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Windex@(30.1,49.5)"
+  },
+  {
+   "page": 2,
+   "supplier": "fantastik",
+   "rect": [
+    0.0,
+    378.36,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo fantastik@(36.2,409.9)"
+  },
+  {
+   "page": 2,
+   "supplier": "Clorox Professional Products",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    273.01
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Clorox Professional Products@(305.3,54.3)"
+  },
+  {
+   "page": 2,
+   "supplier": "Pure Bright",
+   "rect": [
+    299.25,
+    273.01,
+    603.0,
+    536.48
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Pure Bright@(304.6,307.2)"
+  },
+  {
+   "page": 2,
+   "supplier": "Reckitt Benckiser",
+   "rect": [
+    299.25,
+    536.48,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Reckitt Benckiser@(305.3,571.8)"
+  },
+  {
+   "page": 3,
+   "supplier": "Reckitt Benckiser",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    228.84
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Reckitt Benckiser@(40.5,54.3)"
+  },
+  {
+   "page": 3,
+   "supplier": "Clorox Professional Products",
+   "rect": [
+    0.0,
+    228.84,
+    303.75,
+    435.2
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Clorox Professional Products@(40.6,244.2)"
+  },
+  {
+   "page": 3,
+   "supplier": "Loctite",
+   "rect": [
+    0.0,
+    435.2,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Loctite@(40.5,474.5)"
+  },
+  {
+   "page": 3,
+   "supplier": "fantastik",
+   "rect": [
+    303.75,
+    228.84,
+    603.0,
+    497.09
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo fantastik@(309.7,243.7)"
+  },
+  {
+   "page": 3,
+   "supplier": "CRC",
+   "rect": [
+    303.75,
+    497.09,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo CRC@(309.9,512.1)"
+  },
+  {
+   "page": 4,
+   "supplier": "Simple Green",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    339.77
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Simple Green@(40.4,53.9)"
+  },
+  {
+   "page": 4,
+   "supplier": "P&G Professional",
+   "rect": [
+    0.0,
+    339.77,
+    303.75,
+    480.17
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo P&G Professional@(40.5,346.3)"
+  },
+  {
+   "page": 4,
+   "supplier": "Scrubbing Bubbles",
+   "rect": [
+    0.0,
+    480.17,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Scrubbing Bubbles@(40.5,486.5)"
+  },
+  {
+   "page": 4,
+   "supplier": "Reckitt Benckiser",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    223.76
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Reckitt Benckiser@(309.8,54.3)"
+  },
+  {
+   "page": 4,
+   "supplier": "Mean Green",
+   "rect": [
+    303.75,
+    223.76,
+    603.0,
+    371.36
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Mean Green@(309.7,232.3)"
+  },
+  {
+   "page": 4,
+   "supplier": "fantastik",
+   "rect": [
+    303.75,
+    371.36,
+    603.0,
+    588.41
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo fantastik@(309.7,379.9)"
+  },
+  {
+   "page": 4,
+   "supplier": "Concrobium",
+   "rect": [
+    303.75,
+    588.41,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Concrobium@(309.7,597.0)"
+  }
+ ]
+}

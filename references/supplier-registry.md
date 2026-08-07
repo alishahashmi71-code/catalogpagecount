@@ -39,13 +39,17 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 | DynaQuip | DynaQuip Controls | Own logo — blue "DynaQuip" + orange swoosh, 75×29 / 77×30 / 94×36 | Confirmed from page art (folios 576, 654, 655, 742–745) |
 | Legris | *(own entity — NOT merged)* | Own logo — black "legris" wordmark, no Parker lockup | **Roll-up unresolved** — see below |
 | Precision Brand | Precision Brand | Own logo — "PRECISION BRAND", 80×22 | Confirmed from page art (folio 704) |
-| KleenGuard / Scott / WypAll / Kleenex | Kimberly-Clark | Kimberly-Clark Professional brands | Confirmed by extract naming (`Essendant_KimberlyClark.pdf`); no KC lockup on the individual marks |
+| KleenGuard / Scott / WypAll / Kleenex | Kimberly-Clark | Kimberly-Clark Professional brands. WypAll 89×22, Scott 71×47 | Confirmed by extract naming (`Essendant_KimberlyClark.pdf`, and `Essendant_WypAll.pdf` for WypAll specifically); no KC lockup on the individual marks, so **the roll-up rests on the extract names, not the page art** |
 | Clorox Professional Products | Clorox Professional | Own logo | Confirmed from page art (folios 170–172) |
 | P&G Professional | P&G Professional | Own logo, 88×30 | Confirmed from page art (folios 174, 175, 178, 185) |
 | Dart | Dart | Own logo | Confirmed from page art (folio 185) |
 | Krystal | Krystal | Own logo | Confirmed from page art (folio 175) |
-| Windex, Ziploc, Drano, fantastik, OFF!, Raid, Scrubbing Bubbles | *(own entities — NOT merged)* | SC Johnson brands; no SCJ extract supplied and no SCJ lockup on the marks | **Roll-up unresolved** |
-| Rubbermaid Commercial, Boardwalk, Rust-Oleum, PIP, Master Lock, Simple Green, Mean Green, Concrobium, Roto-Rooter, Permatex, Krud Kutter, Sprayon, Reckitt Benckiser, Pure Bright, CRC, Loctite | *(own entities)* | Own logos on the janitorial pages | Confirmed from page art (folios 49, 170–185) |
+| Windex, Ziploc, Drano, fantastik, OFF!, Raid, Scrubbing Bubbles | *(own entities — NOT merged)* | SC Johnson brands; no SCJ extract supplied and no SCJ lockup on the marks | **Roll-up unresolved** — seen on folios 170–174, 182, 185 |
+| Rubbermaid Commercial | Rubbermaid Commercial | Own logo — "Rubbermaid" + "Commercial Products" lockup, 72×36 | Confirmed from page art (folios 185, 186); own extract `Essendant_Rubbermaid.pdf` |
+| Reckitt Benckiser | Reckitt Benckiser | Own CORPORATE logo, 66×29. **LYSOL is its product line, not a separate mark** — every Lysol section is headed by the Reckitt Benckiser logo, so Lysol space bills to Reckitt Benckiser | Confirmed from page art (folios 170–172, 174); own extract `Essendant_Reckitt_Benckiser_LYSOL.pdf` |
+| Simple Green | Simple Green | Own logo — green wordmark, 55×36 | Confirmed from page art (folio 174); own extract `Essendant_Simple_Green.pdf` |
+| Boardwalk | Boardwalk | Own logo — boxed "BOARDWALK" raster, 96×25 | Confirmed from page art (folios 182, 183, 185, 186) |
+| Rust-Oleum, PIP, Master Lock, Mean Green, Concrobium, Roto-Rooter, Permatex, Krud Kutter, Sprayon, Pure Bright, CRC, Loctite | *(own entities)* | Own logos on the janitorial pages | Confirmed from page art (folios 49, 170–186) |
 | Applied *(own logo heading a product section)* | *(house — not billed)* | Applied owns the catalog; its own branded sections are not supplier space | Confirmed from page art (folio 634 "Filter Cart") |
 | Nycoil | *(own entity — NOT merged)* | Own logo (black letters + red swoosh, 63×20), no Danfoss lockup, appears inside `Danfoss.pdf` | **Roll-up unresolved** — see below |
 | Anchor Wiping Cloth | Anchor Wiping Cloth Co. | Own logo — raster "A+" device, no wordmark | Logo confirmed from page art (folio 184); **the brand name is not readable from the art** — identity rests on extract naming + product category, worth a nod from the supplier master |

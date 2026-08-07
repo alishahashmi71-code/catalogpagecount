@@ -1,0 +1,8 @@
+page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordinates,section,note
+1,Simple Green,89536.39,0.211547,0.211547,yes,"0.0,45.0,303.8,339.8",,"logo Simple Green@(40.4,53.9)"
+1,P&G Professional,42646.5,0.100761,0.100761,yes,"0.0,339.8,303.8,480.2",,"logo P&G Professional@(40.5,346.3)"
+1,Scrubbing Bubbles,81019.24,0.191424,0.191424,yes,"0.0,480.2,303.8,746.9",,"logo Scrubbing Bubbles@(40.5,486.5)"
+1,Reckitt Benckiser,53493.93,0.12639,0.12639,yes,"303.8,45.0,603.0,223.8",,"logo Reckitt Benckiser@(309.8,54.3)"
+1,Mean Green,44169.3,0.104359,0.104359,yes,"303.8,223.8,603.0,371.4",,"logo Mean Green@(309.7,232.3)"
+1,fantastik,64952.21,0.153462,0.153462,yes,"303.8,371.4,603.0,588.4",,"logo fantastik@(309.7,379.9)"
+1,Concrobium,47428.13,0.112058,0.112058,yes,"303.8,588.4,603.0,746.9",,"logo Concrobium@(309.7,597.0)"

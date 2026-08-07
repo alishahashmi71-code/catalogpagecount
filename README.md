@@ -13,10 +13,12 @@ scripts/
   catalog_billing_workbook.py   measurement CSV -> 3-sheet .xlsx billing workbook
   subbrand_workbooks.py         one workbook per sub-brand, for every run
   per_file_workbooks.py         one workbook per source PDF
+  assemble_run.py               rebuild a reassembled run's PDF from its own manifest
   mini_xlsx.py                  stdlib-only .xlsx writer (no openpyxl dependency)
 references/
   supplier-registry.md          brand-as-logo'd -> billing entity, + edition geometry
   calibration-history.md        catalogs run so far and what each one taught us
+  logo-signatures.json          logo signature -> brand; the table the deriver reads
 suppliers/<name>/               one self-contained run per supplier (see below)
   regions.json                  the region spec, with the evidence for each boundary
   folio_map.json                PDF page -> printed page number
@@ -49,8 +51,11 @@ pip install pymupdf
 python3 scripts/catalog_page_counts.py selftest <catalog.pdf>
 
 # 2a. For a multi-page run, derive the region spec from the page geometry first
-#     (brands.json maps each logo signature to a brand; see derive_regions.py)
-python3 scripts/derive_regions.py <catalog.pdf> <brands.json> <regions.json>
+#     (the signature table maps each logo signature to a brand; see derive_regions.py.
+#      references/logo-signatures.json IS that table - it is committed, so a fresh
+#      checkout can re-derive every run. Register new signatures ONLY from
+#      `derive_regions.py dump-marks`, which prints what the deriver will match.)
+python3 scripts/derive_regions.py <catalog.pdf> references/logo-signatures.json <regions.json>
 
 # 2. Measure -> CSV + supplier rollup + audit overlay PNGs
 python3 scripts/catalog_page_counts.py measure <catalog.pdf> <regions.json> <out.csv> [overlay_dir]
@@ -143,6 +148,44 @@ and any page leaving more than 15% of its content area unattributed is flagged.
   acceptable substitute, even when the tooling is hard to install.
 - Catalog content stays with its owner — PDFs and rendered pages are not
   committed to this repo.
+- **Register a logo signature only from `derive_regions.py dump-marks`.** Cluster
+  boundaries depend on the deriver's own merge rules, so a signature read off any
+  other scanner describes a differently-sized cluster and will never match — the
+  section then reads as logo-less and its space is silently attributed to a
+  neighbour.
+- **An unidentified logo-shaped mark at a section's top blocks that cell.** It is
+  never absorbed by the nearest recognised logo; an unregistered brand must surface
+  as a review item, not as someone else's page space.
+- **Nothing a run depends on may live outside the repo.** A step that exists only in
+  a shell session is a step that will be lost, and a lost step is a figure nobody
+  can reproduce or defend.
+
+## Reproducing a run from a clean checkout
+
+Source PDFs are never committed (see `.gitignore`) — catalog content stays with its
+owner. Everything else needed to reproduce a figure is committed: the region spec with
+its evidence, the folio map, the measurement CSV, and `references/logo-signatures.json`.
+Given the extracts again:
+
+```bash
+# a normal run
+python3 scripts/derive_regions.py suppliers/<run>/<extract>.pdf \
+    references/logo-signatures.json suppliers/<run>/regions.json
+python3 scripts/catalog_page_counts.py measure suppliers/<run>/<extract>.pdf \
+    suppliers/<run>/regions.json suppliers/<run>/measurements.csv suppliers/<run>/overlays
+
+# a reassembled run (badger_meter, danfoss) - rebuild the assembled PDF first
+python3 scripts/assemble_run.py suppliers/danfoss <dir-holding-the-extracts>
+```
+
+Re-deriving an unchanged run rewrites `regions.json` **byte-for-byte identically**,
+including the human-written provenance in `meta`. That is the repo's regression test:
+if a dependency upgrade or a detection change moves anything, `git diff` shows exactly
+which runs moved and by how much. It has already caught one — a MuPDF upgrade started
+reporting the zero-height footer rule, which re-cut the bottom tier of all 14 derived
+runs by 0.04 pt. The band boundaries are now pinned to this edition's calibrated
+45.0 / 746.9 whenever detection lands within 0.5 pt of them, so **billing geometry
+does not move when a dependency moves**.
 
 ## Run status — Applied Industrial Technologies catalog
 
@@ -155,17 +198,17 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 | Behringer Corp. | `Behringer_Corp.pdf` | 678, 679 | **1.578** pages, 0 flags — done |
 | Brand Hydraulics Co. | `Brand_Hydraulics.pdf` | 644, 648–653 | **2.233** pages, 0 flags — done |
 | Anchor Wiping Cloth Co. | `Anchor_Wiping_Cloth_Co.pdf` | 184 | **0.545** pages, 0 flags — done |
-| Osborn | *(shares folio 184)* | 184 | 0.455 measured there; no run of its own yet |
+| Osborn | *(shares 184, 185)* | 184, 185 | 0.704 measured so far; no run of its own yet |
 | Warren Electric | *(shares folio 670)* | 670 | 0.431 measured there; roll-up to API unresolved |
-| Parker Hannifin | *(shares 674 + 649–653)* | 674, 649, 650, 651, 653 | 2.084 measured so far; no run of its own yet |
-| GoldSpec | *(shares folio 648)* | 648 | 0.806 measured there; roll-up to Brand unresolved |
+| Parker Hannifin | *(shares 576, 649–653, 674, 745)* | 8 folios | 3.635 measured so far; no run of its own yet |
+| GoldSpec | *(shares 648, 707)* | 648, 707 | 1.401 measured so far; roll-up to Brand unresolved |
 | Lake Monitors | *(shares folio 665)* | 665 | 0.203 measured there; roll-up to Badger unresolved |
 | Continental | `Continental.pdf` | 492–518, 598–603, 701–706, 714–716, 722–725, 733–739 | **37.838** pages, 0 flags — done (regions derived; corrected twice — 38.764 → 38.047 for folio 603's Reelcraft band, → 37.838 for folio 704's Precision Brand section) |
 | Danfoss | `Danfoss.pdf` + `_Vickers.pdf` + `_CharLynn.pdf` + `_Weatherhead.pdf` (reassembled) | 608, 621, 622, 640–643, 645, 646, 656–660, 678, 684–687, 692, 710 | **15.649** pages, 0 flags — done (regions derived; supersedes an earlier 9-page run that measured 7.230 over a subset) |
 | Brennan Industries | `Brennan_Industries.pdf` | 688–692, 739, 740 | **5.011** pages, 0 flags — done (regions derived) |
 | Cross | `Cross_Manufacturing_Inc.pdf` | 644, 650–653, 663 | **2.779** pages, 0 flags — done (regions derived) |
-| Martin | *(shares 493, 501)* | 493, 501 | 1.797 measured there; no run of its own yet |
-| Hi-Tech Duravent | *(shares folio 740)* | 740 | 0.714 measured there; no run of its own yet |
+| Martin | *(shares 493, 506, 507)* | 493, 506, 507 | 1.797 measured so far; no run of its own yet |
+| Hi-Tech Duravent | *(shares 740, 742)* | 740, 742 | 0.905 measured so far; no run of its own yet |
 | Northpointe Industries | *(shares folio 643)* | 643 | 0.291 measured there; no run of its own yet |
 | Nycoil | *(shares folio 608)* | 608 | 0.761 measured there; roll-up to Danfoss unresolved |
 | Canfield Connector | *(shares folio 646)* | 646 | 0.414 measured there; roll-up to Danfoss unresolved |
@@ -179,9 +222,16 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 | Clorox Professional | `Essendant_Clorox_Professional.pdf` | 170, 171, 172 | **0.462** pages, 0 flags — done (regions derived) |
 | Dart | `Essendant_Dart.pdf` | 185 | **0.150** pages, 0 flags — done (regions derived) |
 | Krystal | `Essendant_Krystal.pdf` | 175 | **0.148** pages, 0 flags — done (regions derived) |
+| Reckitt Benckiser | `Essendant_Reckitt_Benckiser_LYSOL.pdf` | 170, 171, 172, 174 | **0.784** pages, 0 flags — done (regions derived). LYSOL is the product line; the mark above each Lysol section is the Reckitt Benckiser corporate logo |
+| Rubbermaid Commercial | `Essendant_Rubbermaid.pdf` | 185, 186 | **0.423** pages, 0 flags — done (regions derived) |
+| Simple Green | `Essendant_Simple_Green.pdf` | 174 | **0.212** pages, 0 flags — done (regions derived) |
+| Kimberly-Clark *(WypAll extract)* | `Essendant_WypAll.pdf` | 183 | **0.896** on this folio (WypAll 0.652 + Scott 0.245), 0 flags. **Already inside the 1.438 above — do not add** |
 | Precision Brand | *(shares folio 704)* | 704 | 0.209 measured there; no run of its own yet |
-| Reelcraft | *(shares 603, 698)* | 603, 698 | 1.312 measured so far; no run of its own yet |
+| Reelcraft | *(shares 698, 701)* | 698, 701 | 1.311 measured so far; no run of its own yet |
 | Legris | *(shares folio 576)* | 576 | 0.172 measured there; roll-up to Parker unresolved |
+| Boardwalk | *(shares 182, 183, 186)* | 182, 183, 186 | 1.189 measured so far; no run of its own yet |
+| fantastik, Windex, Ziploc, Drano, OFF!, Raid, Scrubbing Bubbles | *(share the janitorial folios)* | 170–185 | 2.124 combined; all SC Johnson brands, **roll-up unresolved** — no SCJ extract supplied |
+| Master Lock, Rust-Oleum, PIP, Permatex, Roto-Rooter, Concrobium, Loctite, CRC, Pure Bright, Sprayon, Krud Kutter, Mean Green | *(share the janitorial folios)* | 49, 170–186 | each below 0.51; see the Pending table in `references/calibration-history.md` |
 
 The API Heat Transfer folios were previously recorded here as "670–674". They are
 **670, 671, 673, 674** — four pages, not five, and not contiguous: folio 672 is

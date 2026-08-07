@@ -29,13 +29,19 @@ brands.json maps a logo signature to a brand name, plus optional "exclude" list:
      "exclude": ["img:03e125f90f"]}
 """
 import json
+import os
 import sys
 from collections import defaultdict
 
 import fitz
 
+# The edition's calibrated bands, confirmed by hand off the printed art. Detection
+# below snaps to these when it lands within SNAP_PT, so the content band is the
+# same 701.9 pt in every run regardless of what the PDF library reports for a
+# zero-height rule. See bands().
 HEADER_FALLBACK = 45.0
 FOOTER_FALLBACK = 746.9
+SNAP_PT = 0.5
 FURNITURE = {(0.903, 0.907, 0.91), (0.577, 0.586, 0.596), (1.0, 1.0, 1.0)}
 MINW, MAXW, MINH, MAXH = 38.0, 240.0, 10.0, 56.0
 COLX = [35.6, 36.0, 36.1, 40.4, 40.5, 44.2, 305.2, 305.6, 309.7, 310.0]
@@ -64,6 +70,19 @@ def at_column(x):
 
 # ---------------------------------------------------------------- page features
 def bands(pg):
+    """The header and footer band boundaries, snapped to the edition's calibration.
+
+    Both are detected off the page's own art, but a detected value that lands
+    within SNAP_PT of the calibrated band is snapped to it. The footer rule is
+    drawn at y=746.9375 and the edition's confirmed footer band starts at 746.9,
+    so an unsnapped run measures a content band 0.04 pt shorter and every area on
+    the page shifts in the 5th decimal. Worse, whether the rule is reported at all
+    depends on the PDF library build - it is zero-height, and a MuPDF upgrade
+    started returning it, which silently re-cut the bottom tier of all 14 derived
+    runs. Billing figures must not move when a dependency moves, so the band is
+    pinned. A detection further off than SNAP_PT is a genuinely different layout:
+    it is used as-is and reported, not silently overridden.
+    """
     pr = pg.rect
     header = None
     for dr in pg.get_drawings():
@@ -73,7 +92,16 @@ def bands(pg):
     rules = [dr["rect"] for dr in pg.get_drawings()
              if dr["rect"].width > 0.5 * pr.width and dr["rect"].height < 2.0]
     below = [r.y0 for r in rules if r.y0 > 0.85 * pr.height]
-    return (header or HEADER_FALLBACK), (max(below) if below else FOOTER_FALLBACK)
+    return (snap(header, HEADER_FALLBACK, pg),
+            snap(max(below) if below else None, FOOTER_FALLBACK, pg))
+
+
+def snap(detected, calibrated, pg):
+    if detected is None or abs(detected - calibrated) <= SNAP_PT:
+        return calibrated
+    print(f"!! p{pg.number + 1}: band detected at {detected:.4f} is more than "
+          f"{SNAP_PT} pt off the calibrated {calibrated} - using the detected value")
+    return detected
 
 
 def logos(doc, pg, table, header_h, footer_y, gutter_xs=(), keep_unknown=False):
@@ -438,9 +466,22 @@ def main():
     hh, fy = sorted(metas)[0]
     if len(metas) > 1:
         print(f"!! pages disagree on bands: {sorted(metas)} - using {hh}/{fy}")
-    json.dump({"meta": {"source_pdf": pdf, "header_h": hh, "footer_y": fy,
-                        "derived_by": "scripts/derive_regions.py"},
-               "regions": regions}, open(out_path, "w"), indent=1)
+    meta = {"source_pdf": os.path.basename(pdf), "header_h": hh, "footer_y": fy,
+            "derived_by": "scripts/derive_regions.py"}
+    # Re-deriving a run must not wipe the descriptive provenance a human wrote on
+    # it (supplier, printed_folios, basis, assembled_from). Those keys are how a
+    # reviewer knows what the run is and why its boundaries are where they are, and
+    # they cannot be recovered from the PDF. Keys this pass computes always win.
+    if os.path.exists(out_path):
+        prior = json.load(open(out_path)).get("meta", {})
+        if prior.get("source_pdf", "").startswith(os.path.basename(pdf)):
+            meta["source_pdf"] = prior["source_pdf"]  # keeps the "(reassembled)" tag
+        # Preserve the prior key ORDER too, so re-deriving an unchanged run rewrites
+        # the file byte-for-byte and `git diff` stays empty.
+        merged = {k: meta.get(k, prior[k]) for k in prior}
+        merged.update({k: v for k, v in meta.items() if k not in merged})
+        meta = merged
+    json.dump({"meta": meta, "regions": regions}, open(out_path, "w"), indent=1)
     print(f"{len(regions)} regions over {doc.page_count} pages -> {out_path}")
     tot = defaultdict(float)
     for r in regions:

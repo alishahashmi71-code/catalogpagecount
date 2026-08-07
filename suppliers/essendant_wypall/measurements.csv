@@ -1,0 +1,5 @@
+page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordinates,section,note
+1,Boardwalk,43867.06,0.103644,0.103644,yes,"0.0,45.0,299.2,191.6",,"logo Boardwalk@(36.0,53.9)"
+1,Scott,103486.63,0.244507,0.244507,yes,"0.0,191.6,299.2,537.4",,"logo Scott@(36.0,197.7)"
+1,WypAll,62689.88,0.148117,0.148117,yes,"0.0,537.4,299.2,746.9",,"logo WypAll@(35.7,543.5)"
+1,WypAll,213202.12,0.503731,0.503731,yes,"299.2,45.0,603.0,746.9",,"logo WypAll@(304.9,54.0) | + logo WypAll@(304.9,322.8) | + logo WypAll@(304.9,542.2)"
