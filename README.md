@@ -98,11 +98,18 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 | Ashcroft | `Ashcroft.pdf` | 757–760 | **3.764** pages, 0 flags — done, re-verified |
 | Weksler | `Ashcroft_Weksler.pdf` | 755, 756, 759 | **2.236** pages, 0 flags — done, re-verified |
 | API Heat Transfer | `API_Heat_Transfer_...pdf` | 670, 671, 673, 674 | **3.092** pages, 0 flags — done |
-| Badger Meter | `Badger_Meter_Blancett.pdf` | 665 | not yet run |
+| Badger Meter | `Badger_Meter_Blancett.pdf` + `_FloTech.pdf` + `_Hedland.pdf` (reassembled) | 665–669 | **4.613** pages, 0 flags — done |
+| Behringer Corp. | `Behringer_Corp.pdf` | 678, 679 | **1.578** pages, 0 flags — done |
+| Brand Hydraulics Co. | `Brand_Hydraulics.pdf` | 644, 648–653 | **2.233** pages, 0 flags — done |
 | Anchor Wiping Cloth Co. | `Anchor_Wiping_Cloth_Co.pdf` | 184 | **0.545** pages, 0 flags — done |
 | Osborn | *(shares folio 184)* | 184 | 0.455 measured there; no run of its own yet |
 | Warren Electric | *(shares folio 670)* | 670 | 0.431 measured there; roll-up to API unresolved |
-| Parker Hannifin | *(shares folio 674)* | 674 | 0.354 measured there; no run of its own yet |
+| Parker Hannifin | *(shares 674 + 649–653)* | 674, 649, 650, 651, 653 | 2.084 measured so far; no run of its own yet |
+| Cross | *(shares 644–653)* | 644, 650, 651, 652, 653 | 1.779 measured there; no run of its own yet |
+| GoldSpec | *(shares folio 648)* | 648 | 0.806 measured there; roll-up to Brand unresolved |
+| Danfoss (Vickers) | *(shares folio 678)* | 678 | 0.235 measured there; no run of its own yet |
+| Donaldson | *(shares folio 678)* | 678 | 0.187 measured there; no run of its own yet |
+| Lake Monitors | *(shares folio 665)* | 665 | 0.203 measured there; roll-up to Badger unresolved |
 
 The API Heat Transfer folios were previously recorded here as "670–674". They are
 **670, 671, 673, 674** — four pages, not five, and not contiguous: folio 672 is
@@ -141,8 +148,23 @@ compared):
   confirmation of the folio-673 house-box boundary (a midpoint there would have
   given 3.517).
 - **Extract filenames keep understating supplier counts.** Anchor's extract
-  contained Osborn; API's contained Warren Electric *and* Parker, neither named in
-  the filename.
+  contained Osborn; API's contained Warren Electric *and* Parker; Behringer's
+  contained Vickers/Danfoss *and* Donaldson; Brand Hydraulics' contained Parker,
+  Cross *and* GoldSpec. Seven runs, seven filenames that named fewer suppliers than
+  the pages carried. Always re-scan every page.
+- **Never exclude pure black from the logo scan.** Parker's mark is a black
+  65.7 × 25.2 pt rect. Skipping black — tempting, since black is also body-text art
+  and the DROP-SHIP icons — hid all seven Parker marks in the Brand Hydraulics
+  extract and made 1.730 pages look logo-less. Filter black by logo-like
+  *dimensions* instead.
+- **Product-family names are not ownership evidence.** "Colorflow" reads like a
+  Brand Hydraulics line and sits in the Brand Hydraulics extract; the logos above
+  those sections are Parker's. "Rexroth" appears in a Cross heading and owns
+  nothing. Ownership comes from the mark above the block, full stop.
+- **One supplier can arrive as several files.** Badger Meter came as three
+  extracts covering contiguous folios 665–669; they were reassembled in folio order
+  and measured once, each page hash-verified against its origin, so the entity has
+  one total and one workbook.
 
 ## Known gap
 

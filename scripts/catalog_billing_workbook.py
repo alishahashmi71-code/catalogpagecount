@@ -37,14 +37,29 @@ DRAFT_STAMP = "DRAFT - FOR FINANCE REVIEW - NOT FOR INVOICING"
 # Extend as new brand families are confirmed; see references/supplier-registry.md.
 MAP = {
     "Thermal Transfer Products": "API Heat Transfer",
+    # Badger Meter brand family. Blancett / Flo-tech / Hedland each arrived in an
+    # extract named Badger_Meter_*, which is Applied's own grouping; none of the
+    # three logos carries a Badger Meter lockup on the page.
     "Blancett": "Badger Meter",
-    "Lake Monitors": "Badger Meter",
+    "Flo-tech": "Badger Meter",
+    "Hedland": "Badger Meter",
+    # NOT mapped: Lake Monitors. It appears INSIDE the Blancett extract without
+    # being named in the filename and with no Badger lockup on its logo - the same
+    # situation as Warren Electric inside the API extract. Kept as its own entity
+    # and surfaced as a pending family below, per the never-silently-merge rule.
     "Anchor Wiping Cloth": "Anchor Wiping Cloth Co.",
     "Osborn": "Osborn",
     "Ashcroft": "Ashcroft",
     "Weksler": "Weksler",
     "Warren Electric": "Warren Electric",
     "Parker": "Parker Hannifin",
+    "Vickers": "Danfoss",              # logo lockup reads "VICKERS by Danfoss"
+    "Donaldson": "Donaldson",
+    "Behringer": "Behringer Corp.",
+    "Brand Hydraulics": "Brand Hydraulics Co.",
+    "Cross": "Cross",                  # own logo; no fuller legal name on the page
+    # NOT mapped: GoldSpec. Four marks on folio 648 inside the Brand Hydraulics
+    # extract, no parent lockup - roll-up unknown, see pending families.
 }
 
 # Entity groupings that are SUSPECTED but not confirmed by the catalog art.
@@ -53,6 +68,10 @@ PENDING_FAMILIES = {
     "Ashcroft / Weksler (if Weksler rolls up to Ashcroft)": ["Ashcroft", "Weksler"],
     "API Heat Transfer / Warren Electric (if Warren Electric rolls up to API)":
         ["API Heat Transfer", "Warren Electric"],
+    "Badger Meter / Lake Monitors (if Lake Monitors rolls up to Badger Meter)":
+        ["Badger Meter", "Lake Monitors"],
+    "Brand Hydraulics Co. / GoldSpec (if GoldSpec rolls up to Brand Hydraulics)":
+        ["Brand Hydraulics Co.", "GoldSpec"],
 }
 
 HDR = Style(bold=True, bg="1F3864", color="FFFFFF", size=11)

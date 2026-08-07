@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "supplier": "Behringer Corp.",
+    "source_pdf": "Behringer_Corp.pdf",
+    "catalog": "Applied Industrial Technologies master catalog",
+    "printed_folios": [678, 679],
+    "page_size_pt": [603, 783],
+    "header_h": 45.0,
+    "footer_y": 746.9,
+    "basis": "Header and footer bands derived from this PDF's own art (masthead fill to y=45, full-width rule at 746.9). Section boundaries are the layout's own full-width stroked rules. Regions run full-bleed to the page edges so side margins are attributed rather than left unaccounted.",
+    "brand_fills": {"Behringer": [0.73, 0.126, 0.146], "Donaldson": [0.0, 0.46, 0.749]}
+  },
+  "regions": [
+    {"page": 1, "supplier": "Vickers",
+     "section": "Hydraulic filter section (top tier)",
+     "rect": [0, 45.0, 603, 209.71], "billable": true,
+     "note": "NOT Behringer - 'VICKERS by Danfoss' raster logo (91x41) at (40.5,54.0). The logo lockup names Danfoss, so it bills to Danfoss on the same basis as TTP -> API Heat Transfer. Ends at the layout's rule y=209.71. Measured here so folio 678 tiles; it belongs on a Danfoss billing sheet."},
+    {"page": 1, "supplier": "Donaldson",
+     "section": "Filtration section (middle tier)",
+     "rect": [0, 209.71, 603, 340.95], "billable": true,
+     "note": "NOT Behringer - 'Donaldson FILTRATION SOLUTIONS' vector logo (fill 0.0,0.46,0.749) at x=40.5 y=218.8, own logo with no parent lockup. Between rules y=209.71 and y=340.95. Measured here so folio 678 tiles; it belongs on a Donaldson billing sheet."},
+    {"page": 1, "supplier": "Behringer",
+     "section": "Behringer section (bottom tier)",
+     "rect": [0, 340.95, 603, 746.9], "billable": true,
+     "note": "BEHRINGER vector wordmark (fill 0.73,0.126,0.146) at x=40.5 y=350.5, below the rule y=340.95. Runs to the footer band."},
+
+    {"page": 2, "supplier": "Behringer",
+     "section": "Twin Pipe Clamp and four further Behringer sections",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Whole page is Behringer: FIVE Behringer wordmarks at (36.0,54.7) full-width tier, then a two-column tier below rule y=242.50 with marks at (36.0,255.2) and (305.2,253.8), and lower marks at (36.0,492.2) and (305.2,519.4) below the column-local rules y=479.50 (left, x 36.0-293.3) and y=493.18 (right, x 305.2-562.5). Printed gutter at x=299.25 (y 252.1-738.3). No other supplier's brand fill anywhere in the content band, so measured as one block."}
+  ]
+}

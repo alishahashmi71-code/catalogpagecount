@@ -286,8 +286,143 @@ check, not a validation against ground truth. Both runs could be identically
 wrong about a business convention (area vs. slot, the Weksler roll-up). A human
 answer key is still owed before invoicing.
 
+### 2026-08-06 — Badger Meter (three extracts, reassembled)
+
+**Source:** three files — `Badger_Meter_Blancett.pdf` (folio 665),
+`Badger_Meter_FloTech.pdf` (666), `Badger_Meter_Hedland.pdf` (667–669).
+**Engine:** A (PyMuPDF 1.28.0). Self-test passed; geometry re-derived.
+
+**Result: Badger Meter = 4.613 pages.** 8 regions, **0 invariant flags**.
+Badger 4.613 + Lake Monitors 0.203 + house 0.184 = **5.000** exactly.
+
+| Folio | Badger share | Brand as logo'd |
+|---|---|---|
+| 665 | 0.613 | Blancett (left lower + whole right column) |
+| 666 | 1.000 | Flo-tech (five marks) |
+| 667 | 1.000 | Hedland |
+| 668 | 1.000 | Hedland |
+| 669 | 1.000 | Hedland |
+
+Notes:
+
+1. **Reassembly, not three runs.** The folios are contiguous (665–669) with no
+   page in more than one file, so the parts were joined in printed-folio order and
+   measured once — the skill's step-1 instruction for a supplier whose space
+   arrives split. Every assembled page was verified byte-identical to its origin
+   by text+drawing hash before measuring. Three separate runs would have produced
+   three workbooks for one billing entity and no single defensible total.
+2. **None of the three Badger brands carries a Badger Meter lockup.** Blancett,
+   Flo-tech and Hedland all show their own logo only. The grouping rests entirely
+   on Applied's extract naming (`Badger_Meter_*`), which is the customer's own
+   grouping — the same basis the registry already accepted for Blancett, now
+   extended to Flo-tech and Hedland.
+3. **Lake Monitors is on folio 665 and is NOT in the total.** Its vector mark
+   (fill `0.299,0.512,0.766`) owns the top of the left column, 0.203 pages, and
+   carries no Badger lockup — the Warren Electric situation exactly. The registry
+   had it mapped straight to Badger Meter while simultaneously recording its
+   status as "Inferred", which silently merged an unconfirmed roll-up. Removed
+   from `MAP` and added to `PENDING_FAMILIES`; combined would be 4.816.
+4. **Column-local rules matter here.** Folio 665's two columns break at different
+   heights — left at y=332.78 (x 36.0–293.3), right at y=302.37 (x 305.6–562.9).
+   Treating either as full-width would have moved Lake Monitors' boundary.
+
+### 2026-08-06 — Behringer Corp.
+
+**Source:** `Behringer_Corp.pdf`, 2 pages, printed folios **678, 679**.
+**Engine:** A (PyMuPDF 1.28.0). Self-test passed; geometry re-derived.
+
+**Result: Behringer Corp. = 1.578 pages.** 4 regions, **0 invariant flags**.
+Behringer 1.578 + Vickers 0.235 + Donaldson 0.187 = **2.000** exactly.
+
+| Folio | Behringer share | Also on the page |
+|---|---|---|
+| 678 | 0.578 | Vickers 0.235 (top), Donaldson 0.187 (middle) |
+| 679 | 1.000 | — |
+
+Notes:
+
+1. **Two new suppliers, neither in the filename.** Folio 678 is a three-supplier
+   page: "VICKERS by Danfoss" (raster, top), "Donaldson FILTRATION SOLUTIONS"
+   (vector, middle), Behringer (vector, bottom).
+2. **Vickers bills to Danfoss on the TTP precedent.** Its logo lockup reads
+   "VICKERS **by Danfoss**", the same kind of evidence as "AN API HEAT TRANSFER
+   COMPANY" on the TTP mark — confirmed from page art, not inferred.
+
+### 2026-08-06 — Brand Hydraulics Co.
+
+**Source:** `Brand_Hydraulics.pdf`, **7 pages** (the upload banner said 12 — the
+PDF's own count governs), printed folios **644, 648, 649, 650, 651, 652, 653**.
+**Engine:** A (PyMuPDF 1.28.0). Self-test passed; geometry re-derived.
+
+**Result: Brand Hydraulics Co. = 2.233 pages.** 22 regions, **0 invariant flags**.
+Brand 2.233 + Cross 1.779 + Parker 1.730 + GoldSpec 0.806 + house 0.452 =
+**7.000** exactly. The most crowded extract measured so far: four billing entities
+across seven pages, and **not one page belongs to a single supplier**.
+
+| Folio | Brand share | Others on the page |
+|---|---|---|
+| 644 | 0.342 | Cross 0.658 |
+| 648 | 0.194 | GoldSpec 0.806 |
+| 649 | 0.373 | Parker 0.512, house 0.115 |
+| 650 | 0.299 | Parker 0.513, Cross 0.188 |
+| 651 | 0.396 | Cross 0.126, Parker 0.479 |
+| 652 | 0.303 | Cross 0.474, house 0.224 |
+| 653 | 0.328 | Cross 0.333, Parker 0.225, house 0.113 |
+
+Notes:
+
+1. **The black-logo trap — the most important finding in this batch.** Parker's
+   mark on these pages is a **black filled rect 65.7 × 25.2 pt** with reversed
+   white type. Every fill-cluster recipe in this repo had been skipping pure black,
+   because black is also the body-text and DROP-SHIP-icon colour. That skip hid
+   **all seven** Parker marks, and their sections then looked logo-less: the top of
+   folio 650, both columns of 649's lower tier, the bottom of 651, and 653's right
+   column — 1.730 pages that would have been mis-billed or flagged. **Filter black
+   by logo-like dimensions; never exclude the colour.** Recorded in the registry
+   and in this run's `regions.json` as `parker_warning`.
+2. **"Colorflow" is Parker's, not Brand's.** The heading chain from folio 649
+   ("Colorflow Needle Valve") to 650 ("Colorflow Flow Control") sits under Parker
+   marks on both pages. Had the black marks stayed hidden, the continuation rule
+   plus the extract name would have pointed at Brand Hydraulics — a plausible,
+   confident, wrong answer. Product-family names are not ownership evidence.
+3. **Identical heading, different supplier, same page.** Folio 652 carries
+   "In-Line Monoblock Valve" twice — once under two Cross logos (top tier, both
+   columns) and once under the Brand logo (below the rule at y=377.54).
+   Disambiguated by position, confirmed visually.
+4. **First single-column house box.** Folio 653's "Conveniently Located Wherever
+   You Are" box occupies only the right column (`[305.7,588.9,562.0,737.3]`), so it
+   closes Parker's column while Cross runs on to the footer on the left. Earlier
+   house boxes were all full-width.
+5. **Columns break at different heights on folio 650** — left at y=305.66, right at
+   y=271.09 — so Parker needs two regions on that page rather than one.
+6. **A keyword scan would invent a supplier.** Folio 644's Cross heading reads
+   "Aluminum Gear Pump (Rexroth Interchangeable)". Rexroth owns no space anywhere
+   in the extract.
+7. **GoldSpec owns folio 648's whole upper band** (0.806, four marks) with no
+   parent lockup. Reported as its own entity plus a pending family with Brand
+   Hydraulics; combined would be 3.039.
+
+**Open questions for the customer (this batch):**
+
+- **Does Lake Monitors roll up to Badger Meter?** (4.613 vs 4.816 combined.)
+- **Does GoldSpec roll up to Brand Hydraulics Co.?** (2.233 vs 3.039 combined.)
+- **Is "Cross" the full billing entity name?** The logo shows only "CROSS"; no
+  legal name appears on the page. It holds 1.779 pages and needs a supplier-master
+  match before invoicing.
+- **Are folios 645–647 meant to be in the Brand Hydraulics extract?** They are
+  absent, so the extract is non-contiguous.
+- **Same area-vs-slot question as every prior run** — several of these pages are
+  lopsided two-column splits where the two conventions diverge noticeably.
+
+**Match rate vs. human answer key:** not applicable — none supplied.
+
 ### Pending
 
-Badger Meter — not yet run. Three suppliers are now known to hold billable space
+None of the originally-listed five extracts is outstanding. Suppliers now known to
+hold billable space with no run of their own: **Osborn** 0.455 (folio 184),
+**Warren Electric** 0.431 (670), **Parker Hannifin** 0.354 (674) + 1.730 (644–653)
+= 2.084 measured so far, **Cross** 1.779 (644–653), **GoldSpec** 0.806 (648),
+**Lake Monitors** 0.203 (665), **Danfoss/Vickers** 0.235 (678), **Donaldson**
+0.187 (678). Three suppliers are now known to hold billable space
 with no run of their own: **Osborn** (0.455 on folio 184), **Parker Hannifin**
 (0.354 on folio 674) and **Warren Electric** (0.431 on folio 670).

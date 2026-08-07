@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "supplier": "Badger Meter",
+    "source_pdf": "Badger_Meter_assembled.pdf (reassembled - see assembled_from)",
+    "assembled_from": [
+      {"page": 1, "folio": 665, "source": "Badger_Meter_Blancett.pdf p1", "sha12": "d64e0e17b6df"},
+      {"page": 2, "folio": 666, "source": "Badger_Meter_FloTech.pdf p1", "sha12": "9490f9d989b8"},
+      {"page": 3, "folio": 667, "source": "Badger_Meter_Hedland.pdf p1", "sha12": "a597d4aa09e4"},
+      {"page": 4, "folio": 668, "source": "Badger_Meter_Hedland.pdf p2", "sha12": "1a2e3926208f"},
+      {"page": 5, "folio": 669, "source": "Badger_Meter_Hedland.pdf p3", "sha12": "31e6a9b242e5"}
+    ],
+    "catalog": "Applied Industrial Technologies master catalog",
+    "printed_folios": [665, 666, 667, 668, 669],
+    "page_size_pt": [603, 783],
+    "header_h": 45.0,
+    "footer_y": 746.9,
+    "basis": "Badger Meter's space arrived as THREE separate extracts (Blancett 665, Flo-Tech 666, Hedland 667-669). The folios are contiguous with no page appearing twice, so the parts were reassembled in printed-folio order and measured as one run - each source page verified byte-identical to its origin by text+drawing hash (see assembled_from). Header/footer bands derived from the page art (masthead fill to y=45, full-width rule at 746.9). Section boundaries are the layout's own column-local rules; the house boundary is the callout box's own border. Regions run full-bleed so margins are attributed.",
+    "brand_fills": {"Lake Monitors": [0.299, 0.512, 0.766], "MaintenancePRO (house)": [0.118, 0.098, 0.415]}
+  },
+  "regions": [
+    {"page": 1, "supplier": "Lake Monitors",
+     "section": "Flow Rate Transmitter",
+     "rect": [0, 45.0, 299.25, 332.78], "billable": true,
+     "note": "NOT Blancett - 'LAKE MONITORS' vector logo (fill 0.299,0.512,0.766) at x=35.9 y=54.0, left column only, carrying NO Badger Meter lockup. Left column ends at that column's own rule y=332.78 (x 36.0-293.3), below which the column is Blancett. Roll-up to Badger Meter is INFERRED, not confirmed from page art - reported as its own entity, see registry."},
+    {"page": 1, "supplier": "Blancett",
+     "section": "Model 1100 Turbine Flow Meter",
+     "rect": [0, 332.78, 299.25, 618.0], "billable": true,
+     "note": "Blancett raster logo (109x22) at x=35.6 y=345.0, below the left column's rule y=332.78. Ends at the top border of the Applied house callout box (y=618.0)."},
+    {"page": 1, "supplier": "Blancett",
+     "section": "Model 1100 Turbine Flow Meters Repair Kit / B2900 Flow Monitor",
+     "rect": [299.25, 45.0, 603, 618.0], "billable": true,
+     "note": "Right column, two Blancett sections - raster logos at x=305.2 y=54.0 and x=305.2 y=330.9, separated by that column's own rule y=302.37 (x 305.6-562.9). Both Blancett, so measured as one column block. Printed gutter rule at x=299.25 (y 54.0-605.4)."},
+    {"page": 1, "supplier": "Applied (house)",
+     "section": "MaintenancePRO Technical Training promo box",
+     "rect": [0, 618.0, 603, 746.9], "billable": false,
+     "note": "HOUSE CONTENT - NOT BILLED. Applied's own MaintenancePRO promo, stroked box [36.5,618.0,562.0,738.1] with the MaintenancePRO logo (fill 0.118,0.098,0.415) at x=398.5 y=689.7 and a QR code. Full width, so it ends both columns. Excluded and not redistributed."},
+
+    {"page": 2, "supplier": "Flo-tech",
+     "section": "Classic Turbine Flow Sensor / PFM6 Digital Portable Hydraulic Tester / three further Flo-tech sections",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Whole page is Flo-tech: FIVE Flo-tech raster logos (99x22) at (40.5,54.0), (309.7,54.0), (40.5,354.3), (309.7,437.9), (40.5,623.7). Two-column page (printed gutter x=303.75, y 54.0-550.8) with rules at y=334.35, 401.4, 587.24, but no other supplier's logo or brand fill anywhere in the content band, so it is measured as one block."},
+
+    {"page": 3, "supplier": "Hedland",
+     "section": "Variable Area Flow Meter sections (2)",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Whole page is Hedland: raster logos (107x22) at (36.0,54.0) and (36.0,414.4), rule y=370.9. No other supplier fill or logo on the page."},
+    {"page": 4, "supplier": "Hedland",
+     "section": "Variable Area Flow Meter sections (3)",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Whole page is Hedland: raster logos at (40.5,54.0), (40.5,277.8), (40.5,560.6), rules y=262.58 and y=545.33. No other supplier fill or logo on the page."},
+    {"page": 5, "supplier": "Hedland",
+     "section": "Variable Area Flow Meter",
+     "rect": [0, 45.0, 603, 746.9], "billable": true,
+     "note": "Whole page is Hedland: single raster logo at (36.0,54.0), no separator rules - one section spanning the content band. No other supplier fill or logo on the page."}
+  ]
+}

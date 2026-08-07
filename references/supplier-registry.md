@@ -11,9 +11,17 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 | Weksler | Weksler | Own logo — vector, brand fill `0.0, 0.441, 0.674` | **Roll-up unresolved** — see below |
 | Thermal Transfer Products (TTP) | API Heat Transfer | Logo lockup reads "AN **API** HEAT TRANSFER COMPANY" — vector art | Confirmed from page art (folios 670, 671, 673, 674) |
 | Warren Electric Heating Technologies | Warren Electric | Own logo — **raster** image, no API lockup | **Roll-up unresolved** — see below |
-| Blancett | Badger Meter | Badger Meter industrial flow brand | Confirmed by extract naming (`Badger_Meter_Blancett.pdf`) |
-| Parker | Parker Hannifin | Own logo — black vector wordmark | Confirmed from page art (folio 674) |
-| Lake Monitors | Badger Meter | Badger Meter industrial flow brand | Inferred — confirm with supplier master |
+| Blancett | Badger Meter | Badger Meter industrial flow brand | Confirmed by extract naming (`Badger_Meter_Blancett.pdf`); **no Badger lockup on the logo** |
+| Flo-tech | Badger Meter | Badger Meter hydraulic diagnostics brand | Confirmed by extract naming (`Badger_Meter_FloTech.pdf`); no Badger lockup on the logo (folio 666) |
+| Hedland | Badger Meter | Badger Meter variable-area flow brand | Confirmed by extract naming (`Badger_Meter_Hedland.pdf`); no Badger lockup on the logo (folios 667–669) |
+| Parker | Parker Hannifin | Own logo — **black** vector rect 65.7×25.2 pt, reversed white type | Confirmed from page art (folios 674, 649, 650, 651, 653) — see the black-logo warning below |
+| Lake Monitors | *(own entity — NOT merged)* | Own logo, no Badger lockup, appears inside the Blancett extract | **Roll-up unresolved** — see below |
+| Vickers | Danfoss | Logo lockup reads "VICKERS **by Danfoss**" | Confirmed from page art (folio 678) |
+| Donaldson | Donaldson | Own logo, no parent lockup | Confirmed from page art (folio 678) |
+| Behringer | Behringer Corp. | Own logo | Confirmed from page art (folios 678, 679) |
+| Brand Hydraulics | Brand Hydraulics Co. | Own logo — raster, dark red, 74×32 pt | Confirmed from page art (folios 644–653) |
+| Cross | Cross | Own logo — vector, fill `0.162,0.206,0.512` | Logo confirmed; **no fuller legal name appears on any page** — match to the supplier master before invoicing |
+| GoldSpec | *(own entity — NOT merged)* | Own logo, no parent lockup, appears inside the Brand Hydraulics extract | **Roll-up unresolved** — see below |
 | Anchor Wiping Cloth | Anchor Wiping Cloth Co. | Own logo — raster "A+" device, no wordmark | Logo confirmed from page art (folio 184); **the brand name is not readable from the art** — identity rests on extract naming + product category, worth a nod from the supplier master |
 | Osborn | Osborn | Own logo — blue vector wordmark, fill `0.0,0.334,0.721` | Confirmed from page art |
 | Applied / MaintenancePRO | *(house — not billed)* | Applied's own promo | Confirmed from page art |
@@ -34,6 +42,15 @@ are never silently merged, because either reading changes the invoice.
    **Confirmed by measurement 2026-08-06:** API 3.092007 + Warren 0.431272 =
    3.523279 → 3.523, reproduced independently by the API Heat Transfer run without
    reference to this figure. Reported separately as 3.092 and 0.431.
+3. **Lake Monitors → Badger Meter?** Owns the top of folio 665's left column
+   (0.203), inside `Badger_Meter_Blancett.pdf`, with no Badger lockup on its logo.
+   Combined with Badger Meter would be **4.816** pages over folios 665–669.
+   *This entry was previously mapped straight to Badger Meter in `MAP` while its
+   status here read "Inferred" — an unconfirmed roll-up being silently merged,
+   which is exactly what this section exists to prevent. Corrected 2026-08-06.*
+4. **GoldSpec → Brand Hydraulics Co.?** Four marks own folio 648's upper band
+   (0.806), inside `Brand_Hydraulics.pdf`, with no parent lockup on the logo.
+   Combined would be **3.039** pages over folios 644–653.
 
 ## House / non-billable content seen in this catalog
 
@@ -49,6 +66,21 @@ Identified by an Applied mark or the absence of any supplier logo:
 - "PRE-PACKED QUANTITIES" icon (folio 184, x 547.8–567.0, y 53.9–79.2) — an
   Applied merchandising icon, treated as incidental furniture inside whichever
   supplier band it sits in, not carved out
+- "DROP SHIP ONLY" icons (folios 670–674, x ~526–567 near each section head) —
+  same treatment, incidental
+- **Measured house boxes** (each bounded by its own stroked border, excluded and
+  never redistributed to the supplier above):
+
+  | Folio | Box | Rect | Share |
+  |---|---|---|---|
+  | 665 | MaintenancePRO Technical Training | `[36.5,618.0,562.0,738.1]` | 0.184 |
+  | 649 | "Applied Carries the Right Tool for the Right Job" | `[36.5,666.5,562.0,737.7]` | 0.115 |
+  | 652 | "Are Your MRO Parts Scattered Everywhere?" | `[41.0,589.9,566.5,737.8]` | 0.224 |
+  | 653 | "Conveniently Located Wherever You Are" | `[305.7,588.9,562.0,737.3]` | 0.113 |
+  | 673 | "Not Finding What You Need?" | `[36.5,660.9,562.0,737.5]` | 0.123 |
+
+  Folio 653's is the only **single-column** box seen so far: it ends the right
+  column's supplier while the left column continues to the footer band.
 
 ## Edition geometry — Applied master catalog
 
@@ -75,6 +107,16 @@ logo count and the second rect's y looks like a separate mark sitting 2 pt below
 real one. This is what produced the two wrong folio-759 notes corrected on
 2026-08-06. Group rects into marks (same x within ~20 pt, same y within ~8 pt)
 before reporting positions.
+
+**NEVER exclude pure black from the fill scan — filter by DIMENSIONS instead.**
+Parker's mark is a **black filled rect 65.7 × 25.2 pt** with reversed white type.
+Because black is also the colour of body-text art and the DROP-SHIP icons, the
+obvious shortcut is to skip `(0,0,0)` — and that skip hid **all seven** Parker
+marks in `Brand_Hydraulics.pdf`, making 1.730 pages of Parker sections look
+logo-less (folio 650's top tier, both columns of 649's lower tier, 651's bottom,
+653's right column). Keep black in the scan and select candidates by logo-like
+size (w 40–220 pt, h 12–45 pt). Same size signature identified Parker on folio
+674 in the API run.
 
 **Ashcroft and Weksler blues are close but distinct** — `0.0, 0.542, 0.764` vs
 `0.0, 0.441, 0.674`. On folio 759, where both appear, this pair is the whole basis
