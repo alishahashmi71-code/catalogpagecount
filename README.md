@@ -11,6 +11,7 @@ scripts/
   catalog_page_counts.py        Engine A (PyMuPDF): measure + selftest + audit overlays
   derive_regions.py             derive a regions spec from page geometry (multi-page runs)
   catalog_billing_workbook.py   measurement CSV -> 3-sheet .xlsx billing workbook
+  subbrand_workbooks.py         one workbook per sub-brand, for every run
   mini_xlsx.py                  stdlib-only .xlsx writer (no openpyxl dependency)
 references/
   supplier-registry.md          brand-as-logo'd -> billing entity, + edition geometry
@@ -19,7 +20,8 @@ suppliers/<name>/               one self-contained run per supplier (see below)
   regions.json                  the region spec, with the evidence for each boundary
   folio_map.json                PDF page -> printed page number
   measurements.csv              raw geometry behind every number
-  <Name>_page_counts_DRAFT.xlsx the billing workbook
+  <Name>_page_counts_DRAFT.xlsx the billing workbook (billing ENTITY scope)
+  subbrands/<Brand>_...xlsx     one workbook per sub-brand (brand-as-logo'd scope)
   overlays/                     audit overlay PNGs (gitignored - catalog content)
 ```
 
@@ -45,8 +47,24 @@ python3 scripts/catalog_page_counts.py measure <catalog.pdf> <regions.json> <out
 
 # 3. Build the billing workbook (folio map for non-contiguous supplier extracts)
 python3 scripts/catalog_billing_workbook.py <out.csv> <folio_map.json> <billing.xlsx> \
-        [ad_pages] [note] [subject]
+        [ad_pages] [note] [subject] [brand]
+
+# 4. Sub-brand sheets: one workbook per brand-as-logo'd, for every run
+python3 scripts/subbrand_workbooks.py
 ```
+
+Passing `brand` scopes a sheet to one brand **as logo'd** instead of to its billing
+entity — grouping by brand and keeping only the pages that brand appears on. The
+entity workbook is what an invoice needs; a sub-brand sheet is what a co-op
+negotiation or a brand manager's review needs. Same measured geometry either way,
+only the grouping differs.
+
+**Never add sub-brand sheets together.** Runs overlap by design (folio 678 is in
+both the Behringer and Danfoss runs; folios 644–653 in both Brand Hydraulics and
+Cross), so a brand appearing in two runs has its shared folios in both sheets.
+`subbrand_workbooks.py` prints the folio-deduplicated cross-run figure, and each
+sheet's stamp names the other runs it must not be added to. Summing the sheets
+naively inflates Parker from 2.084 to 3.301 and Brennan from 5.011 to 5.945.
 
 Always pass `subject` on a per-supplier run. A shared page forces you to measure
 other suppliers too (otherwise the page won't tile), so without a subject the

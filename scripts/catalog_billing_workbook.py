@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a measurement CSV into a supplier space billing workbook (.xlsx).
 
-    python3 catalog_billing_workbook.py <measure.csv> <pages> <out.xlsx> [ad_pages] [note] [subject]
+    python3 catalog_billing_workbook.py <measure.csv> <pages> <out.xlsx> [ad_pages] [note] [subject] [brand]
 
 <pages> maps each measured PDF page to the number PRINTED on it:
   * an integer offset for a contiguous run (printed = pdf page + offset), or
@@ -123,7 +123,16 @@ def stamp(sheet, note, ncols=1):
     sheet.blank()
 
 
-def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject=""):
+def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject="", brand=""):
+    """Build a billing workbook.
+
+    Normally the sheet is scoped to a billing ENTITY: brands are rolled up through
+    MAP, so Vickers / Char-Lynn / Weatherhead all land under Danfoss. Passing
+    `brand` instead scopes it to one brand AS LOGO'D - grouping by brand rather
+    than entity, and keeping only the pages that brand actually appears on. That is
+    what a sub-brand sheet is: the same measured geometry, reported one brand at a
+    time, for a family whose members may be negotiated or credited separately.
+    """
     folio_of = load_folio(pages_spec)
     ads = {int(p.strip()) for p in ad_pages.split(",") if p.strip()} if ad_pages else set()
 
@@ -148,6 +157,19 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject=""):
             })
     rows.sort(key=lambda r: (r["folio_sort"], r["coords"]))
 
+    rolls_to = ""
+    if brand:
+        pages = {r["pdf_page"] for r in rows if r["brand"] == brand}
+        if not pages:
+            have = sorted({r["brand"] for r in rows})
+            raise SystemExit(f"brand {brand!r} does not appear in {csv_path}; "
+                             f"brands present: {', '.join(have)}")
+        rows = [r for r in rows if r["pdf_page"] in pages]
+        for r in rows:
+            r["entity"] = r["brand"]        # group by brand, not billing entity
+        subject = brand
+        rolls_to = MAP.get(brand, brand)
+
     wb = Workbook()
 
     # ---------------- Sheet 1: Page Counts --------------------------------
@@ -168,13 +190,21 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject=""):
             d["pages"].items(), key=lambda kv: (isinstance(kv[0], str), kv[0])))
 
     if subject and subject in ent:
-        sh.row([f"SUPPLIER: {subject}", round(ent[subject]["total"], 3),
+        sh.row([f"{'SUB-BRAND' if brand else 'SUPPLIER'}: {subject}",
+                round(ent[subject]["total"], 3),
                 detail_of(ent[subject]), round(ent[subject]["ad"], 3) or ""],
                styles=[TOTAL, NUM3B, TOTAL, NUM3B])
-        sh.row(["^ this is the billable page count for this run"], style=NOTE)
+        if brand:
+            sh.row([f"^ billable page count for the {subject} brand alone. It rolls up to "
+                    f"{rolls_to}" + (" (same name)" if rolls_to == brand else "") +
+                    f" - the combined {rolls_to} figure is in that entity's own workbook, and "
+                    f"adding sub-brand sheets together only reproduces it."], style=NOTE)
+        else:
+            sh.row(["^ this is the billable page count for this run"], style=NOTE)
         sh.blank()
 
-    sh.row(["Supplier (billing entity)", "Total pages", "Per-page detail (printed page: share)",
+    sh.row(["Brand (as logo'd)" if brand else "Supplier (billing entity)",
+            "Total pages", "Per-page detail (printed page: share)",
             "Ad pages"], style=HDR)
     sh.freeze(row=len(sh.rows))
 
@@ -183,7 +213,10 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject=""):
     for name in ordered:
         d = ent[name]
         if subject and name != subject and not others_header_done:
-            sh.row(["Other suppliers sharing these pages "
+            sh.row(["Other brands sharing these pages (measured so the page tiles; each has "
+                    "its own sheet - some roll up to the same entity as this brand)"
+                    if brand else
+                    "Other suppliers sharing these pages "
                     "(measured so the page tiles; billed on their own sheet)"], style=SUB)
             others_header_done = True
         label = f"{name}  <-- THIS RUN" if name == subject else f"  {name}"
@@ -209,8 +242,10 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject=""):
         sh.row(["  Subtotal house / excluded", round(sum(r["pct_content"] for r in house), 3), "", ""],
                styles=[SUB, NUM3B, SUB, SUB])
 
+    # Pending families are entity-level statements; in brand scope the keys are
+    # brands, so the comparison would be meaningless. Skip it.
     pend = []
-    for label, members in PENDING_FAMILIES.items():
+    for label, members in ({} if brand else PENDING_FAMILIES).items():
         present = [m for m in members if m in ent]
         if len(present) > 1:
             pend.append((label, sum(ent[m]["total"] for m in present)))
@@ -243,7 +278,11 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject=""):
     sh2.freeze(row=len(sh2.rows))
     for r in rows:
         st = None if r["billable"] else HOUSE
-        sh2.row([r["folio"], r["pdf_page"], r["brand"], r["entity"], r["section"],
+        # Always the real billing entity here, even in brand scope, where
+        # r["entity"] has been remapped to the brand for grouping purposes.
+        # A sub-brand sheet is more useful when it still shows the roll-up.
+        sh2.row([r["folio"], r["pdf_page"], r["brand"], MAP.get(r["brand"], r["brand"]),
+                 r["section"],
                  round(r["pct_content"], 3), round(r["pct_billable"], 4) if r["billable"] else "",
                  "yes" if r["billable"] else "no (house)"],
                 styles=[st, st, st, st, st, NUM3, PCT, st])
@@ -278,4 +317,5 @@ if __name__ == "__main__":
     build(sys.argv[1], sys.argv[2], sys.argv[3],
           sys.argv[4] if len(sys.argv) > 4 else None,
           sys.argv[5] if len(sys.argv) > 5 else "",
-          sys.argv[6] if len(sys.argv) > 6 else "")
+          sys.argv[6] if len(sys.argv) > 6 else "",
+          sys.argv[7] if len(sys.argv) > 7 else "")
