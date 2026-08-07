@@ -9,6 +9,7 @@ and produces a supplier space billing workbook.
 ```
 scripts/
   catalog_page_counts.py        Engine A (PyMuPDF): measure + selftest + audit overlays
+  derive_regions.py             derive a regions spec from page geometry (multi-page runs)
   catalog_billing_workbook.py   measurement CSV -> 3-sheet .xlsx billing workbook
   mini_xlsx.py                  stdlib-only .xlsx writer (no openpyxl dependency)
 references/
@@ -34,6 +35,10 @@ pip install pymupdf
 
 # 1. Verify the engine hasn't drifted, and confirm this edition's geometry
 python3 scripts/catalog_page_counts.py selftest <catalog.pdf>
+
+# 2a. For a multi-page run, derive the region spec from the page geometry first
+#     (brands.json maps each logo signature to a brand; see derive_regions.py)
+python3 scripts/derive_regions.py <catalog.pdf> <brands.json> <regions.json>
 
 # 2. Measure -> CSV + supplier rollup + audit overlay PNGs
 python3 scripts/catalog_page_counts.py measure <catalog.pdf> <regions.json> <out.csv> [overlay_dir]
@@ -78,7 +83,11 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 4. Write regions full-bleed to the page edges so margin whitespace is
    attributed rather than piling up as unattributed area.
 5. Measure, then **visually check every overlay on a multi-supplier page**
-   before anyone sees a number.
+   before anyone sees a number. On a run too large to eyeball page by page, derive
+   the spec with `derive_regions.py`, lean on the automated checks (0 flags, every
+   page tiling to 1.000, shared pages agreeing across runs), and say plainly in the
+   delivery which pages were seen and which were not. The gutter-straddling logo
+   bug on folio 725 was found *only* by looking at an overlay.
 
 ## Guardrails
 
@@ -105,11 +114,17 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 | Osborn | *(shares folio 184)* | 184 | 0.455 measured there; no run of its own yet |
 | Warren Electric | *(shares folio 670)* | 670 | 0.431 measured there; roll-up to API unresolved |
 | Parker Hannifin | *(shares 674 + 649–653)* | 674, 649, 650, 651, 653 | 2.084 measured so far; no run of its own yet |
-| Cross | *(shares 644–653)* | 644, 650, 651, 652, 653 | 1.779 measured there; no run of its own yet |
 | GoldSpec | *(shares folio 648)* | 648 | 0.806 measured there; roll-up to Brand unresolved |
-| Danfoss (Vickers) | *(shares folio 678)* | 678 | 0.235 measured there; no run of its own yet |
 | Donaldson | *(shares folio 678)* | 678 | 0.187 measured there; no run of its own yet |
 | Lake Monitors | *(shares folio 665)* | 665 | 0.203 measured there; roll-up to Badger unresolved |
+| Continental | `Continental.pdf` | 492–518, 598–603, 701–706, 714–716, 722–725, 733–739 | **38.764** pages, 0 flags — done (regions derived) |
+| Danfoss | `Danfoss_Vickers.pdf` + `Danfoss_CharLynn.pdf` (reassembled) | 641–643, 645, 656–659, 678 | **7.230** pages, 0 flags — done (regions derived) |
+| Brennan Industries | `Brennan_Industries.pdf` | 688–692, 739, 740 | **5.011** pages, 0 flags — done (regions derived) |
+| Cross | `Cross_Manufacturing_Inc.pdf` | 644, 650–653, 663 | **2.779** pages, 0 flags — done (regions derived) |
+| Dixon | *(shares 714–725)* | 714–725 | 4.070 measured there; no run of its own yet |
+| Martin | *(shares 493, 501)* | 493, 501 | 1.797 measured there; no run of its own yet |
+| Hi-Tech Duravent | *(shares folio 740)* | 740 | 0.714 measured there; no run of its own yet |
+| Northpointe Industries | *(shares folio 643)* | 643 | 0.291 measured there; no run of its own yet |
 
 The API Heat Transfer folios were previously recorded here as "670–674". They are
 **670, 671, 673, 674** — four pages, not five, and not contiguous: folio 672 is

@@ -1,0 +1,1067 @@
+{
+ "meta": {
+  "source_pdf": "Continental.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Continental",
+  "printed_folios": [
+   492,
+   493,
+   494,
+   495,
+   497,
+   498,
+   499,
+   504,
+   505,
+   506,
+   507,
+   508,
+   509,
+   510,
+   511,
+   512,
+   513,
+   514,
+   515,
+   516,
+   517,
+   518,
+   598,
+   599,
+   600,
+   601,
+   602,
+   603,
+   701,
+   702,
+   703,
+   704,
+   706,
+   714,
+   715,
+   716,
+   722,
+   723,
+   724,
+   725,
+   733,
+   734,
+   735,
+   736,
+   737,
+   738,
+   739
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Regions derived by scripts/derive_regions.py from this PDF's own geometry, then measured by Engine A. 47 pages, NON-CONTIGUOUS folios. Continental uses explicit 'Continued from previous page.' markers, so logo-less continuation pages are billed to the originating supplier per the catalog's own chain. Folio 739 is byte-identical to Brennan_Industries.pdf p6 and is measured in both runs. Bands pinned to this edition's confirmed values (header 45.0, footer 746.9) rather than each page's raw rule position (746.9375), so every run in this repo measures on one basis and a page measured in two runs gives identical digits."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0)"
+  },
+  {
+   "page": 2,
+   "supplier": "Martin",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    444.97
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Martin@(35.6,53.0)"
+  },
+  {
+   "page": 2,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    444.97,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,456.7)"
+  },
+  {
+   "page": 3,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,68.4)"
+  },
+  {
+   "page": 4,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0)"
+  },
+  {
+   "page": 5,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,424.3)"
+  },
+  {
+   "page": 6,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,68.4) | + logo Continental@(40.5,183.1)"
+  },
+  {
+   "page": 7,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    582.61
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo - page carries 'Continued from previous page.' and the previous page ended in Continental; billed to the originating supplier per the continuation convention"
+  },
+  {
+   "page": 7,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    582.61,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: The Applied\u00ae Rubber Field Services team includes well-trained field se"
+  },
+  {
+   "page": 8,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0)"
+  },
+  {
+   "page": 9,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo - page carries 'Continued from previous page.' and the previous page ended in Continental; billed to the originating supplier per the continuation convention"
+  },
+  {
+   "page": 10,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    213.72
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,68.4)"
+  },
+  {
+   "page": 10,
+   "supplier": "Martin",
+   "rect": [
+    0.0,
+    213.72,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Martin@(40.1,226.0)"
+  },
+  {
+   "page": 11,
+   "supplier": "Martin",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    373.5
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo - page carries 'Continued from previous page.' and the previous page ended in Martin; billed to the originating supplier per the continuation convention"
+  },
+  {
+   "page": 11,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    373.5,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,382.9)"
+  },
+  {
+   "page": 12,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,68.4) | + logo Continental@(40.5,424.1)"
+  },
+  {
+   "page": 13,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo - page carries 'Continued from previous page.' and the previous page ended in Continental; billed to the originating supplier per the continuation convention | + logo Continental@(36.0,479.7)"
+  },
+  {
+   "page": 14,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.3,73.6)"
+  },
+  {
+   "page": 15,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0)"
+  },
+  {
+   "page": 16,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,68.4)"
+  },
+  {
+   "page": 17,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0)"
+  },
+  {
+   "page": 18,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0)"
+  },
+  {
+   "page": 19,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    556.69
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo - page carries 'Continued from previous page.' and the previous page ended in Continental; billed to the originating supplier per the continuation convention"
+  },
+  {
+   "page": 19,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    556.69,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Conveyor Components: Smoother Handling, Increased Movement With so man"
+  },
+  {
+   "page": 20,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    556.69
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0)"
+  },
+  {
+   "page": 20,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    556.69,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Applied\u00ae Rubber Shops and Services Our rubber shops act as full-servic"
+  },
+  {
+   "page": 21,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0)"
+  },
+  {
+   "page": 22,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    332.96
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,70.1)"
+  },
+  {
+   "page": 22,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    332.96,
+    303.75,
+    564.06
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo in cell - inherited from Continental@(40.5,70.1) above in the same column"
+  },
+  {
+   "page": 22,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    564.06,
+    303.75,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Did You Know\u2026 Applied\u00ae operates in six countries on three continents. "
+  },
+  {
+   "page": 22,
+   "supplier": "Continental",
+   "rect": [
+    303.75,
+    332.96,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry"
+  },
+  {
+   "page": 23,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0)"
+  },
+  {
+   "page": 24,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo - page carries 'Continued from previous page.' and the previous page ended in Continental; billed to the originating supplier per the continuation convention"
+  },
+  {
+   "page": 25,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,68.4)"
+  },
+  {
+   "page": 26,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo - page carries 'Continued from previous page.' and the previous page ended in Continental; billed to the originating supplier per the continuation convention"
+  },
+  {
+   "page": 27,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,68.4)"
+  },
+  {
+   "page": 28,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo - page carries 'Continued from previous page.' and the previous page ended in Continental; billed to the originating supplier per the continuation convention | + logo Continental@(36.0,322.1)"
+  },
+  {
+   "page": 29,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    548.71
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry | + NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry | + NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry"
+  },
+  {
+   "page": 29,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    548.71,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,569.7)"
+  },
+  {
+   "page": 29,
+   "supplier": "Continental",
+   "rect": [
+    299.25,
+    548.71,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(305.2,569.7)"
+  },
+  {
+   "page": 30,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    643.63
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,284.9)"
+  },
+  {
+   "page": 30,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    643.63,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Continental develops intelligent technologies for transporting people "
+  },
+  {
+   "page": 31,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    616.52
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,366.4)"
+  },
+  {
+   "page": 31,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    616.52,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Hose Assemblies Delivered Fast! The Applied Industrial Technologies Ho"
+  },
+  {
+   "page": 32,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    512.15
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.4,54.0) | + NO logo in cell - inherited from Continental@(40.4,54.0) above in the same column"
+  },
+  {
+   "page": 32,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    512.15,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,525.8)"
+  },
+  {
+   "page": 33,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    379.1
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,179.0)"
+  },
+  {
+   "page": 33,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    379.1,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,386.2)"
+  },
+  {
+   "page": 34,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0)"
+  },
+  {
+   "page": 34,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    163.72
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.0)"
+  },
+  {
+   "page": 34,
+   "supplier": "Continental",
+   "rect": [
+    303.75,
+    163.72,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(309.7,186.1) | + logo Continental@(309.7,507.9)"
+  },
+  {
+   "page": 35,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,273.2) | + logo Continental@(36.0,563.1)"
+  },
+  {
+   "page": 35,
+   "supplier": "Continental",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(305.2,53.5) | + logo Continental@(305.2,314.2) | + logo Continental@(305.2,572.2)"
+  },
+  {
+   "page": 36,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    550.34
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,318.7)"
+  },
+  {
+   "page": 36,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    550.34,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,559.5)"
+  },
+  {
+   "page": 36,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.0)"
+  },
+  {
+   "page": 37,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.1,54.0) | + logo Dixon@(40.1,285.1) | + logo Dixon@(40.1,542.4)"
+  },
+  {
+   "page": 37,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    511.86
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(310.2,54.3) | + logo Dixon@(310.2,325.8)"
+  },
+  {
+   "page": 37,
+   "supplier": "Continental",
+   "rect": [
+    303.75,
+    511.86,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(310.2,536.3)"
+  },
+  {
+   "page": 38,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,53.7) | + logo Continental@(36.0,291.0) | + logo Continental@(36.0,545.9)"
+  },
+  {
+   "page": 38,
+   "supplier": "Continental",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(305.2,54.6) | + logo Continental@(305.2,283.4) | + logo Continental@(305.2,534.6)"
+  },
+  {
+   "page": 39,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,276.3) | + logo Continental@(40.5,518.9)"
+  },
+  {
+   "page": 39,
+   "supplier": "Continental",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(309.7,54.0) | + logo Continental@(309.7,375.1)"
+  },
+  {
+   "page": 40,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,289.3) | + logo Continental@(36.1,546.6)"
+  },
+  {
+   "page": 40,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.3,329.0) | + logo Dixon@(305.2,550.1)"
+  },
+  {
+   "page": 41,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,317.3) | + logo Dixon@(36.0,520.8)"
+  },
+  {
+   "page": 41,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    257.17
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.0)"
+  },
+  {
+   "page": 41,
+   "supplier": "Continental",
+   "rect": [
+    299.25,
+    257.17,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(305.2,272.6) | + logo Continental@(305.2,520.4)"
+  },
+  {
+   "page": 42,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,331.0) | + logo Continental@(40.5,562.6)"
+  },
+  {
+   "page": 43,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,418.9) | + logo Continental@(36.0,592.2)"
+  },
+  {
+   "page": 44,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,295.0) | + logo Continental@(40.5,566.1)"
+  },
+  {
+   "page": 45,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    489.99
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0)"
+  },
+  {
+   "page": 45,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    489.99,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Custom Hose Assemblies Weatherhead and Aeroquip hose centers \u2013 located"
+  },
+  {
+   "page": 46,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.6,258.5) | + logo Continental@(40.5,599.0)"
+  },
+  {
+   "page": 47,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    211.64
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.1,54.0)"
+  },
+  {
+   "page": 47,
+   "supplier": "Brennan",
+   "rect": [
+    0.0,
+    211.64,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Brennan@(36.0,228.8) | + logo Brennan@(35.9,572.8)"
+  },
+  {
+   "page": 47,
+   "supplier": "Brennan",
+   "rect": [
+    299.25,
+    211.64,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Brennan@(305.4,228.8) | + logo Brennan@(305.2,521.4)"
+  }
+ ]
+}

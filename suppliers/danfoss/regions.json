@@ -1,0 +1,249 @@
+{
+ "meta": {
+  "source_pdf": "Danfoss_assembled.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Danfoss",
+  "printed_folios": [
+   641,
+   642,
+   643,
+   645,
+   656,
+   657,
+   658,
+   659,
+   678
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Danfoss space arrived as TWO extracts (Danfoss_Vickers.pdf folios 641-643, 645, 678 and Danfoss_CharLynn.pdf folios 656-659) with no overlapping page, so they were reassembled in printed-folio order and measured once, each page hash-verified against its origin. Folio 678 is byte-identical to Behringer_Corp.pdf p1, already measured in the behringer run; it is measured here so the page tiles and its shares match that run exactly. Bands pinned to this edition's confirmed values (header 45.0, footer 746.9) rather than each page's raw rule position (746.9375), so every run in this repo measures on one basis and a page measured in two runs gives identical digits."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Vickers",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    605.85
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Vickers@(36.0,54.0)"
+  },
+  {
+   "page": 1,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    605.85,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Technical Training Properly trained maintenance workers prevent and re"
+  },
+  {
+   "page": 2,
+   "supplier": "Vickers",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Vickers@(40.5,54.0)"
+  },
+  {
+   "page": 3,
+   "supplier": "Vickers",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    265.14
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Vickers@(36.0,54.0)"
+  },
+  {
+   "page": 3,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    265.14,
+    603.0,
+    542.92
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(36.0,273.7)"
+  },
+  {
+   "page": 3,
+   "supplier": "Northpointe Industries",
+   "rect": [
+    0.0,
+    542.92,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Northpointe Industries@(39.3,552.6) | + logo Northpointe Industries@(39.5,680.9)"
+  },
+  {
+   "page": 4,
+   "supplier": "Vickers",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    621.55
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Vickers@(35.3,54.1)"
+  },
+  {
+   "page": 4,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    621.55,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: New Era in Hydraulics & Fluid Conveyance. There\u2019s a spirited energy at"
+  },
+  {
+   "page": 5,
+   "supplier": "Danfoss Char-Lynn",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss Char-Lynn@(40.5,54.3)"
+  },
+  {
+   "page": 6,
+   "supplier": "Danfoss Char-Lynn",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss Char-Lynn@(36.0,54.3)"
+  },
+  {
+   "page": 7,
+   "supplier": "Danfoss Char-Lynn",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    640.76
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss Char-Lynn@(40.5,54.3)"
+  },
+  {
+   "page": 7,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    640.76,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Applied\u00ae Reducer Build Centers Don\u2019t wait weeks for your reducer from "
+  },
+  {
+   "page": 8,
+   "supplier": "Danfoss Char-Lynn",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    618.08
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss Char-Lynn@(37.6,54.3) | + logo Danfoss Char-Lynn@(36.0,364.0)"
+  },
+  {
+   "page": 8,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    618.08,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Custom Hose Assemblies Weatherhead and Aeroquip hose centers \u2013 located"
+  },
+  {
+   "page": 9,
+   "supplier": "Vickers",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    209.71
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Vickers@(40.5,54.0)"
+  },
+  {
+   "page": 9,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    209.71,
+    603.0,
+    340.95
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(40.5,218.8)"
+  },
+  {
+   "page": 9,
+   "supplier": "Behringer",
+   "rect": [
+    0.0,
+    340.95,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Behringer@(40.5,350.3)"
+  }
+ ]
+}

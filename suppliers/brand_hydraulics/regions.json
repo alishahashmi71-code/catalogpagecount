@@ -1,110 +1,329 @@
 {
-  "meta": {
-    "supplier": "Brand Hydraulics Co.",
-    "source_pdf": "Brand_Hydraulics.pdf",
-    "catalog": "Applied Industrial Technologies master catalog",
-    "printed_folios": [644, 648, 649, 650, 651, 652, 653],
-    "page_size_pt": [603, 783],
-    "header_h": 45.0,
-    "footer_y": 746.9,
-    "basis": "Header and footer bands derived from this PDF's own art (masthead fill to y=45, full-width rule at 746.9). Section boundaries are the layout's own rules - full-width where the tier is full-width, column-local where it is not. House boundaries are the callout boxes' own borders. Regions run full-bleed so margins are attributed. NON-CONTIGUOUS extract: 644 then 648-653; folios 645-647 are not in this file, so a folio map is required.",
-    "brand_fills": {"Cross": [0.162, 0.206, 0.512], "GoldSpec": [0.152, 0.193, 0.545], "Parker": [0.0, 0.0, 0.0]},
-    "parker_warning": "Parker's mark on these pages is a BLACK filled rect 65.7x25.2 pt with reversed white type - the same mark measured on folio 674 in the API run. A fill-cluster scan that skips pure black (a common shortcut, since black is also used for body text art and the DROP SHIP icons) misses every one of the seven Parker marks in this extract, and their sections then look logo-less. Filter black by logo-like DIMENSIONS instead of excluding the colour."
+ "meta": {
+  "supplier": "Brand Hydraulics Co.",
+  "source_pdf": "Brand_Hydraulics.pdf",
+  "catalog": "Applied Industrial Technologies master catalog",
+  "printed_folios": [
+   644,
+   648,
+   649,
+   650,
+   651,
+   652,
+   653
+  ],
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "basis": "Header and footer bands derived from this PDF's own art (masthead fill to y=45, full-width rule at 746.9). Section boundaries are the layout's own rules - full-width where the tier is full-width, column-local where it is not. House boundaries are the callout boxes' own borders. Regions run full-bleed so margins are attributed. NON-CONTIGUOUS extract: 644 then 648-653; folios 645-647 are not in this file, so a folio map is required.",
+  "brand_fills": {
+   "Cross": [
+    0.162,
+    0.206,
+    0.512
+   ],
+   "GoldSpec": [
+    0.152,
+    0.193,
+    0.545
+   ],
+   "Parker": [
+    0.0,
+    0.0,
+    0.0
+   ]
   },
-  "regions": [
-    {"page": 1, "supplier": "Cross",
-     "section": "Aluminum Gear Pump (Rexroth Interchangeable)",
-     "rect": [0, 45.0, 603, 507.08], "billable": true,
-     "note": "CROSS vector logo (fill 0.162,0.206,0.512) at x=40.5 y=54.0. Two spec tiers (Series 40 / Series 50) under one logo, ending at the rule y=507.08. NOTE: the heading contains 'Rexroth' as an interchange reference - Rexroth owns no space here, a clear case where a keyword scan would invent a supplier."},
-    {"page": 1, "supplier": "Brand Hydraulics",
-     "section": "HP Series Hand-Operated Hydraulic Pump",
-     "rect": [0, 507.08, 603, 746.9], "billable": true,
-     "note": "BRAND Hydraulics Co. raster logo (74x32) at (40.5,531.1), below the rule y=507.08."},
-
-    {"page": 2, "supplier": "GoldSpec",
-     "section": "D05 Cover Plate / D08 Subplate / D08 Valve Manifold / D08 Cover Plate",
-     "rect": [0, 45.0, 603, 610.92], "billable": true,
-     "note": "NOT Brand - FOUR GoldSpec vector logos (blue field 0.152,0.193,0.545 with orange type 0.968,0.559,0.118) at x=40.5 y=54.0, 201.1, 346.2, 533.9, separated by rules y=191.63, 336.70, 524.43. The logo carries NO parent lockup, so the roll-up is unknown - reported as its own entity, see registry."},
-    {"page": 2, "supplier": "Brand Hydraulics",
-     "section": "Electronically Adjustable Proportional Pressure Compensated Flow Control",
-     "rect": [0, 610.92, 603, 746.9], "billable": true,
-     "note": "BRAND raster logo at (40.5,620.4), below the rule y=610.92."},
-
-    {"page": 3, "supplier": "Brand Hydraulics",
-     "section": "Electronic Control Box",
-     "rect": [0, 45.0, 603, 306.78], "billable": true,
-     "note": "BRAND raster logo at (36.0,54.0), full-width tier ending at the rule y=306.78."},
-    {"page": 3, "supplier": "Parker",
-     "section": "Colorflow Needle Valve with Knurled Knob / Check Valve",
-     "rect": [0, 306.78, 603, 666.5], "billable": true,
-     "note": "NOT Brand - TWO Parker marks (black 65.7x25.2) at (36.0,315.9) left column and (305.2,315.9) right column, below the rule y=306.78; printed gutter at x=299.25 (y 317.0-646.2). Both columns Parker, so measured as one block. 'Colorflow' is a PARKER line here, not Brand's - the heading chain from this page to folio 650 would have mis-billed it to Brand if the black marks had been missed. Ends at the house box border y=666.5."},
-    {"page": 3, "supplier": "Applied (house)",
-     "section": "\"Applied Carries the Right Tool for the Right Job\" callout box",
-     "rect": [0, 666.5, 603, 746.9], "billable": false,
-     "note": "HOUSE CONTENT - NOT BILLED. Applied cross-sell box [36.5,666.5,562.0,737.7] with a QR code, no supplier logo. Excluded, not redistributed."},
-
-    {"page": 4, "supplier": "Parker",
-     "section": "Colorflow Flow Control / Colorflow Pressure Compensated Flow Control Valve (left column)",
-     "rect": [0, 45.0, 303.75, 537.32], "billable": true,
-     "note": "Parker marks at (40.5,54.0) and (40.5,319.1), separated by the left column's own rule y=305.66 (x 40.5-297.8). Both Parker, so the column is one block. Printed gutter at x=303.75 (y 54.3-523.8)."},
-    {"page": 4, "supplier": "Parker",
-     "section": "Lock Valve (right column, top)",
-     "rect": [303.75, 45.0, 603, 271.09], "billable": true,
-     "note": "Parker mark at (309.7,54.0), ending at the right column's own rule y=271.09 (x 309.7-567.0). Separate region from the left column because the two columns break at different heights."},
-    {"page": 4, "supplier": "Cross",
-     "section": "Differential Poppet Pressure Relief Valve (right column, lower)",
-     "rect": [303.75, 271.09, 603, 537.32], "billable": true,
-     "note": "NOT Parker - CROSS vector logo at (309.7,303.6), below the right column's rule y=271.09."},
-    {"page": 4, "supplier": "Brand Hydraulics",
-     "section": "Fixed Flow Splitter",
-     "rect": [0, 537.32, 603, 746.9], "billable": true,
-     "note": "BRAND raster logo at (40.4,550.8), below the full-width rule y=537.32 which closes both columns."},
-
-    {"page": 5, "supplier": "Cross",
-     "section": "Double Crossover Relief Valve (left column)",
-     "rect": [0, 45.0, 299.25, 222.79], "billable": true,
-     "note": "CROSS vector logo at (36.0,54.0), left column of the top tier. Printed gutter at x=299.25 (y 54.0-215.8); tier closes at the full-width rule y=222.79."},
-    {"page": 5, "supplier": "Brand Hydraulics",
-     "section": "Pilot Check Valve (right column)",
-     "rect": [299.25, 45.0, 603, 222.79], "billable": true,
-     "note": "BRAND raster logo at (305.2,53.1), right column of the top tier - a different supplier from the left column at the same height."},
-    {"page": 5, "supplier": "Brand Hydraulics",
-     "section": "In-Line Adjustable Flow Control",
-     "rect": [0, 222.79, 603, 410.84], "billable": true,
-     "note": "BRAND raster logo at (36.0,229.8), full-width tier between rules y=222.79 and y=410.84."},
-    {"page": 5, "supplier": "Parker",
-     "section": "In-Line Sectional Valve",
-     "rect": [0, 410.84, 603, 746.9], "billable": true,
-     "note": "NOT Brand - Parker mark (black 65.7x25.2) at (36.0,417.8), below the rule y=410.84. Runs to the footer band."},
-
-    {"page": 6, "supplier": "Cross",
-     "section": "In-Line Monoblock Valve / Monoblock Seal & Parts Kit",
-     "rect": [0, 45.0, 603, 377.54], "billable": true,
-     "note": "TWO CROSS logos, one per column - (40.5,54.6) left and (309.7,54.0) right, printed gutter at x=303.75 (y 54.0-366.3). Both Cross, so the tier is one block ending at the full-width rule y=377.54."},
-    {"page": 6, "supplier": "Brand Hydraulics",
-     "section": "In-Line Monoblock Valve (Brand's own, below the Cross tier)",
-     "rect": [0, 377.54, 603, 589.9], "billable": true,
-     "note": "BRAND raster logo at (40.5,388.5), below the rule y=377.54. IDENTICAL HEADING, DIFFERENT SUPPLIER: this section is titled 'In-Line Monoblock Valve' and so is the Cross tier above it (heading at y=60.5). The heading text is no evidence of ownership - the logo physically above each block is. Disambiguated by position, per the skill's rule for repeated headings."},
-    {"page": 6, "supplier": "Applied (house)",
-     "section": "\"Are Your MRO Parts Scattered Everywhere?\" storeroom services box",
-     "rect": [0, 589.9, 603, 746.9], "billable": false,
-     "note": "HOUSE CONTENT - NOT BILLED. Applied storeroom-services promo, box [41.0,589.9,566.5,737.8], no supplier logo. Excluded, not redistributed."},
-
-    {"page": 7, "supplier": "Brand Hydraulics",
-     "section": "DCF Series Directional Control Valve",
-     "rect": [0, 45.0, 603, 275.29], "billable": true,
-     "note": "BRAND raster logo at (36.0,54.0), full-width tier ending at the rule y=275.29."},
-    {"page": 7, "supplier": "Cross",
-     "section": "Log Splitter Valve / Selector Valve (left column)",
-     "rect": [0, 275.29, 299.25, 746.9], "billable": true,
-     "note": "TWO CROSS logos at (36.0,289.6) and (36.0,486.3), separated by the left column's own rule y=471.94 (x 36.0-293.3). Both Cross, so the column is one block. Printed gutter at x=299.25 (y 289.6-738.0)."},
-    {"page": 7, "supplier": "Parker",
-     "section": "Series BVHP High Pressure Ball Valve (right column)",
-     "rect": [299.25, 275.29, 603, 588.9], "billable": true,
-     "note": "NOT Cross - Parker mark (black 65.7x25.2) at (305.2,289.6) in the right column. Ends at the top border of the right-column house box (y=588.9)."},
-    {"page": 7, "supplier": "Applied (house)",
-     "section": "\"Conveniently Located Wherever You Are\" callout box (right column only)",
-     "rect": [299.25, 588.9, 603, 746.9], "billable": false,
-     "note": "HOUSE CONTENT - NOT BILLED. Applied network promo, box [305.7,588.9,562.0,737.3] with a QR code. This is the first house box seen that occupies only ONE COLUMN rather than the full page width, so it ends Parker's column while Cross continues to the footer on the left. Excluded, not redistributed."}
-  ]
+  "parker_warning": "Parker's mark on these pages is a BLACK filled rect 65.7x25.2 pt with reversed white type - the same mark measured on folio 674 in the API run. A fill-cluster scan that skips pure black (a common shortcut, since black is also used for body text art and the DROP SHIP icons) misses every one of the seven Parker marks in this extract, and their sections then look logo-less. Filter black by logo-like DIMENSIONS instead of excluding the colour."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Cross",
+   "section": "Aluminum Gear Pump (Rexroth Interchangeable)",
+   "rect": [
+    0,
+    45.0,
+    603,
+    507.08
+   ],
+   "billable": true,
+   "note": "CROSS vector logo (fill 0.162,0.206,0.512) at x=40.5 y=54.0. Two spec tiers (Series 40 / Series 50) under one logo, ending at the rule y=507.08. NOTE: the heading contains 'Rexroth' as an interchange reference - Rexroth owns no space here, a clear case where a keyword scan would invent a supplier."
+  },
+  {
+   "page": 1,
+   "supplier": "Brand Hydraulics",
+   "section": "HP Series Hand-Operated Hydraulic Pump",
+   "rect": [
+    0,
+    507.08,
+    603,
+    746.9
+   ],
+   "billable": true,
+   "note": "BRAND Hydraulics Co. raster logo (74x32) at (40.5,531.1), below the rule y=507.08."
+  },
+  {
+   "page": 2,
+   "supplier": "GoldSpec",
+   "section": "D05 Cover Plate / D08 Subplate / D08 Valve Manifold / D08 Cover Plate",
+   "rect": [
+    0,
+    45.0,
+    603,
+    610.92
+   ],
+   "billable": true,
+   "note": "NOT Brand - FOUR GoldSpec vector logos (blue field 0.152,0.193,0.545 with orange type 0.968,0.559,0.118) at x=40.5 y=54.0, 201.1, 346.2, 533.9, separated by rules y=191.63, 336.70, 524.43. The logo carries NO parent lockup, so the roll-up is unknown - reported as its own entity, see registry."
+  },
+  {
+   "page": 2,
+   "supplier": "Brand Hydraulics",
+   "section": "Electronically Adjustable Proportional Pressure Compensated Flow Control",
+   "rect": [
+    0,
+    610.92,
+    603,
+    746.9
+   ],
+   "billable": true,
+   "note": "BRAND raster logo at (40.5,620.4), below the rule y=610.92."
+  },
+  {
+   "page": 3,
+   "supplier": "Brand Hydraulics",
+   "section": "Electronic Control Box",
+   "rect": [
+    0,
+    45.0,
+    603,
+    306.78
+   ],
+   "billable": true,
+   "note": "BRAND raster logo at (36.0,54.0), full-width tier ending at the rule y=306.78."
+  },
+  {
+   "page": 3,
+   "supplier": "Parker",
+   "section": "Colorflow Needle Valve with Knurled Knob / Check Valve",
+   "rect": [
+    0,
+    306.78,
+    603,
+    666.5
+   ],
+   "billable": true,
+   "note": "NOT Brand - TWO Parker marks (black 65.7x25.2) at (36.0,315.9) left column and (305.2,315.9) right column, below the rule y=306.78; printed gutter at x=299.25 (y 317.0-646.2). Both columns Parker, so measured as one block. 'Colorflow' is a PARKER line here, not Brand's - the heading chain from this page to folio 650 would have mis-billed it to Brand if the black marks had been missed. Ends at the house box border y=666.5."
+  },
+  {
+   "page": 3,
+   "supplier": "Applied (house)",
+   "section": "\"Applied Carries the Right Tool for the Right Job\" callout box",
+   "rect": [
+    0,
+    666.5,
+    603,
+    746.9
+   ],
+   "billable": false,
+   "note": "HOUSE CONTENT - NOT BILLED. Applied cross-sell box [36.5,666.5,562.0,737.7] with a QR code, no supplier logo. Excluded, not redistributed."
+  },
+  {
+   "page": 4,
+   "supplier": "Parker",
+   "section": "Colorflow Flow Control / Colorflow Pressure Compensated Flow Control Valve (left column)",
+   "rect": [
+    0,
+    45.0,
+    303.75,
+    537.32
+   ],
+   "billable": true,
+   "note": "Parker marks at (40.5,54.0) and (40.5,319.1), separated by the left column's own rule y=305.66 (x 40.5-297.8). Both Parker, so the column is one block. Printed gutter at x=303.75 (y 54.3-523.8)."
+  },
+  {
+   "page": 4,
+   "supplier": "Parker",
+   "section": "Lock Valve (right column, top)",
+   "rect": [
+    303.75,
+    45.0,
+    603,
+    271.09
+   ],
+   "billable": true,
+   "note": "Parker mark at (309.7,54.0), ending at the right column's own rule y=271.09 (x 309.7-567.0). Separate region from the left column because the two columns break at different heights."
+  },
+  {
+   "page": 4,
+   "supplier": "Cross",
+   "section": "Differential Poppet Pressure Relief Valve (right column, lower)",
+   "rect": [
+    303.75,
+    271.09,
+    603,
+    537.32
+   ],
+   "billable": true,
+   "note": "NOT Parker - CROSS vector logo at (309.7,303.6), below the right column's rule y=271.09."
+  },
+  {
+   "page": 4,
+   "supplier": "Brand Hydraulics",
+   "section": "Fixed Flow Splitter",
+   "rect": [
+    0,
+    537.32,
+    603,
+    746.9
+   ],
+   "billable": true,
+   "note": "BRAND raster logo at (40.4,550.8), below the full-width rule y=537.32 which closes both columns."
+  },
+  {
+   "page": 5,
+   "supplier": "Cross",
+   "section": "Double Crossover Relief Valve (left column)",
+   "rect": [
+    0,
+    45.0,
+    299.25,
+    222.79
+   ],
+   "billable": true,
+   "note": "CROSS vector logo at (36.0,54.0), left column of the top tier. Printed gutter at x=299.25 (y 54.0-215.8); tier closes at the full-width rule y=222.79."
+  },
+  {
+   "page": 5,
+   "supplier": "Brand Hydraulics",
+   "section": "Pilot Check Valve (right column)",
+   "rect": [
+    299.25,
+    45.0,
+    603,
+    222.79
+   ],
+   "billable": true,
+   "note": "BRAND raster logo at (305.2,53.1), right column of the top tier - a different supplier from the left column at the same height."
+  },
+  {
+   "page": 5,
+   "supplier": "Brand Hydraulics",
+   "section": "In-Line Adjustable Flow Control",
+   "rect": [
+    0,
+    222.79,
+    603,
+    410.84
+   ],
+   "billable": true,
+   "note": "BRAND raster logo at (36.0,229.8), full-width tier between rules y=222.79 and y=410.84."
+  },
+  {
+   "page": 5,
+   "supplier": "Parker",
+   "section": "In-Line Sectional Valve",
+   "rect": [
+    0,
+    410.84,
+    603,
+    746.9
+   ],
+   "billable": true,
+   "note": "NOT Brand - Parker mark (black 65.7x25.2) at (36.0,417.8), below the rule y=410.84. Runs to the footer band."
+  },
+  {
+   "page": 6,
+   "supplier": "Cross",
+   "section": "In-Line Monoblock Valve / Monoblock Seal & Parts Kit",
+   "rect": [
+    0,
+    45.0,
+    603,
+    377.54
+   ],
+   "billable": true,
+   "note": "TWO CROSS logos, one per column - (40.5,54.6) left and (309.7,54.0) right, printed gutter at x=303.75 (y 54.0-366.3). Both Cross, so the tier is one block ending at the full-width rule y=377.54."
+  },
+  {
+   "page": 6,
+   "supplier": "Brand Hydraulics",
+   "section": "In-Line Monoblock Valve (Brand's own, below the Cross tier)",
+   "rect": [
+    0,
+    377.54,
+    603,
+    589.9
+   ],
+   "billable": true,
+   "note": "BRAND raster logo at (40.5,388.5), below the rule y=377.54. IDENTICAL HEADING, DIFFERENT SUPPLIER: this section is titled 'In-Line Monoblock Valve' and so is the Cross tier above it (heading at y=60.5). The heading text is no evidence of ownership - the logo physically above each block is. Disambiguated by position, per the skill's rule for repeated headings."
+  },
+  {
+   "page": 6,
+   "supplier": "Applied (house)",
+   "section": "\"Are Your MRO Parts Scattered Everywhere?\" storeroom services box",
+   "rect": [
+    0,
+    589.9,
+    603,
+    746.9
+   ],
+   "billable": false,
+   "note": "HOUSE CONTENT - NOT BILLED. Applied storeroom-services promo, box [41.0,589.9,566.5,737.8], no supplier logo. Excluded, not redistributed."
+  },
+  {
+   "page": 7,
+   "supplier": "Brand Hydraulics",
+   "section": "DCF Series Directional Control Valve",
+   "rect": [
+    0,
+    45.0,
+    603,
+    275.29
+   ],
+   "billable": true,
+   "note": "BRAND raster logo at (36.0,54.0), full-width tier ending at the rule y=275.29."
+  },
+  {
+   "page": 7,
+   "supplier": "Cross",
+   "section": "Log Splitter Valve / Selector Valve (left column)",
+   "rect": [
+    0,
+    275.29,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "note": "TWO CROSS logos at (36.0,289.6) and (36.0,486.3), separated by the left column's own rule y=471.94 (x 36.0-293.3). Both Cross, so the column is one block. Printed gutter at x=299.25 (y 289.6-738.0)."
+  },
+  {
+   "page": 7,
+   "supplier": "Parker",
+   "section": "Series BVHP High Pressure Ball Valve (right column)",
+   "rect": [
+    299.25,
+    275.29,
+    603,
+    588.95
+   ],
+   "billable": true,
+   "note": "NOT Cross - Parker mark (black 65.7x25.2) at (305.2,289.6) in the right column. Ends at the top border of the right-column house box (y=588.9)."
+  },
+  {
+   "page": 7,
+   "supplier": "Applied (house)",
+   "section": "\"Conveniently Located Wherever You Are\" callout box (right column only)",
+   "rect": [
+    299.25,
+    588.95,
+    603,
+    746.9
+   ],
+   "billable": false,
+   "note": "HOUSE CONTENT - NOT BILLED. Applied network promo, box [305.7,588.9,562.0,737.3] with a QR code. This is the first house box seen that occupies only ONE COLUMN rather than the full page width, so it ends Parker's column while Cross continues to the footer on the left. Excluded, not redistributed. Boundary refined 2026-08-07 from 588.9 to the box border's exact y=588.95, so this page measures identically in the brand_hydraulics and cross runs."
+  }
+ ]
 }

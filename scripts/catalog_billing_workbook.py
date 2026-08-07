@@ -53,8 +53,17 @@ MAP = {
     "Weksler": "Weksler",
     "Warren Electric": "Warren Electric",
     "Parker": "Parker Hannifin",
+    # Danfoss brand family. All three marks name Danfoss on the page itself.
     "Vickers": "Danfoss",              # logo lockup reads "VICKERS by Danfoss"
+    "Danfoss Char-Lynn": "Danfoss",    # wordmark reads "Danfoss Char-Lynn®"
+    "Danfoss": "Danfoss",              # the plain red Danfoss mark
     "Donaldson": "Donaldson",
+    "Continental": "Continental",
+    "Brennan": "Brennan Industries",
+    "Dixon": "Dixon",
+    "Martin": "Martin",
+    "Hi-Tech Duravent": "Hi-Tech Duravent",
+    "Northpointe Industries": "Northpointe Industries",
     "Behringer": "Behringer Corp.",
     "Brand Hydraulics": "Brand Hydraulics Co.",
     "Cross": "Cross",                  # own logo; no fuller legal name on the page

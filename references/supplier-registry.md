@@ -22,6 +22,14 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 | Brand Hydraulics | Brand Hydraulics Co. | Own logo — raster, dark red, 74×32 pt | Confirmed from page art (folios 644–653) |
 | Cross | Cross | Own logo — vector, fill `0.162,0.206,0.512` | Logo confirmed; **no fuller legal name appears on any page** — match to the supplier master before invoicing |
 | GoldSpec | *(own entity — NOT merged)* | Own logo, no parent lockup, appears inside the Brand Hydraulics extract | **Roll-up unresolved** — see below |
+| Danfoss Char-Lynn | Danfoss | Wordmark reads "**Danfoss** Char-Lynn®" | Confirmed from page art (folios 656–659) |
+| Danfoss *(plain red mark)* | Danfoss | Own logo | Confirmed from page art (folios 643, 692) |
+| Continental | Continental | Own logo — orange wordmark + horse, fill `0.98,0.65,0.10`, in 101×18 / 99×18 / 118×21 variants | Confirmed from page art (47 folios) |
+| Brennan | Brennan Industries | Own logo — "bi BRENNAN", multi-colour (blue swoosh + black letters + grey disc), 119×29 and 99×24 variants | Confirmed from page art (folios 688–692, 739, 740) |
+| Dixon | Dixon | Own logo — "DIXON / The Right Connection", 63×36 | Confirmed from page art (folios 714–725) |
+| Martin | Martin | Own logo — blue script, 63×27 | Confirmed from page art (folios 493, 501) |
+| Hi-Tech Duravent | Hi-Tech Duravent | Own logo — "HI-TECH DURAVENT / Flexible Hose & Ducting", 62×32 | Confirmed from page art (folio 740) |
+| Northpointe Industries | Northpointe Industries | Own logo, 62×19 | Confirmed from page art (folio 643) |
 | Anchor Wiping Cloth | Anchor Wiping Cloth Co. | Own logo — raster "A+" device, no wordmark | Logo confirmed from page art (folio 184); **the brand name is not readable from the art** — identity rests on extract naming + product category, worth a nod from the supplier master |
 | Osborn | Osborn | Own logo — blue vector wordmark, fill `0.0,0.334,0.721` | Confirmed from page art |
 | Applied / MaintenancePRO | *(house — not billed)* | Applied's own promo | Confirmed from page art |
@@ -117,6 +125,26 @@ logo-less (folio 650's top tier, both columns of 649's lower tier, 651's bottom,
 653's right column). Keep black in the scan and select candidates by logo-like
 size (w 40–220 pt, h 12–45 pt). Same size signature identified Parker on folio
 674 in the API run.
+
+**Three guards that logo detection needs, each learned by having it fail:**
+
+1. **Exclude the header/footer bands before clustering.** The masthead is a
+   full-width filled banner ending ~9 pt above the first logo. Leave it in and a
+   colour-blind cluster swallows the logo, exceeds the max logo width, and drops
+   it — emptying the top tier of every page.
+2. **A section rule starts at its column's own text margin and spans most of the
+   column.** Folio 651 carries ten table-row borders at x 416–562 inside a column
+   starting at x 305; treat those as section rules and the column shatters into
+   slivers that then inherit a brand and look authoritative.
+3. **A printed gutter is a hard cluster barrier.** On folio 725 the right
+   column's Dixon mark merged with art just left of the gutter, changing its
+   signature from `63x36` to `118x36` — unrecognised, so the section read as
+   logo-less. Columns are independent.
+
+**Continuation markers exist in this catalog and should be used.** Continental
+prints "Continued from previous page." / "Continued on next page." on 33 of its 47
+pages. Where a page is a logo-less continuation, that chain — not an inference —
+is the evidence for billing it to the originating supplier.
 
 **Ashcroft and Weksler blues are close but distinct** — `0.0, 0.542, 0.764` vs
 `0.0, 0.441, 0.674`. On folio 759, where both appear, this pair is the whole basis

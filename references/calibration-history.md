@@ -416,6 +416,100 @@ Notes:
 
 **Match rate vs. human answer key:** not applicable — none supplied.
 
+### 2026-08-07 — Brennan, Continental, Cross, Danfoss (69 pages, regions derived)
+
+Five extracts, 69 pages — too many to hand-write region specs for, so this batch
+introduced **`scripts/derive_regions.py`**, which encodes the rules the earlier
+hand-written specs follow and emits a spec to be *verified* rather than typed.
+Engine A still does all measuring; the deriver only writes the input.
+
+**Results — all four runs 0 invariant flags, 0 unresolved cells, every page tiles
+to exactly 1.000:**
+
+| Run | Folios | Pages | Subject total | Others on those pages |
+|---|---|---|---|---|
+| Continental | 492–518, 598–603, 701–706, 714–716, 722–725, 733–739 | 47 | **38.764** | Dixon 4.070, Martin 1.797, Brennan 0.763, house 1.606 |
+| Danfoss | 641–643, 645, 656–659, 678 | 9 | **7.230** | Behringer 0.578, Northpointe 0.291, Donaldson 0.187, house 0.714 |
+| Brennan Industries | 688–692, 739, 740 | 7 | **5.011** | Danfoss 0.828, Hi-Tech Duravent 0.714, Continental 0.237, house 0.210 |
+| Cross | 644, 650–653, 663 | 6 | **2.779** | Brand Hydraulics 1.666, Parker 1.217, house 0.337 |
+
+**How the deriver was validated.** Five of the six pages in the Cross extract are
+byte-identical to pages of `Brand_Hydraulics.pdf`, which had already been measured
+**by hand**. The deriver reproduced those hand-built rectangles and shares
+**exactly** — Brand Hydraulics 1.666, Parker 1.217, house 0.337, region for region
+— with Cross differing only by the 1.000 of new folio 663. Independent-path
+agreement on 5 pages and 4 entities is the evidence that the tool encodes the same
+rules a human was applying, not a different approximation of them.
+
+**Four pages are measured in two runs each, and all four agree to the digit:**
+
+| Folio | Runs | Agreement |
+|---|---|---|
+| 644, 650, 651, 652, 653 | cross (derived) ↔ brand_hydraulics (hand) | identical, region for region |
+| 678 | danfoss (derived) ↔ behringer (hand) | identical (Vickers 0.234663, Donaldson 0.186978, Behringer 0.578359) |
+| 739 | brennan ↔ continental (both derived) | identical (Continental 0.237399, Brennan 0.384146 + 0.378) |
+
+**Three bugs the validation caught** — each would have produced confident, wrong
+numbers, and each is now a comment in the deriver explaining why the guard exists:
+
+1. **The masthead ate the logos.** Omitting the header-band filter let the
+   full-width masthead banner (ending ~9 pt above the first logo) join the
+   colour-blind logo cluster, blowing past the max logo width so the mark
+   vanished. Every page's *top tier* then read as logo-less. Caught because the
+   Cross validation showed 2.331 pages "UNRESOLVED" that the hand spec had
+   attributed cleanly.
+2. **Table borders read as section rules.** Folio 651 has ten short rules at
+   x 416–562 inside a column starting at x 305 — table row borders. Treated as
+   section boundaries they shattered the column into slivers, each of which then
+   *inherited* a brand and looked authoritative. Fixed by requiring a section rule
+   to start at its column's own text margin and span >60% of the column.
+3. **A logo cluster straddled the gutter.** On folio 725 the right column's Dixon
+   mark merged with art ending just left of the gutter, turning its `63x36`
+   signature into `118x36` — unrecognised, so the section read as logo-less and
+   was flagged ambiguous. Caught by *looking at the overlay*, which plainly showed
+   the Dixon logo the geometry pass had missed. Gutters are now hard cluster
+   barriers, and Dixon gained the 0.334 that had been flagged.
+
+Notes:
+
+4. **Continental uses explicit continuation markers.** 33 of its 47 pages carry
+   "Continued from previous page." and/or "Continued on next page.", and 8 pages
+   are logo-less continuations. Those bill to the originating supplier by the
+   catalog's own chain — the first extract in this repo where the marker
+   convention (rather than an inference) does the work. Folio 599 is a whole page
+   of Air Springs tables with no logo, chained to a Continental logo on folio 598.
+5. **Reading-order carry, with a competing-logo veto.** A logo-less cell inherits
+   from the preceding section in reading order (left column, then previous page)
+   **only if** no other brand's logo sits below it in the same column. That veto
+   is what flagged folio 725 instead of silently billing Continental for Dixon's
+   fog nozzles — and the flag is what sent me to the overlay that found bug 3.
+6. **One edition basis for every run.** The deriver initially used each page's raw
+   rule position (`y=746.9375`) while the hand specs pin the edition's confirmed
+   `746.9`, which made the same page differ in the 5th decimal between two runs.
+   All derived specs are now pinned to 45.0/746.9. One hand spec was also refined:
+   folio 653's house-box top from a typed 588.9 to the border's exact 588.95.
+7. **Danfoss arrived as two extracts** (Vickers + Char-Lynn) with no overlapping
+   page, reassembled in folio order and hash-verified, exactly as Badger Meter was.
+   All three of its marks name Danfoss on the page — "VICKERS **by Danfoss**",
+   "**Danfoss** Char-Lynn®", and the plain red Danfoss mark — so this family is
+   confirmed from art, unlike the Badger family which rests on extract naming.
+8. **Folio 645 closes an open question.** The Brand Hydraulics run flagged 645–647
+   as absent; 645 turns out to be Danfoss/Vickers space, not a gap.
+9. **Four more suppliers found inside these extracts, none named in a filename:**
+   Dixon (4.070), Martin (1.797), Hi-Tech Duravent (0.714), Northpointe Industries
+   (0.291). The streak is now 11 extracts, 11 filenames that understate.
+
+**Verification status — read this before invoicing.** Automated checks cover
+everything: 0 flags, 0 unresolved cells, all 69 pages tile to 1.000, and 7 shared
+pages agree across independently-built runs. The **visual** check covers a
+sample, not all 69 overlays: folios 725, 599, 739 and 663 plus the four
+hand-checked Cross-overlap pages were inspected; the remaining ~55 Continental and
+Danfoss pages have overlays generated but not individually eyeballed. Given that
+bug 3 was found only by looking, a human pass over the Continental overlays is
+owed before its 38.764 is billed.
+
+**Match rate vs. human answer key:** still not applicable — none supplied.
+
 ### Pending
 
 None of the originally-listed five extracts is outstanding. Suppliers now known to
