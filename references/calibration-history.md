@@ -510,6 +510,63 @@ owed before its 38.764 is billed.
 
 **Match rate vs. human answer key:** still not applicable — none supplied.
 
+### 2026-08-07 — Danfoss REDONE with all four extracts (supersedes the 9-page run)
+
+**Source:** four extracts — `Danfoss.pdf` (10 pp), `Danfoss_Vickers.pdf` (5 pp),
+`Danfoss_CharLynn.pdf` (4 pp), `Danfoss_Weatherhead.pdf` (4 pp) = **23 pages
+carrying 21 unique folios**: 608, 621, 622, 640–643, 645, 646, 656–660, 678, 684–687,
+692, 710.
+
+**Result: Danfoss = 15.649 pages.** 42 regions, **0 invariant flags**, 0 unresolved
+cells, all 21 pages tile to 1.000 (billable 19.837 + house 1.163 = 21.000).
+
+Danfoss's total is five marks that each name Danfoss *on the page*:
+
+| Mark | Share | Evidence |
+|---|---|---|
+| plain red Danfoss | 6.023 | own logo |
+| Danfoss Char-Lynn | 3.665 | "**Danfoss** Char-Lynn®" |
+| Vickers | 3.169 | "VICKERS **by Danfoss**" |
+| Weatherhead | 2.566 | "Weatherhead **by Danfoss**" |
+| Synflex Eclipse | 0.225 | "Synflex Eclipse **by Danfoss**" |
+
+Notes:
+
+1. **The earlier 9-page run was a subset, not an error.** Those same nine folios
+   (641–643, 645, 656–659, 678) still measure **7.230** in this run — identical to
+   what the old run reported. The re-supplied CharLynn and Vickers files are
+   byte-identical to the originals.
+2. **Two folios were duplicated across the extracts** — 643 (`Danfoss.pdf` and
+   `Danfoss_Vickers.pdf`) and 685 (`Danfoss.pdf` and `Danfoss_Weatherhead.pdf`),
+   both byte-identical. Each was taken once; without that check Danfoss would have
+   been over-counted by roughly 1.4 pages.
+3. **Folio 692 is shared with the Brennan extract** and folio 678 with Behringer.
+   Both reproduce those runs' shares exactly, region for region.
+4. **A clustering bug found by looking at a flagged page.** Folio 608's top section
+   was flagged ambiguous. It is **Nycoil** — and the mark had split into a 13×18
+   "N" and a 37×20 remainder, both under the minimum logo width, so it vanished.
+   Cause: clustering visited elements in y order and merged in a single pass, so
+   the pieces that bridge two halves of a mark could arrive *after* both halves had
+   become separate clusters, which then never joined. Fixed by merging clusters to
+   a fixed point. **Re-derived all four previously-committed runs against the fix:
+   all unchanged**, so no committed number was affected — but the bug was live and
+   would have hit any multi-part mark whose bridging piece sits lower.
+5. **Two more suppliers that do NOT roll up to Danfoss.** **Nycoil** (0.761, folio
+   608) and **Canfield Connector** (0.414, folio 646) each carry their own logo with
+   no Danfoss lockup, inside Danfoss's own extracts — the Warren Electric / Lake
+   Monitors / GoldSpec pattern for the fourth time. Both reported separately with a
+   pending-family line; combined with Danfoss they would be 16.824.
+6. **Dixon appears again** (1.786) inside the Weatherhead and Danfoss extracts,
+   bringing its measured total across runs to 5.856.
+7. Every one of the nine "unknown" marks left after the heading-adjacency filter
+   turned out to be a product photo (hose with brand print, brass fittings) — the
+   filter's precision held up on a fifth extract family.
+
+**Verification:** automated checks complete (0 flags, 0 unresolved, all 21 pages
+tile, both shared pages agree with independently-built runs, the 9-folio subset
+reproduces 7.230). Visual: folios 608 and 646 inspected plus the two shared pages;
+the other 17 have overlays but were not individually eyeballed.
+
 ### Pending
 
 None of the originally-listed five extracts is outstanding. Suppliers now known to

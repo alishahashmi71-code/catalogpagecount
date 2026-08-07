@@ -118,13 +118,15 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 | Donaldson | *(shares folio 678)* | 678 | 0.187 measured there; no run of its own yet |
 | Lake Monitors | *(shares folio 665)* | 665 | 0.203 measured there; roll-up to Badger unresolved |
 | Continental | `Continental.pdf` | 492–518, 598–603, 701–706, 714–716, 722–725, 733–739 | **38.764** pages, 0 flags — done (regions derived) |
-| Danfoss | `Danfoss_Vickers.pdf` + `Danfoss_CharLynn.pdf` (reassembled) | 641–643, 645, 656–659, 678 | **7.230** pages, 0 flags — done (regions derived) |
+| Danfoss | `Danfoss.pdf` + `_Vickers.pdf` + `_CharLynn.pdf` + `_Weatherhead.pdf` (reassembled) | 608, 621, 622, 640–643, 645, 646, 656–660, 678, 684–687, 692, 710 | **15.649** pages, 0 flags — done (regions derived; supersedes an earlier 9-page run that measured 7.230 over a subset) |
 | Brennan Industries | `Brennan_Industries.pdf` | 688–692, 739, 740 | **5.011** pages, 0 flags — done (regions derived) |
 | Cross | `Cross_Manufacturing_Inc.pdf` | 644, 650–653, 663 | **2.779** pages, 0 flags — done (regions derived) |
-| Dixon | *(shares 714–725)* | 714–725 | 4.070 measured there; no run of its own yet |
+| Dixon | *(shares 714–725, 685–687, 710, 621, 622)* | 621, 622, 685–687, 710, 714–725 | 5.856 measured so far; no run of its own yet |
 | Martin | *(shares 493, 501)* | 493, 501 | 1.797 measured there; no run of its own yet |
 | Hi-Tech Duravent | *(shares folio 740)* | 740 | 0.714 measured there; no run of its own yet |
 | Northpointe Industries | *(shares folio 643)* | 643 | 0.291 measured there; no run of its own yet |
+| Nycoil | *(shares folio 608)* | 608 | 0.761 measured there; roll-up to Danfoss unresolved |
+| Canfield Connector | *(shares folio 646)* | 646 | 0.414 measured there; roll-up to Danfoss unresolved |
 
 The API Heat Transfer folios were previously recorded here as "670–674". They are
 **670, 671, 673, 674** — four pages, not five, and not contiguous: folio 672 is

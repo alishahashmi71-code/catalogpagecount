@@ -1,4 +1,5 @@
-{"brands": {
+{
+ "brands": {
   "vec[0.98,0.65,0.10]:101x18": "Continental",
   "vec[0.98,0.65,0.10]:99x18": "Continental",
   "vec[0.98,0.65,0.10]:118x21": "Continental",
@@ -20,6 +21,37 @@
   "img:23e79dca15": "Danfoss",
   "img:618bb322eb": "Danfoss Char-Lynn",
   "img:94f6c88384": "Danfoss Char-Lynn",
-  "img:2c21326101": "Danfoss Char-Lynn"
+  "img:2c21326101": "Danfoss Char-Lynn",
+  "img:1fccd7cdcd": "Weatherhead",
+  "img:652c48aab2": "Synflex Eclipse",
+  "vec[0.00,0.00,0.00+0.00,0.48,0.76]:67x36": "Canfield Connector",
+  "img:625c8554eb": "Danfoss",
+  "img:b3811a606e": "Danfoss",
+  "img:a4198a50ea": "Danfoss",
+  "img:d2e55b9172": "Danfoss",
+  "img:e0ceb2bece": "Danfoss",
+  "img:10269433e1": "Danfoss",
+  "img:c8da9175b1": "Danfoss",
+  "img:590184b16f": "Danfoss",
+  "img:db217533df": "Danfoss",
+  "vec[0.00,0.00,0.00+0.88,0.23,0.24]:63x20": "Nycoil"
  },
- "exclude": ["img:03e125f90f","img:d1f17f5399","img:c8bae28d1d"]}
+ "exclude": [
+  "img:03e125f90f",
+  "img:04233c5882",
+  "img:0e29413618",
+  "img:3362fd1950",
+  "img:42d1d1b449",
+  "img:4b9775563a",
+  "img:5585e8e28e",
+  "img:5c28973d17",
+  "img:798d0412ca",
+  "img:a235bfe347",
+  "img:b7ba74f71f",
+  "img:b93e2d3a5a",
+  "img:c8bae28d1d",
+  "img:cfea346b99",
+  "img:d1f17f5399",
+  "img:fe08ce6689"
+ ]
+}

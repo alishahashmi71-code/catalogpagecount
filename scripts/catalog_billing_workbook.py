@@ -57,6 +57,13 @@ MAP = {
     "Vickers": "Danfoss",              # logo lockup reads "VICKERS by Danfoss"
     "Danfoss Char-Lynn": "Danfoss",    # wordmark reads "Danfoss Char-Lynn®"
     "Danfoss": "Danfoss",              # the plain red Danfoss mark
+    "Weatherhead": "Danfoss",          # logo lockup reads "Weatherhead by Danfoss"
+    "Synflex Eclipse": "Danfoss",      # logo lockup reads "Synflex Eclipse by Danfoss"
+    # NOT mapped to Danfoss: Canfield Connector and Nycoil. Both sit inside the
+    # Danfoss extracts with their own logo and no Danfoss lockup - the Warren
+    # Electric / Lake Monitors situation again.
+    "Canfield Connector": "Canfield Connector",
+    "Nycoil": "Nycoil",
     "Donaldson": "Donaldson",
     "Continental": "Continental",
     "Brennan": "Brennan Industries",
@@ -81,6 +88,8 @@ PENDING_FAMILIES = {
         ["Badger Meter", "Lake Monitors"],
     "Brand Hydraulics Co. / GoldSpec (if GoldSpec rolls up to Brand Hydraulics)":
         ["Brand Hydraulics Co.", "GoldSpec"],
+    "Danfoss / Canfield Connector / Nycoil (if either rolls up to Danfoss)":
+        ["Danfoss", "Canfield Connector", "Nycoil"],
 }
 
 HDR = Style(bold=True, bg="1F3864", color="FFFFFF", size=11)

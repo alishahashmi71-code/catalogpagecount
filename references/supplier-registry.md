@@ -30,6 +30,10 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 | Martin | Martin | Own logo — blue script, 63×27 | Confirmed from page art (folios 493, 501) |
 | Hi-Tech Duravent | Hi-Tech Duravent | Own logo — "HI-TECH DURAVENT / Flexible Hose & Ducting", 62×32 | Confirmed from page art (folio 740) |
 | Northpointe Industries | Northpointe Industries | Own logo, 62×19 | Confirmed from page art (folio 643) |
+| Weatherhead | Danfoss | Logo lockup reads "Weatherhead **by Danfoss**" | Confirmed from page art (folios 685–687, 710) |
+| Synflex Eclipse | Danfoss | Logo lockup reads "Synflex Eclipse **by Danfoss**" | Confirmed from page art (folio 621) |
+| Canfield Connector | *(own entity — NOT merged)* | Own logo, no Danfoss lockup, appears inside the Danfoss extracts | **Roll-up unresolved** — see below |
+| Nycoil | *(own entity — NOT merged)* | Own logo (black letters + red swoosh, 63×20), no Danfoss lockup, appears inside `Danfoss.pdf` | **Roll-up unresolved** — see below |
 | Anchor Wiping Cloth | Anchor Wiping Cloth Co. | Own logo — raster "A+" device, no wordmark | Logo confirmed from page art (folio 184); **the brand name is not readable from the art** — identity rests on extract naming + product category, worth a nod from the supplier master |
 | Osborn | Osborn | Own logo — blue vector wordmark, fill `0.0,0.334,0.721` | Confirmed from page art |
 | Applied / MaintenancePRO | *(house — not billed)* | Applied's own promo | Confirmed from page art |
@@ -59,6 +63,12 @@ are never silently merged, because either reading changes the invoice.
 4. **GoldSpec → Brand Hydraulics Co.?** Four marks own folio 648's upper band
    (0.806), inside `Brand_Hydraulics.pdf`, with no parent lockup on the logo.
    Combined would be **3.039** pages over folios 644–653.
+5. **Nycoil → Danfoss?** Owns the top of folio 608 (0.761) inside `Danfoss.pdf`,
+   own logo, no Danfoss lockup — while the section directly beneath it *does* carry
+   the red Danfoss mark.
+6. **Canfield Connector → Danfoss?** Owns the lower half of folio 646 (0.414)
+   inside `Danfoss.pdf`, own logo, no Danfoss lockup, directly beneath a Danfoss
+   AxisPro section. Danfoss + Nycoil + Canfield combined would be **16.824**.
 
 ## House / non-billable content seen in this catalog
 
@@ -136,7 +146,13 @@ size (w 40–220 pt, h 12–45 pt). Same size signature identified Parker on fol
    column.** Folio 651 carries ten table-row borders at x 416–562 inside a column
    starting at x 305; treat those as section rules and the column shatters into
    slivers that then inherit a brand and look authoritative.
-3. **A printed gutter is a hard cluster barrier.** On folio 725 the right
+3. **Merge clusters to a fixed point, not in one pass.** Elements are visited in
+   y order, so a piece that bridges two halves of a mark can arrive after both
+   halves have already become separate clusters — and a single-pass merge never
+   joins them. Nycoil's mark on folio 608 split into a 13×18 "N" and a 37×20
+   remainder, both below the minimum logo width, so the mark disappeared and the
+   section read as logo-less. Repeat merging until nothing changes.
+4. **A printed gutter is a hard cluster barrier.** On folio 725 the right
    column's Dixon mark merged with art just left of the gutter, changing its
    signature from `63x36` to `118x36` — unrecognised, so the section read as
    logo-less. Columns are independent.

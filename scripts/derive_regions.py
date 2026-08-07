@@ -101,23 +101,41 @@ def logos(doc, pg, table, header_h, footer_y, gutter_xs=()):
         if r.y1 <= header_h or r.y0 >= footer_y:
             continue
         items.append((r, k))
-    clusters = []
-    for r, k in sorted(items, key=lambda t: (t[0].y0, t[0].x0)):
-        for c in clusters:
-            bx0 = min(x[0].x0 for x in c); bx1 = max(x[0].x1 for x in c)
-            by0 = min(x[0].y0 for x in c); by1 = max(x[0].y1 for x in c)
-            # A cluster may not straddle a printed gutter. On folio 725 the
-            # right column's Dixon mark merged with art ending just left of the
-            # gutter, turning its 63x36 signature into 118x36 - unrecognised, so
-            # the section read as logo-less and got flagged. Columns are
-            # independent; the gutter is a hard barrier.
-            if any(min(bx0, r.x0) < g < max(bx1, r.x1) for g in gutter_xs):
+    def bbox(c):
+        return (min(x[0].x0 for x in c), min(x[0].y0 for x in c),
+                max(x[0].x1 for x in c), max(x[0].y1 for x in c))
+
+    def joinable(a, b):
+        ax0, ay0, ax1, ay1 = bbox(a)
+        bx0, by0, bx1, by1 = bbox(b)
+        # A cluster may not straddle a printed gutter. On folio 725 the right
+        # column's Dixon mark merged with art ending just left of the gutter,
+        # turning its 63x36 signature into 118x36 - unrecognised, so the section
+        # read as logo-less. Columns are independent; the gutter is a barrier.
+        if any(min(ax0, bx0) < g < max(ax1, bx1) for g in gutter_xs):
+            return False
+        gap_x = max(bx0 - ax1, ax0 - bx1)
+        gap_y = max(by0 - ay1, ay0 - by1)
+        return gap_x < 26 and gap_y < 12
+
+    # One pass is not enough: elements are visited in y order, so a piece that
+    # would bridge two halves of a mark can arrive after both halves have become
+    # separate clusters, and they then never join. Nycoil's mark on folio 608 split
+    # into a 13x18 "N" and a 37x20 remainder - both under the minimum logo width,
+    # so the mark vanished entirely. Merge to a fixed point instead.
+    clusters = [[it] for it in sorted(items, key=lambda t: (t[0].y0, t[0].x0))]
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(clusters)):
+            if not clusters[i]:
                 continue
-            if r.x0 - bx1 < 26 and r.x1 > bx0 - 26 and r.y0 < by1 + 12 and r.y1 > by0 - 12:
-                c.append((r, k))
-                break
-        else:
-            clusters.append([(r, k)])
+            for j in range(i + 1, len(clusters)):
+                if clusters[j] and joinable(clusters[i], clusters[j]):
+                    clusters[i].extend(clusters[j])
+                    clusters[j] = []
+                    changed = True
+    clusters = [c for c in clusters if c]
     for c in clusters:
         x0 = min(x[0].x0 for x in c); x1 = max(x[0].x1 for x in c)
         y0 = min(x[0].y0 for x in c); y1 = max(x[0].y1 for x in c)
