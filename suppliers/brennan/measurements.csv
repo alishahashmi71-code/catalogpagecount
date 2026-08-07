@@ -1,5 +1,5 @@
 page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordinates,section,note
-1,Brennan,134227.8,0.317139,0.401221,yes,"0.0,45.0,603.0,267.6",,"logo Brennan@(40.5,54.0)"
+1,Brennan,134227.8,0.317139,0.401221,yes,"0.0,45.0,603.0,267.6",,"logo Brennan@(40.5,54.0), ?@(40.5,91.4)"
 1,Brennan,145587.38,0.343978,0.435176,yes,"0.0,267.6,303.8,746.9",,"logo Brennan@(40.5,285.2) | + logo Brennan@(40.5,530.5)"
 1,Brennan,54732.82,0.129317,0.163602,yes,"303.8,267.6,603.0,450.5",,"logo Brennan@(309.7,285.2)"
 1,Applied (house),88697.7,0.209566,0.0,no,"303.8,450.5,603.0,746.9",,"house box: Purchase New or Repair? Frequently, it is more cost effective to repai"
@@ -10,7 +10,7 @@ page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordin
 5,Danfoss,140593.72,0.33218,0.33218,yes,"0.0,284.0,303.8,746.9",,"logo Danfoss@(40.5,299.3) | + logo Danfoss@(40.5,529.6)"
 5,Danfoss,210043.57,0.496269,0.496269,yes,"303.8,45.0,603.0,746.9",,"logo Danfoss@(309.7,54.3) | + logo Danfoss@(309.7,268.4) | + logo Danfoss@(309.4,486.4)"
 6,Continental,100483.92,0.237413,0.237413,yes,"0.0,45.0,603.0,211.6",,"logo Continental@(36.1,54.0)"
-6,Brennan,160176.55,0.378448,0.378448,yes,"0.0,211.6,299.2,746.9",,"logo Brennan@(36.0,228.8) | + logo Brennan@(35.9,572.8)"
-6,Brennan,162585.23,0.384139,0.384139,yes,"299.2,211.6,603.0,746.9",,"logo Brennan@(305.4,228.8) | + logo Brennan@(305.2,521.4)"
-7,Brennan,121196.97,0.286351,0.286351,yes,"0.0,45.0,603.0,246.0",,"logo Brennan@(40.5,54.0)"
-7,Hi-Tech Duravent,302048.73,0.713649,0.713649,yes,"0.0,246.0,603.0,746.9",,"logo Hi-Tech Duravent@(40.5,266.0) | + logo Hi-Tech Duravent@(40.7,516.6)"
+6,Brennan,160176.55,0.378448,0.378448,yes,"0.0,211.6,299.2,746.9",,"logo Brennan@(36.0,228.8), ?@(36.0,308.1) | + logo Brennan@(35.9,572.8), ?@(35.9,609.7)"
+6,Brennan,162585.23,0.384139,0.384139,yes,"299.2,211.6,603.0,746.9",,"logo Brennan@(305.4,228.8), ?@(305.4,260.7) | + logo Brennan@(305.2,521.4), ?@(305.2,560.9)"
+7,Brennan,121196.97,0.286351,0.286351,yes,"0.0,45.0,603.0,246.0",,"logo Brennan@(40.5,54.0), ?@(40.5,100.2)"
+7,Hi-Tech Duravent,302048.73,0.713649,0.713649,yes,"0.0,246.0,603.0,746.9",,"logo Hi-Tech Duravent@(40.5,266.0), ?@(40.5,311.9) | + logo Hi-Tech Duravent@(40.5,516.6), ?@(40.5,581.4)"

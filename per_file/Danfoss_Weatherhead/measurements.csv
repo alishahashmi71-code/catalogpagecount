@@ -4,6 +4,6 @@ page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordin
 2,Weatherhead,213202.12,0.503731,0.641981,yes,"0.0,45.0,303.8,746.9",,"logo Weatherhead@(40.5,54.0) | + logo Weatherhead@(40.5,462.5)"
 2,Weatherhead,118898.01,0.28092,0.358019,yes,"303.8,45.0,603.0,442.3",,"logo Weatherhead@(309.7,53.6)"
 2,Applied (house),91145.57,0.215349,0.0,no,"303.8,442.3,603.0,746.9",,house box: Enhance Your Operations. Document Your Savings. Improve Your Bottom Li
-3,Weatherhead,423245.7,1.0,1.0,yes,"0.0,45.0,603.0,746.9",,"logo Weatherhead@(36.0,54.0)"
-4,Danfoss,213202.12,0.503731,0.503731,yes,"0.0,45.0,303.8,746.9",,"logo Danfoss@(40.5,54.1)"
-4,Dixon,210043.57,0.496269,0.496269,yes,"303.8,45.0,603.0,746.9",,"logo Dixon@(309.7,54.3)"
+3,Weatherhead,423245.7,1.0,1.0,yes,"0.0,45.0,603.0,746.9",,"logo Weatherhead@(36.0,54.0), ?@(36.0,162.4), ?@(36.0,502.1)"
+4,Danfoss,213202.12,0.503731,0.503731,yes,"0.0,45.0,303.8,746.9",,"logo Danfoss@(40.5,54.1), ?@(40.5,263.0), ?@(40.5,361.9), ?@(40.5,477.4), ?@(40.5,576.1)"
+4,Dixon,210043.57,0.496269,0.496269,yes,"303.8,45.0,603.0,746.9",,"logo Dixon@(309.7,54.3), ?@(309.8,160.7), ?@(309.8,679.2)"

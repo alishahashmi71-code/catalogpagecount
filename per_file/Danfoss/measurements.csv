@@ -8,7 +8,7 @@ page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordin
 4,Danfoss,423245.7,1.0,1.0,yes,"0.0,45.0,603.0,746.9",,"logo Danfoss@(40.5,54.5)"
 5,Vickers,132744.42,0.313634,0.313634,yes,"0.0,45.0,603.0,265.1",,"logo Vickers@(36.0,54.0)"
 5,Danfoss,167501.34,0.395754,0.395754,yes,"0.0,265.1,603.0,542.9",,"logo Danfoss@(36.0,273.7)"
-5,Northpointe Industries,122999.94,0.290611,0.290611,yes,"0.0,542.9,603.0,746.9",,"logo Northpointe Industries@(39.3,552.6) | + logo Northpointe Industries@(39.5,680.9)"
+5,Northpointe Industries,122999.94,0.290611,0.290611,yes,"0.0,542.9,603.0,746.9",,"logo Northpointe Industries@(39.3,552.6), ?@(35.8,582.0) | + logo Northpointe Industries@(39.5,680.9)"
 6,Danfoss,248188.77,0.586394,0.586394,yes,"0.0,45.0,603.0,456.6",,"logo Danfoss@(40.5,54.0)"
 6,Canfield Connector,175056.93,0.413606,0.413606,yes,"0.0,456.6,603.0,746.9",,"logo Canfield Connector@(40.5,493.0)"
 7,Danfoss,192580.11,0.455008,0.593625,yes,"0.0,45.0,603.0,364.4",,"logo Danfoss@(40.5,54.3)"

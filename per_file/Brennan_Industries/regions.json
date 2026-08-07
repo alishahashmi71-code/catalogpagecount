@@ -34,7 +34,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Brennan@(40.5,54.0)"
+   "note": "logo Brennan@(40.5,54.0), ?@(40.5,91.4)"
   },
   {
    "page": 1,
@@ -177,7 +177,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Brennan@(36.0,228.8) | + logo Brennan@(35.9,572.8)"
+   "note": "logo Brennan@(36.0,228.8), ?@(36.0,308.1) | + logo Brennan@(35.9,572.8), ?@(35.9,609.7)"
   },
   {
    "page": 6,
@@ -190,7 +190,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Brennan@(305.4,228.8) | + logo Brennan@(305.2,521.4)"
+   "note": "logo Brennan@(305.4,228.8), ?@(305.4,260.7) | + logo Brennan@(305.2,521.4), ?@(305.2,560.9)"
   },
   {
    "page": 7,
@@ -203,7 +203,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Brennan@(40.5,54.0)"
+   "note": "logo Brennan@(40.5,54.0), ?@(40.5,100.2)"
   },
   {
    "page": 7,
@@ -216,7 +216,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Hi-Tech Duravent@(40.5,266.0) | + logo Hi-Tech Duravent@(40.7,516.6)"
+   "note": "logo Hi-Tech Duravent@(40.5,266.0), ?@(40.5,311.9) | + logo Hi-Tech Duravent@(40.5,516.6), ?@(40.5,581.4)"
   }
  ]
 }

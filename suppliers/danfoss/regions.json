@@ -343,7 +343,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Northpointe Industries@(39.3,552.6) | + logo Northpointe Industries@(39.5,680.9)"
+   "note": "logo Northpointe Industries@(39.3,552.6), ?@(35.8,582.0) | + logo Northpointe Industries@(39.5,680.9)"
   },
   {
    "page": 8,
@@ -356,7 +356,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Vickers@(35.3,54.1)"
+   "note": "logo Vickers@(35.3,54.1), ?@(316.0,354.9)"
   },
   {
    "page": 8,
@@ -655,7 +655,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Weatherhead@(36.0,54.0)"
+   "note": "logo Weatherhead@(36.0,54.0), ?@(36.0,162.4), ?@(36.0,502.1)"
   },
   {
    "page": 20,
@@ -707,7 +707,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Danfoss@(40.5,54.1)"
+   "note": "logo Danfoss@(40.5,54.1), ?@(40.5,263.0), ?@(40.5,361.9), ?@(40.5,477.4), ?@(40.5,576.1)"
   },
   {
    "page": 21,
@@ -720,7 +720,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(309.7,54.3)"
+   "note": "logo Dixon@(309.7,54.3), ?@(309.8,160.7), ?@(309.8,679.2)"
   }
  ]
 }

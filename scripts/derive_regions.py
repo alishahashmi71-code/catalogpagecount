@@ -37,7 +37,7 @@ import fitz
 HEADER_FALLBACK = 45.0
 FOOTER_FALLBACK = 746.9
 FURNITURE = {(0.903, 0.907, 0.91), (0.577, 0.586, 0.596), (1.0, 1.0, 1.0)}
-MINW, MAXW, MINH, MAXH = 38.0, 240.0, 10.0, 50.0
+MINW, MAXW, MINH, MAXH = 38.0, 240.0, 10.0, 56.0
 COLX = [35.6, 36.0, 36.1, 40.4, 40.5, 44.2, 305.2, 305.6, 309.7, 310.0]
 HOUSE_WORDS = ("Applied", "MaintenancePRO", "Learn More", "Not Finding",
                "Conveniently Located", "Storeroom", "MRO", "Chapter",
@@ -55,9 +55,11 @@ def at_column(x):
     stroke with no fill and the ring is an image, so the filled cluster starts at
     x=58.6 and the whole logo was discarded. Allow a small positive inset - the
     signature is unaffected, and an admitted cluster still has to match a known
-    signature to mean anything.
+    signature to mean anything. A small NEGATIVE inset is allowed too: Windex's mark
+    on folio 171 bleeds 5.5 pt left of the text margin, and rejecting it let its
+    section be absorbed into the fantastik region below.
     """
-    return any(-1.8 < x - c < 26.0 for c in COLX)
+    return any(-8.0 < x - c < 26.0 for c in COLX)
 
 
 # ---------------------------------------------------------------- page features
@@ -74,7 +76,7 @@ def bands(pg):
     return (header or HEADER_FALLBACK), (max(below) if below else FOOTER_FALLBACK)
 
 
-def logos(doc, pg, table, header_h, footer_y, gutter_xs=()):
+def logos(doc, pg, table, header_h, footer_y, gutter_xs=(), keep_unknown=False):
     """Logo marks with a brand resolved from the signature table.
 
     The header/footer exclusion is load-bearing, not tidiness: the masthead is a
@@ -96,9 +98,13 @@ def logos(doc, pg, table, header_h, footer_y, gutter_xs=()):
             sig = "img:" + hashlib.md5(doc.extract_image(im["xref"])["image"]).hexdigest()[:10]
         except Exception:
             continue
-        if sig in exclude or sig not in brands:
+        # An explicitly excluded signature (a reviewed product photo) is dropped
+        # even when unknown marks are being kept - otherwise the unknown-logo
+        # guardrail re-flags every photo that was already ruled out.
+        if sig in exclude or (not keep_unknown and sig not in brands):
             continue
-        out.append({"brand": brands[sig], "sig": sig, "x": b[0], "y": b[1], "w": w, "h": h})
+        out.append({"brand": brands.get(sig, "?"), "sig": sig, "x": b[0], "y": b[1],
+                    "w": w, "h": h})
 
     items = []
     for dr in pg.get_drawings():
@@ -154,9 +160,10 @@ def logos(doc, pg, table, header_h, footer_y, gutter_xs=()):
             continue
         cols = "+".join(f"{a:.2f},{b:.2f},{c2:.2f}" for a, b, c2 in sorted({k for _, k in c}))
         sig = f"vec[{cols}]:{round(w)}x{round(h)}"
-        if sig in exclude or sig not in brands:
+        if sig in exclude or (not keep_unknown and sig not in brands):
             continue
-        out.append({"brand": brands[sig], "sig": sig, "x": x0, "y": y0, "w": w, "h": h})
+        out.append({"brand": brands.get(sig, "?"), "sig": sig, "x": x0, "y": y0,
+                    "w": w, "h": h})
 
     out.sort(key=lambda m: (m["y"], m["x"]))
     keep = []
@@ -222,7 +229,7 @@ def derive_page(doc, pno, table, diag, carry):
                 g.x0 = g.x1 = s
                 break
 
-    lg = logos(doc, pg, table, header_h, footer_y, snapped)
+    lg = logos(doc, pg, table, header_h, footer_y, snapped, keep_unknown=True)
     houses = house_boxes(pg, lg, header_h, footer_y)
 
     # Vertical cuts that apply across the whole width.
@@ -274,7 +281,25 @@ def derive_page(doc, pno, table, diag, carry):
             c.update(brand="Applied (house)", billable=False, why=f"house box: {hit[0]['label']}")
             continue
         inside = [m for m in lg if x0 - 6 <= m["x"] < x1 and y0 - 6 <= m["y"] < y1]
-        brands = sorted({m["brand"] for m in inside})
+        # An unidentified logo-shaped cluster sitting where a section heading's logo
+        # sits means this cell's ownership is not established, even if another
+        # recognised mark is also inside it. Windex's mark on folio 171 was rejected
+        # by a size filter and its section was silently absorbed into fantastik's
+        # region. Treat such a cell as unresolved rather than letting the recognised
+        # brand take the space. Unknown clusters lower down are product photos.
+        unknown_top = [m for m in lg if m["brand"] == "?" and x0 - 6 <= m["x"] < x1
+                       and y0 - 6 <= m["y"] < y0 + 16]
+        brands = sorted({m["brand"] for m in inside if m["brand"] != "?"})
+        if unknown_top:
+            c.update(brand="UNRESOLVED", billable=True,
+                     why="AMBIGUOUS - an UNIDENTIFIED logo-shaped mark sits at the top of this "
+                         "cell at " + ", ".join(f"({m['x']:.1f},{m['y']:.1f}) {m['sig']}"
+                                                for m in unknown_top) +
+                         (f"; a recognised {'/'.join(brands)} mark is also inside, but an "
+                          f"unidentified logo means ownership is not established" if brands else "") +
+                         ". Identify the mark and register its signature, then re-derive.")
+            diag["unknown_logo"].append((pno, c["rect"], unknown_top[0]["sig"]))
+            continue
         if len(brands) == 1:
             # Applied's own logo heading a product section makes it house content:
             # Applied owns the catalog, so it is not buying space in it.
@@ -367,7 +392,36 @@ def derive_page(doc, pno, table, diag, carry):
     return header_h, footer_y, merged
 
 
+def dump_marks(pdf, brands_path):
+    """Print every logo-shaped cluster THIS script finds, with its signature.
+
+    Register signatures from here, never from a separate scanning script. Cluster
+    boundaries depend on the exact merge rules (transitive closure, gutter
+    barriers, the column-inset test), so a differently-written scanner produces
+    differently-sized clusters and therefore different signatures. Registering
+    those means the deriver never matches them and the section silently reads as
+    logo-less: it cost a mis-registered Des-Case mark in one batch and the P&G
+    Professional and Rubbermaid marks in the next.
+    """
+    table = json.load(open(brands_path))
+    permissive = {"brands": {}, "exclude": []}
+    doc = fitz.open(pdf)
+    print(f"# {pdf}")
+    for pno in range(1, doc.page_count + 1):
+        pg = doc[pno - 1]
+        header_h, footer_y = bands(pg)
+        _, _, gutters = rules_and_gutters(pg, header_h, footer_y)
+        gx = sorted({round(g.x0, 2) for g in gutters})
+        for m in logos(doc, pg, permissive, header_h, footer_y, gx, keep_unknown=True):
+            known = table["brands"].get(m["sig"])
+            state = known or ("EXCLUDED" if m["sig"] in table.get("exclude", []) else "unknown")
+            print(f"p{pno}\t({m['x']:.1f},{m['y']:.1f})\t{m['w']:.1f}x{m['h']:.1f}\t{state}\t{m['sig']}")
+
+
 def main():
+    if sys.argv[1] == "dump-marks":
+        dump_marks(sys.argv[2], sys.argv[3])
+        return
     pdf, brands_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
     table = json.load(open(brands_path))
     doc = fitz.open(pdf)
@@ -398,6 +452,7 @@ def main():
     for key, label in [("multi", "cells with MULTIPLE brands (a section rule was not found)"),
                        ("orphan", "AMBIGUOUS cells - flagged for human review"),
                        ("continued", "cells resolved by a 'Continued from previous page.' marker"),
+                       ("unknown_logo", "cells blocked by an UNIDENTIFIED logo-shaped mark"),
                        ("inherited", "cells inheriting from a logo above in the same column"),
                        ("flow", "cells inheriting from the preceding section in reading order")]:
         if diag[key]:

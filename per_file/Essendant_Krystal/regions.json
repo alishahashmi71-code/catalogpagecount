@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "source_pdf": "Essendant_Krystal.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Krystal",
+  "printed_folios": [
+   175
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Janitorial/breakroom pages. Regions derived by scripts/derive_regions.py from the page geometry, then measured by Engine A. These pages are far denser than the industrial ones - a single page carries up to five manufacturers' sections - so most regions are small. The extract arrived named 'Essendant_<brand>': Essendant is a distributor, so if it is the billing entity the five extracts' subjects roll up to it. That is UNCONFIRMED and reported as a pending family, never merged. Brand signatures were registered from `derive_regions.py dump-marks`, i.e. from the same clustering the deriver uses.",
+  "per_file_note": "Per-file view of the essendant_krystal run: only the pages that came from Essendant_Krystal.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Krystal is in suppliers/essendant_krystal/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Concrobium",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    258.7
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Concrobium@(36.0,54.0)"
+  },
+  {
+   "page": 1,
+   "supplier": "Krystal",
+   "rect": [
+    0.0,
+    258.7,
+    299.25,
+    468.45
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Krystal@(36.0,277.8)"
+  },
+  {
+   "page": 1,
+   "supplier": "Roto-Rooter",
+   "rect": [
+    0.0,
+    468.45,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Roto-Rooter@(36.0,487.5)"
+  },
+  {
+   "page": 1,
+   "supplier": "Drano",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    257.51
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Drano@(305.2,45.7)"
+  },
+  {
+   "page": 1,
+   "supplier": "P&G Professional",
+   "rect": [
+    299.25,
+    257.51,
+    603.0,
+    620.59
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo P&G Professional@(305.2,275.4) | + logo P&G Professional@(305.2,440.7)"
+  },
+  {
+   "page": 1,
+   "supplier": "Applied (house)",
+   "rect": [
+    299.25,
+    620.59,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Register With Us and Save Time! Besides faster ordering, saved lists a"
+  }
+ ]
+}

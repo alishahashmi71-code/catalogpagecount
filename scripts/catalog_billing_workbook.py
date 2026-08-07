@@ -79,6 +79,22 @@ MAP = {
     # commercially, but the mark on folio 576 carries no Parker lockup - the same
     # evidential standard applied to Lake Monitors, GoldSpec, Nycoil and Canfield.
     "Legris": "Legris",
+    # Janitorial / breakroom pages, supplied as five "Essendant_<brand>" extracts.
+    # Each page carries many manufacturers' marks; these are the families where one
+    # supplier owns several of them, on the same extract-naming basis as Badger.
+    "KleenGuard": "Kimberly-Clark",
+    "Scott": "Kimberly-Clark",
+    "WypAll": "Kimberly-Clark",
+    "Kleenex": "Kimberly-Clark",
+    "Clorox Professional Products": "Clorox Professional",
+    "P&G Professional": "P&G Professional",
+    "Dart": "Dart",
+    "Krystal": "Krystal",
+    # Everything else on these pages is its own entity: Ziploc, Drano, fantastik,
+    # OFF!, Raid (SC Johnson brands - no SCJ extract supplied, so not merged),
+    # Rubbermaid Commercial, Boardwalk, Rust-Oleum, PIP, Master Lock, Simple Green,
+    # Mean Green, Concrobium, Roto-Rooter, Permatex, Krud Kutter, Sprayon,
+    # Reckitt Benckiser, Pure Bright, CRC, Loctite, Osborn.
     "Behringer": "Behringer Corp.",
     "Brand Hydraulics": "Brand Hydraulics Co.",
     "Cross": "Cross",                  # own logo; no fuller legal name on the page
@@ -100,6 +116,8 @@ PENDING_FAMILIES = {
         ["Danfoss", "Canfield Connector", "Nycoil"],
     "Parker Hannifin / Legris (if Legris rolls up to Parker)":
         ["Parker Hannifin", "Legris"],
+    "Essendant (if the five Essendant_* extracts bill to the distributor)":
+        ["Dart", "Kimberly-Clark", "Krystal", "P&G Professional", "Clorox Professional"],
 }
 
 HDR = Style(bold=True, bg="1F3864", color="FFFFFF", size=11)

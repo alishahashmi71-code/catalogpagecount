@@ -634,6 +634,62 @@ Notes:
 GoldSpec size variant. Eleven extract families in, filenames have understated the
 supplier count every single time.
 
+### 2026-08-07 — Essendant janitorial extracts (Dart, Kimberly-Clark, Krystal, P&G, Clorox)
+
+| Run | Folios | Pages | Subject | Others on those pages |
+|---|---|---|---|---|
+| Kimberly-Clark | 49, 182, 183 | 3 | **1.438** | Boardwalk 0.590, Master Lock 0.504, PIP 0.192, Rust-Oleum 0.175 |
+| P&G Professional | 174, 175, 178, 185 | 4 | **0.571** | 14 other brands |
+| Clorox Professional | 170, 171, 172 | 3 | **0.462** | fantastik 0.647, Reckitt 0.658, Windex 0.248, Loctite 0.224 … |
+| Dart | 185 | 1 | **0.150** | Osborn 0.250, Rubbermaid 0.247, Ziploc 0.227, P&G 0.126 |
+| Krystal | 175 | 1 | **0.148** | P&G 0.261, Roto-Rooter 0.197, Drano 0.153, Concrobium 0.151 |
+
+12 supplied pages, 10 unique folios; two pages duplicate within the batch (folio
+175 in Krystal and P&G, 185 in Dart and P&G). All five runs: 0 flags, 0 unresolved
+cells, every page tiles to 1.000.
+
+**These pages are a different animal.** An industrial page carries one to four
+suppliers; these janitorial pages carry up to five *manufacturers* each, in small
+sections — 28 distinct brands across 12 pages: Windex, Ziploc, Drano, fantastik,
+OFF!, Raid, Scrubbing Bubbles (SC Johnson), Scott, WypAll, Kleenex, KleenGuard
+(Kimberly-Clark), Pine-Sol/Clorox, Lysol/Reckitt, Master Lock, Rubbermaid, Boardwalk,
+Rust-Oleum, PIP, Simple Green, Mean Green, Concrobium, Roto-Rooter, Permatex, Krud
+Kutter, Sprayon, Pure Bright, CRC, Loctite — plus Osborn, already known.
+
+**Essendant is a distributor, and its name is on all five filenames but on none of
+the pages.** So the billing entity is genuinely open: each run's subject is the
+brand the filename names, and a pending family records the alternative (all five
+roll up to Essendant = **2.769**). Not merged, per the never-silently-merge rule.
+
+**The lesson of this batch: register signatures from the deriver, not from a
+scanner.** Cluster boundaries depend on the exact merge rules, so a separately
+written scanning script produces differently-sized clusters and therefore different
+signatures. Registering those means the deriver never matches them, and the section
+reads as logo-less. It cost a mis-registered Des-Case mark last batch and, here,
+the **P&G Professional and Rubbermaid** marks on folio 185. `derive_regions.py` now
+has a `dump-marks` mode that prints exactly the signatures it will match, and that
+is the only correct source for registrations.
+
+**A new guardrail, and four numbers it corrected.** An unidentified logo-shaped mark
+sitting where a section's logo sits now **blocks** attribution for that cell instead
+of letting a recognised neighbour absorb the space. It was built after folio 171's
+left column: Windex heads the upper section, its mark was rejected by two marginal
+filters (it bleeds 5.5 pt left of the text margin, and is 50.6 pt tall against a
+50 pt cap), and its section was silently billed to fantastik below. Widening those
+filters and adding the guardrail surfaced five more marks — **Precision Brand** (a
+new supplier), a wider **Des-Case** variant, a second **Applied** house variant,
+Windex and Scrubbing Bubbles — and moved four delivered figures:
+
+| Run | Was | Now | Why |
+|---|---|---|---|
+| Continental | 38.047 | **37.838** | Precision Brand owns a section on folio 704 |
+| Dixon | 25.818 | **25.957** | a reviewed product photo no longer splits a Dixon section |
+| Donaldson | 5.961 | **5.610** | folio 631's lower band is Des-Case's (wider mark variant) |
+| P&G Professional | 0.762 | **0.571** | Windex and Scrubbing Bubbles now hold their own sections |
+
+Everything else is unchanged, and every shared folio still agrees across runs (19
+comparisons, 0 mismatches).
+
 ### Pending
 
 None of the originally-listed five extracts is outstanding. Suppliers now known to

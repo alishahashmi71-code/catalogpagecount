@@ -88,7 +88,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Des-Case@(36.0,330.2) | + NO logo in cell - inherited from Des-Case@(36.0,330.2) above in the same column"
+   "note": "logo Des-Case@(36.0,330.2) | + logo Des-Case@(29.2,518.7)"
   },
   {
    "page": 5,
@@ -162,24 +162,24 @@
     0.0,
     45.0,
     603.0,
-    576.0
+    329.76
    ],
    "billable": true,
    "section": "",
-   "note": "logo Donaldson@(40.5,54.0) | + NO logo in cell - inherited from Donaldson@(40.5,54.0) above in the same column"
+   "note": "logo Donaldson@(40.5,54.0)"
   },
   {
    "page": 7,
    "supplier": "Applied (house)",
    "rect": [
     0.0,
-    576.0,
+    329.76,
     603.0,
     746.9
    ],
    "billable": false,
    "section": "",
-   "note": "house box: Are Your MRO Parts Scattered Everywhere? Do You Frequently Find Obsole"
+   "note": "logo Applied (house)@(40.5,378.7) | + house box: Are Your MRO Parts Scattered Everywhere? Do You Frequently Find Obsole"
   },
   {
    "page": 8,
@@ -205,7 +205,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Donaldson@(305.2,54.0) | + logo Donaldson@(305.2,335.2) | + NO logo in cell - inherited from Donaldson@(305.2,335.2) above in the same column"
+   "note": "logo Donaldson@(305.2,54.0), ?@(305.2,131.9) | + logo Donaldson@(305.2,335.2) | + NO logo in cell - inherited from Donaldson@(305.2,335.2) above in the same column"
   },
   {
    "page": 9,

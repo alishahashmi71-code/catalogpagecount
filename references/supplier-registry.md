@@ -38,6 +38,14 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 | Reelcraft | Reelcraft | Own logo — boxed "REELCRAFT", 98×15 | Confirmed from page art (folios 603, 698) |
 | DynaQuip | DynaQuip Controls | Own logo — blue "DynaQuip" + orange swoosh, 75×29 / 77×30 / 94×36 | Confirmed from page art (folios 576, 654, 655, 742–745) |
 | Legris | *(own entity — NOT merged)* | Own logo — black "legris" wordmark, no Parker lockup | **Roll-up unresolved** — see below |
+| Precision Brand | Precision Brand | Own logo — "PRECISION BRAND", 80×22 | Confirmed from page art (folio 704) |
+| KleenGuard / Scott / WypAll / Kleenex | Kimberly-Clark | Kimberly-Clark Professional brands | Confirmed by extract naming (`Essendant_KimberlyClark.pdf`); no KC lockup on the individual marks |
+| Clorox Professional Products | Clorox Professional | Own logo | Confirmed from page art (folios 170–172) |
+| P&G Professional | P&G Professional | Own logo, 88×30 | Confirmed from page art (folios 174, 175, 178, 185) |
+| Dart | Dart | Own logo | Confirmed from page art (folio 185) |
+| Krystal | Krystal | Own logo | Confirmed from page art (folio 175) |
+| Windex, Ziploc, Drano, fantastik, OFF!, Raid, Scrubbing Bubbles | *(own entities — NOT merged)* | SC Johnson brands; no SCJ extract supplied and no SCJ lockup on the marks | **Roll-up unresolved** |
+| Rubbermaid Commercial, Boardwalk, Rust-Oleum, PIP, Master Lock, Simple Green, Mean Green, Concrobium, Roto-Rooter, Permatex, Krud Kutter, Sprayon, Reckitt Benckiser, Pure Bright, CRC, Loctite | *(own entities)* | Own logos on the janitorial pages | Confirmed from page art (folios 49, 170–185) |
 | Applied *(own logo heading a product section)* | *(house — not billed)* | Applied owns the catalog; its own branded sections are not supplier space | Confirmed from page art (folio 634 "Filter Cart") |
 | Nycoil | *(own entity — NOT merged)* | Own logo (black letters + red swoosh, 63×20), no Danfoss lockup, appears inside `Danfoss.pdf` | **Roll-up unresolved** — see below |
 | Anchor Wiping Cloth | Anchor Wiping Cloth Co. | Own logo — raster "A+" device, no wordmark | Logo confirmed from page art (folio 184); **the brand name is not readable from the art** — identity rests on extract naming + product category, worth a nod from the supplier master |
@@ -167,7 +175,17 @@ size (w 40–220 pt, h 12–45 pt). Same size signature identified Parker on fol
    two tiers then merge (0.5 pt tolerance) into a rect overlapping the neighbouring
    column. The engine's no-overlap invariant catches it, but the fix belongs in the
    deriver.
-5. **Merge clusters to a fixed point, not in one pass.** Elements are visited in
+5. **Register signatures from `derive_regions.py dump-marks`, never from a separate
+   scanner.** Cluster boundaries depend on the exact merge rules, so another script's
+   clusters have different sizes and therefore different signatures; registering
+   those means the deriver never matches them and the section reads as logo-less. It
+   mis-registered Des-Case once and hid P&G Professional and Rubbermaid on folio 185.
+6. **An unidentified logo-shaped mark at a section top BLOCKS the cell.** Otherwise a
+   recognised neighbour absorbs the space: Windex's mark on folio 171 was rejected by
+   two marginal filters and its section was billed to fantastik below. Logo marks can
+   bleed a few pt left of the text margin and can exceed 50 pt tall, so the window is
+   now w 38–240, h 10–56, inset −8 to +26 pt.
+7. **Merge clusters to a fixed point, not in one pass.** Elements are visited in
    y order, so a piece that bridges two halves of a mark can arrive after both
    halves have already become separate clusters — and a single-pass merge never
    joins them. Nycoil's mark on folio 608 split into a 13×18 "N" and a 37×20

@@ -1,0 +1,7 @@
+page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordinates,section,note
+1,Concrobium,63949.72,0.151094,0.166155,yes,"0.0,45.0,299.2,258.7",,"logo Concrobium@(36.0,54.0)"
+1,Krystal,62767.69,0.148301,0.163084,yes,"0.0,258.7,299.2,468.4",,"logo Krystal@(36.0,277.8)"
+1,Roto-Rooter,83326.16,0.196874,0.2165,yes,"0.0,468.4,299.2,746.9",,"logo Roto-Rooter@(36.0,487.5)"
+1,Drano,64549.91,0.152512,0.167715,yes,"299.2,45.0,603.0,257.5",,"logo Drano@(305.2,45.7)"
+1,P&G Professional,110285.55,0.260571,0.286546,yes,"299.2,257.5,603.0,620.6",,"logo P&G Professional@(305.2,275.4) | + logo P&G Professional@(305.2,440.7)"
+1,Applied (house),38366.66,0.090649,0.0,no,"299.2,620.6,603.0,746.9",,"house box: Register With Us and Save Time! Besides faster ordering, saved lists a"

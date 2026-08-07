@@ -1,0 +1,14 @@
+page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordinates,section,note
+1,PIP,81393.01,0.192307,0.213769,yes,"0.0,45.0,299.2,317.0",,"logo PIP@(36.0,54.0)"
+1,KleenGuard,86157.07,0.203563,0.226281,yes,"0.0,317.0,299.2,604.9",,"logo KleenGuard@(37.5,327.4)"
+1,Applied (house),42493.5,0.100399,0.0,no,"0.0,604.9,299.2,746.9",,house box: Protecting your people and facility comes first. Applied Industrial Te
+1,Master Lock,213202.12,0.503731,0.55995,yes,"299.2,45.0,603.0,746.9",,"logo Master Lock@(305.2,54.0) | + logo Master Lock@(305.2,238.3) | + logo Master Lock@(305.2,466.8)"
+2,Rust-Oleum,74084.62,0.175039,0.175039,yes,"0.0,45.0,303.8,288.9",,"logo Rust-Oleum@(40.4,54.5)"
+2,Scott,96291.79,0.227508,0.227508,yes,"0.0,288.9,303.8,605.9",,"logo Scott@(40.4,307.0)"
+2,Boardwalk,42825.71,0.101184,0.101184,yes,"0.0,605.9,303.8,746.9",,"logo Boardwalk@(40.6,623.9)"
+2,Boardwalk,163207.96,0.38561,0.38561,yes,"303.8,45.0,603.0,590.4",,"logo Boardwalk@(309.4,54.2) | + logo Boardwalk@(309.6,186.9) | + logo Boardwalk@(309.7,321.1) | + logo Boardwalk@(309.9,456.4)"
+2,Kleenex,46835.62,0.110658,0.110658,yes,"303.8,590.4,603.0,746.9",,"logo Kleenex@(310.9,600.0)"
+3,Boardwalk,43867.06,0.103644,0.103644,yes,"0.0,45.0,299.2,191.6",,"logo Boardwalk@(36.0,53.9)"
+3,Scott,103486.63,0.244507,0.244507,yes,"0.0,191.6,299.2,537.4",,"logo Scott@(36.0,197.7)"
+3,WypAll,62689.88,0.148117,0.148117,yes,"0.0,537.4,299.2,746.9",,"logo WypAll@(35.7,543.5)"
+3,WypAll,213202.12,0.503731,0.503731,yes,"299.2,45.0,603.0,746.9",,"logo WypAll@(304.9,54.0) | + logo WypAll@(304.9,322.8) | + logo WypAll@(304.9,542.2)"

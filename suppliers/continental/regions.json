@@ -73,7 +73,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.0)"
+   "note": "logo Continental@(40.5,54.0), ?@(310.0,98.4)"
   },
   {
    "page": 2,
@@ -138,7 +138,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,424.3)"
+   "note": "logo Continental@(36.0,54.0), ?@(36.0,76.6) | + logo Continental@(36.0,424.3), ?@(36.0,447.9)"
   },
   {
    "page": 6,
@@ -346,7 +346,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.0)"
+   "note": "logo Continental@(40.5,54.0), ?@(40.5,103.7)"
   },
   {
    "page": 19,
@@ -411,7 +411,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(36.0,54.0)"
+   "note": "logo Continental@(36.0,54.0), ?@(310.9,204.1)"
   },
   {
    "page": 22,
@@ -476,7 +476,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.0)"
+   "note": "logo Continental@(40.5,54.0), ?@(39.7,79.5), ?@(309.2,81.3)"
   },
   {
    "page": 24,
@@ -580,7 +580,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(305.2,569.7)"
+   "note": "logo Continental@(305.2,569.7), ?@(305.2,616.0)"
   },
   {
    "page": 30,
@@ -593,7 +593,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,284.9)"
+   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,284.9), ?@(40.5,347.0)"
   },
   {
    "page": 30,
@@ -619,7 +619,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,366.4)"
+   "note": "logo Continental@(36.0,54.0), ?@(36.0,110.6) | + logo Continental@(36.0,366.4)"
   },
   {
    "page": 31,
@@ -641,11 +641,24 @@
     0.0,
     45.0,
     603.0,
+    365.5
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.4,54.0), ?@(40.4,103.7)"
+  },
+  {
+   "page": 32,
+   "supplier": "Precision Brand",
+   "rect": [
+    0.0,
+    365.5,
+    603.0,
     512.15
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.4,54.0) | + NO logo in cell - inherited from Continental@(40.4,54.0) above in the same column"
+   "note": "logo Precision Brand@(40.5,379.1)"
   },
   {
    "page": 32,
@@ -671,7 +684,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,179.0)"
+   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,179.0), ?@(40.5,331.9)"
   },
   {
    "page": 33,
@@ -684,7 +697,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.5,386.2)"
+   "note": "logo Dixon@(40.5,386.2), ?@(40.5,426.7), ?@(304.7,428.0)"
   },
   {
    "page": 34,
@@ -697,7 +710,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.5,54.0)"
+   "note": "logo Dixon@(40.5,54.0), ?@(40.5,98.6)"
   },
   {
    "page": 34,
@@ -723,7 +736,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(309.7,186.1) | + logo Continental@(309.7,507.9)"
+   "note": "logo Continental@(309.7,186.1), ?@(309.7,213.4) | + logo Continental@(309.7,507.9)"
   },
   {
    "page": 35,
@@ -749,7 +762,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(305.2,53.5) | + logo Continental@(305.2,314.2) | + logo Continental@(305.2,572.2)"
+   "note": "logo Continental@(305.2,53.5), ?@(305.2,111.0) | + logo Continental@(305.2,314.2) | + logo Continental@(305.2,572.2), ?@(305.2,637.6)"
   },
   {
    "page": 36,
@@ -762,7 +775,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,318.7)"
+   "note": "logo Continental@(40.5,54.4), ?@(40.5,120.9) | + logo Continental@(40.5,318.7), ?@(40.5,373.9)"
   },
   {
    "page": 36,
@@ -801,7 +814,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.1,54.0) | + logo Dixon@(40.1,285.1) | + logo Dixon@(40.1,542.4)"
+   "note": "logo Dixon@(40.1,54.0), ?@(40.1,103.5) | + logo Dixon@(40.1,285.1) | + logo Dixon@(40.1,542.4), ?@(40.1,587.0)"
   },
   {
    "page": 37,
@@ -827,7 +840,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(310.2,536.3)"
+   "note": "logo Continental@(310.2,536.3), ?@(310.2,563.2)"
   },
   {
    "page": 38,
@@ -840,7 +853,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(36.0,53.7) | + logo Continental@(36.0,291.0) | + logo Continental@(36.0,545.9)"
+   "note": "logo Continental@(36.0,53.7) | + logo Continental@(36.0,291.0), ?@(36.0,348.2) | + logo Continental@(36.0,545.9)"
   },
   {
    "page": 38,
@@ -853,7 +866,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(305.2,54.6) | + logo Continental@(305.2,283.4) | + logo Continental@(305.2,534.6)"
+   "note": "logo Continental@(305.2,54.6), ?@(305.2,111.7) | + logo Continental@(305.2,283.4), ?@(305.2,340.5) | + logo Continental@(305.2,534.6)"
   },
   {
    "page": 39,
@@ -866,7 +879,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,276.3) | + logo Continental@(40.5,518.9)"
+   "note": "logo Continental@(40.5,54.0), ?@(40.5,105.2) | + logo Continental@(40.5,276.3), ?@(40.5,327.8) | + logo Continental@(40.5,518.9), ?@(40.5,570.7)"
   },
   {
    "page": 39,
@@ -892,7 +905,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,289.3) | + logo Continental@(36.1,546.6)"
+   "note": "logo Continental@(36.0,54.0), ?@(36.0,136.3) | + logo Continental@(36.0,289.3) | + logo Continental@(36.1,546.6)"
   },
   {
    "page": 40,
@@ -905,7 +918,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.3,329.0) | + logo Dixon@(305.2,550.1)"
+   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.3,329.0), ?@(305.3,378.5) | + logo Dixon@(305.2,550.1)"
   },
   {
    "page": 41,
@@ -918,7 +931,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,317.3) | + logo Dixon@(36.0,520.8)"
+   "note": "logo Dixon@(36.0,54.0), ?@(36.0,130.4) | + logo Dixon@(36.0,317.3), ?@(36.0,366.8) | + logo Dixon@(36.0,520.8)"
   },
   {
    "page": 41,
@@ -944,7 +957,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(305.2,272.6) | + logo Continental@(305.2,520.4)"
+   "note": "logo Continental@(305.2,272.6), ?@(305.2,299.2) | + logo Continental@(305.2,520.4), ?@(305.2,569.0)"
   },
   {
    "page": 42,
@@ -957,7 +970,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,331.0) | + logo Continental@(40.5,562.6)"
+   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,331.0), ?@(40.5,374.2) | + logo Continental@(40.5,562.6), ?@(40.5,605.8)"
   },
   {
    "page": 43,
@@ -970,7 +983,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,418.9) | + logo Continental@(36.0,592.2)"
+   "note": "logo Continental@(36.0,54.0), ?@(36.0,110.3) | + logo Continental@(36.0,418.9), ?@(36.0,457.1) | + logo Continental@(36.0,592.2), ?@(36.0,624.3)"
   },
   {
    "page": 44,
@@ -983,7 +996,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.0) | + logo Continental@(40.5,295.0) | + logo Continental@(40.5,566.1)"
+   "note": "logo Continental@(40.5,54.0), ?@(40.5,102.3) | + logo Continental@(40.5,295.0), ?@(40.5,363.2) | + logo Continental@(40.5,566.1), ?@(40.5,608.4)"
   },
   {
    "page": 45,
@@ -996,7 +1009,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(36.0,54.0)"
+   "note": "logo Continental@(36.0,54.0), ?@(36.0,103.3), ?@(36.0,144.1)"
   },
   {
    "page": 45,
@@ -1048,7 +1061,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Brennan@(36.0,228.8) | + logo Brennan@(35.9,572.8)"
+   "note": "logo Brennan@(36.0,228.8), ?@(36.0,308.1) | + logo Brennan@(35.9,572.8), ?@(35.9,609.7)"
   },
   {
    "page": 47,
@@ -1061,7 +1074,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Brennan@(305.4,228.8) | + logo Brennan@(305.2,521.4)"
+   "note": "logo Brennan@(305.4,228.8), ?@(305.4,260.7) | + logo Brennan@(305.2,521.4), ?@(305.2,560.9)"
   }
  ]
 }

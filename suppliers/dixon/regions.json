@@ -162,7 +162,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(309.7,54.0)"
+   "note": "logo Dixon@(309.7,54.0), ?@(309.7,101.2)"
   },
   {
    "page": 5,
@@ -223,11 +223,24 @@
     0.0,
     45.0,
     603.0,
+    365.5
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.4,54.0), ?@(40.4,103.7)"
+  },
+  {
+   "page": 6,
+   "supplier": "Precision Brand",
+   "rect": [
+    0.0,
+    365.5,
+    603.0,
     512.15
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.4,54.0) | + NO logo in cell - inherited from Continental@(40.4,54.0) above in the same column"
+   "note": "logo Precision Brand@(40.5,379.1)"
   },
   {
    "page": 6,
@@ -253,7 +266,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,54.0)"
+   "note": "logo Dixon@(36.0,54.0), ?@(38.3,135.7)"
   },
   {
    "page": 7,
@@ -266,7 +279,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,558.9)"
+   "note": "logo Dixon@(36.0,558.9), ?@(36.0,603.9)"
   },
   {
    "page": 7,
@@ -292,7 +305,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,179.0)"
+   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,179.0), ?@(40.5,331.9)"
   },
   {
    "page": 8,
@@ -305,7 +318,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.5,386.2)"
+   "note": "logo Dixon@(40.5,386.2), ?@(40.5,426.7), ?@(304.7,428.0)"
   },
   {
    "page": 9,
@@ -318,7 +331,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo GoldSpec@(36.0,54.3) | + logo GoldSpec@(36.0,349.4)"
+   "note": "logo GoldSpec@(36.0,54.3) | + logo GoldSpec@(36.0,349.4), ?@(36.0,379.6)"
   },
   {
    "page": 9,
@@ -331,7 +344,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,471.8)"
+   "note": "logo Dixon@(36.0,471.8), ?@(36.0,516.8)"
   },
   {
    "page": 9,
@@ -357,7 +370,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.5,54.0)"
+   "note": "logo Dixon@(40.5,54.0), ?@(40.5,99.0)"
   },
   {
    "page": 10,
@@ -409,7 +422,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,353.7) | + logo Dixon@(35.9,537.8)"
+   "note": "logo Dixon@(36.0,353.7), ?@(36.0,403.2) | + logo Dixon@(35.9,537.8)"
   },
   {
    "page": 11,
@@ -418,24 +431,11 @@
     299.25,
     324.74,
     603.0,
-    552.61
+    746.9
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(305.2,352.9)"
-  },
-  {
-   "page": 11,
-   "supplier": "Applied (house)",
-   "rect": [
-    299.25,
-    552.61,
-    603.0,
-    746.9
-   ],
-   "billable": false,
-   "section": "",
-   "note": "house box: Technical Training Properly trained maintenance workers prevent and re"
+   "note": "logo Dixon@(305.2,352.9), ?@(321.8,696.8)"
   },
   {
    "page": 12,
@@ -448,7 +448,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Danfoss@(40.5,54.1)"
+   "note": "logo Danfoss@(40.5,54.1), ?@(40.5,263.0), ?@(40.5,361.9), ?@(40.5,477.4), ?@(40.5,576.1)"
   },
   {
    "page": 12,
@@ -461,7 +461,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(309.7,54.3)"
+   "note": "logo Dixon@(309.7,54.3), ?@(309.8,160.7), ?@(309.8,679.2)"
   },
   {
    "page": 13,
@@ -474,7 +474,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,238.8) | + logo Dixon@(36.0,474.3)"
+   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,238.8) | + logo Dixon@(36.0,474.3), ?@(36.7,541.0)"
   },
   {
    "page": 13,
@@ -500,7 +500,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.5,54.1) | + logo Dixon@(40.5,237.5) | + logo Dixon@(40.5,478.4)"
+   "note": "logo Dixon@(40.5,54.1) | + logo Dixon@(40.5,237.5) | + logo Dixon@(40.5,478.4), ?@(40.5,523.0)"
   },
   {
    "page": 14,
@@ -513,7 +513,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(309.7,54.0) | + logo Dixon@(309.7,290.7) | + logo Dixon@(309.7,481.5)"
+   "note": "logo Dixon@(309.7,54.0), ?@(309.7,98.6) | + logo Dixon@(309.7,290.7), ?@(309.7,335.4) | + logo Dixon@(309.7,481.5)"
   },
   {
    "page": 15,
@@ -526,7 +526,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(35.9,54.0) | + logo Dixon@(35.9,312.6)"
+   "note": "logo Dixon@(35.9,54.0) | + logo Dixon@(35.9,312.6), ?@(35.9,386.1)"
   },
   {
    "page": 15,
@@ -552,7 +552,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.5,54.0)"
+   "note": "logo Dixon@(40.5,54.0), ?@(40.5,98.6)"
   },
   {
    "page": 16,
@@ -578,7 +578,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(309.7,186.1) | + logo Continental@(309.7,507.9)"
+   "note": "logo Continental@(309.7,186.1), ?@(309.7,213.4) | + logo Continental@(309.7,507.9)"
   },
   {
    "page": 17,
@@ -591,7 +591,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,318.7)"
+   "note": "logo Continental@(40.5,54.4), ?@(40.5,120.9) | + logo Continental@(40.5,318.7), ?@(40.5,373.9)"
   },
   {
    "page": 17,
@@ -630,7 +630,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,259.5)"
+   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,259.5), ?@(36.0,304.5)"
   },
   {
    "page": 18,
@@ -669,7 +669,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.5,54.0) | + logo Dixon@(40.5,252.3)"
+   "note": "logo Dixon@(40.5,54.0) | + logo Dixon@(40.5,252.3), ?@(40.5,301.8)"
   },
   {
    "page": 19,
@@ -708,7 +708,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(305.2,53.9) | + logo Dixon@(305.2,433.2)"
+   "note": "logo Dixon@(305.2,53.9), ?@(305.2,107.9) | + logo Dixon@(305.2,433.2)"
   },
   {
    "page": 21,
@@ -734,7 +734,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(309.7,54.0) | + logo Dixon@(309.7,355.2) | + logo Dixon@(309.7,567.4)"
+   "note": "logo Dixon@(309.7,54.0) | + logo Dixon@(309.7,355.2), ?@(309.7,409.2) | + logo Dixon@(309.7,567.4), ?@(309.7,616.9)"
   },
   {
    "page": 22,
@@ -773,7 +773,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.1,54.0) | + logo Dixon@(40.1,285.1) | + logo Dixon@(40.1,542.4)"
+   "note": "logo Dixon@(40.1,54.0), ?@(40.1,103.5) | + logo Dixon@(40.1,285.1) | + logo Dixon@(40.1,542.4), ?@(40.1,587.0)"
   },
   {
    "page": 23,
@@ -799,7 +799,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(310.2,536.3)"
+   "note": "logo Continental@(310.2,536.3), ?@(310.2,563.2)"
   },
   {
    "page": 24,
@@ -812,7 +812,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,289.3) | + logo Continental@(36.1,546.6)"
+   "note": "logo Continental@(36.0,54.0), ?@(36.0,136.3) | + logo Continental@(36.0,289.3) | + logo Continental@(36.1,546.6)"
   },
   {
    "page": 24,
@@ -825,7 +825,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.3,329.0) | + logo Dixon@(305.2,550.1)"
+   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.3,329.0), ?@(305.3,378.5) | + logo Dixon@(305.2,550.1)"
   },
   {
    "page": 25,
@@ -877,7 +877,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.2,283.0)"
+   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.2,283.0), ?@(305.2,332.5)"
   },
   {
    "page": 26,
@@ -916,7 +916,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,54.0)"
+   "note": "logo Dixon@(36.0,54.0), ?@(36.0,117.0)"
   },
   {
    "page": 28,
@@ -929,7 +929,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,510.8)"
+   "note": "logo Dixon@(36.0,510.8), ?@(36.0,564.8)"
   },
   {
    "page": 28,
@@ -942,7 +942,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(305.2,510.8)"
+   "note": "logo Dixon@(305.2,510.8), ?@(305.2,564.8)"
   },
   {
    "page": 29,
@@ -955,7 +955,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.5,54.0) | + logo Dixon@(40.5,204.1) | + logo Dixon@(40.7,395.3) | + logo Dixon@(40.5,590.6)"
+   "note": "logo Dixon@(40.5,54.0), ?@(40.5,98.6) | + logo Dixon@(40.5,204.1) | + logo Dixon@(40.7,395.3) | + logo Dixon@(40.5,590.6)"
   },
   {
    "page": 30,
@@ -968,7 +968,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(40.5,54.3) | + logo Dixon@(40.5,348.9)"
+   "note": "logo Dixon@(40.5,54.3), ?@(40.5,128.0) | + logo Dixon@(40.5,348.9)"
   },
   {
    "page": 30,
@@ -1007,7 +1007,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,317.3) | + logo Dixon@(36.0,520.8)"
+   "note": "logo Dixon@(36.0,54.0), ?@(36.0,130.4) | + logo Dixon@(36.0,317.3), ?@(36.0,366.8) | + logo Dixon@(36.0,520.8)"
   },
   {
    "page": 31,
@@ -1033,7 +1033,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Continental@(305.2,272.6) | + logo Continental@(305.2,520.4)"
+   "note": "logo Continental@(305.2,272.6), ?@(305.2,299.2) | + logo Continental@(305.2,520.4), ?@(305.2,569.0)"
   },
   {
    "page": 32,
@@ -1059,7 +1059,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "logo Hi-Tech Duravent@(41.5,262.2)"
+   "note": "logo Hi-Tech Duravent@(41.5,262.2), ?@(40.5,303.6)"
   },
   {
    "page": 32,

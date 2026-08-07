@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "source_pdf": "Essendant_Dart.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Dart",
+  "printed_folios": [
+   185
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Janitorial/breakroom pages. Regions derived by scripts/derive_regions.py from the page geometry, then measured by Engine A. These pages are far denser than the industrial ones - a single page carries up to five manufacturers' sections - so most regions are small. The extract arrived named 'Essendant_<brand>': Essendant is a distributor, so if it is the billing entity the five extracts' subjects roll up to it. That is UNCONFIRMED and reported as a pending family, never merged. Brand signatures were registered from `derive_regions.py dump-marks`, i.e. from the same clustering the deriver uses."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Osborn",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    176.51
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Osborn@(35.9,54.3)"
+  },
+  {
+   "page": 1,
+   "supplier": "Rubbermaid Commercial",
+   "rect": [
+    0.0,
+    176.51,
+    299.25,
+    525.28
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Rubbermaid Commercial@(36.1,186.6) | + logo Rubbermaid Commercial@(36.1,330.7)"
+  },
+  {
+   "page": 1,
+   "supplier": "Osborn",
+   "rect": [
+    0.0,
+    525.28,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Osborn@(35.9,535.2)"
+  },
+  {
+   "page": 1,
+   "supplier": "P&G Professional",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    220.81
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo P&G Professional@(305.2,53.4)"
+  },
+  {
+   "page": 1,
+   "supplier": "Dart",
+   "rect": [
+    299.25,
+    220.81,
+    603.0,
+    430.08
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dart@(305.1,238.3)"
+  },
+  {
+   "page": 1,
+   "supplier": "Ziploc",
+   "rect": [
+    299.25,
+    430.08,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Ziploc@(305.2,446.3)"
+  }
+ ]
+}

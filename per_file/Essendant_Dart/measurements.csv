@@ -1,0 +1,7 @@
+page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordinates,section,note
+1,Osborn,39354.37,0.092982,0.092982,yes,"0.0,45.0,299.2,176.5",,"logo Osborn@(35.9,54.3)"
+1,Rubbermaid Commercial,104369.42,0.246593,0.246593,yes,"0.0,176.5,299.2,525.3",,"logo Rubbermaid Commercial@(36.1,186.6) | + logo Rubbermaid Commercial@(36.1,330.7)"
+1,Osborn,66319.79,0.156693,0.156693,yes,"0.0,525.3,299.2,746.9",,"logo Osborn@(35.9,535.2)"
+1,P&G Professional,53402.29,0.126173,0.126173,yes,"299.2,45.0,603.0,220.8",,"logo P&G Professional@(305.2,53.4)"
+1,Dart,63565.76,0.150186,0.150186,yes,"299.2,220.8,603.0,430.1",,"logo Dart@(305.1,238.3)"
+1,Ziploc,96234.07,0.227372,0.227372,yes,"299.2,430.1,603.0,746.9",,"logo Ziploc@(305.2,446.3)"
