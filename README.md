@@ -133,18 +133,23 @@ and any page leaving more than 15% of its content area unattributed is flagged.
 | Warren Electric | *(shares folio 670)* | 670 | 0.431 measured there; roll-up to API unresolved |
 | Parker Hannifin | *(shares 674 + 649–653)* | 674, 649, 650, 651, 653 | 2.084 measured so far; no run of its own yet |
 | GoldSpec | *(shares folio 648)* | 648 | 0.806 measured there; roll-up to Brand unresolved |
-| Donaldson | *(shares folio 678)* | 678 | 0.187 measured there; no run of its own yet |
 | Lake Monitors | *(shares folio 665)* | 665 | 0.203 measured there; roll-up to Badger unresolved |
-| Continental | `Continental.pdf` | 492–518, 598–603, 701–706, 714–716, 722–725, 733–739 | **38.764** pages, 0 flags — done (regions derived) |
+| Continental | `Continental.pdf` | 492–518, 598–603, 701–706, 714–716, 722–725, 733–739 | **38.047** pages, 0 flags — done (regions derived; corrected from 38.764 — folio 603's Reelcraft band) |
 | Danfoss | `Danfoss.pdf` + `_Vickers.pdf` + `_CharLynn.pdf` + `_Weatherhead.pdf` (reassembled) | 608, 621, 622, 640–643, 645, 646, 656–660, 678, 684–687, 692, 710 | **15.649** pages, 0 flags — done (regions derived; supersedes an earlier 9-page run that measured 7.230 over a subset) |
 | Brennan Industries | `Brennan_Industries.pdf` | 688–692, 739, 740 | **5.011** pages, 0 flags — done (regions derived) |
 | Cross | `Cross_Manufacturing_Inc.pdf` | 644, 650–653, 663 | **2.779** pages, 0 flags — done (regions derived) |
-| Dixon | *(shares 714–725, 685–687, 710, 621, 622)* | 621, 622, 685–687, 710, 714–725 | 5.856 measured so far; no run of its own yet |
 | Martin | *(shares 493, 501)* | 493, 501 | 1.797 measured there; no run of its own yet |
 | Hi-Tech Duravent | *(shares folio 740)* | 740 | 0.714 measured there; no run of its own yet |
 | Northpointe Industries | *(shares folio 643)* | 643 | 0.291 measured there; no run of its own yet |
 | Nycoil | *(shares folio 608)* | 608 | 0.761 measured there; roll-up to Danfoss unresolved |
 | Canfield Connector | *(shares folio 646)* | 646 | 0.414 measured there; roll-up to Danfoss unresolved |
+| Dixon | `Dixon_Valve__Coupling.pdf` | 621, 622, 681–683, 704–714, 716–722, 725–730, 732, 733, 742 | **25.818** pages, 0 flags — done (regions derived) |
+| Donaldson | `Donaldson.pdf` | 628–635, 678 | **5.961** pages, 0 flags — done (regions derived) |
+| DynaQuip Controls | `DynaQuip_Controls.pdf` | 576, 654, 655, 742–745 | **4.934** pages, 0 flags — done (regions derived) |
+| Des-Case Corp. | `DesCase_Corp.pdf` | 631–633 | **1.982** pages, 0 flags — done (regions derived) |
+| Deublin Co. | `Deublin_Co.pdf` | 698 | **0.406** pages, 0 flags — done (regions derived) |
+| Reelcraft | *(shares 603, 698)* | 603, 698 | 1.312 measured so far; no run of its own yet |
+| Legris | *(shares folio 576)* | 576 | 0.172 measured there; roll-up to Parker unresolved |
 
 The API Heat Transfer folios were previously recorded here as "670–674". They are
 **670, 671, 673, 674** — four pages, not five, and not contiguous: folio 672 is

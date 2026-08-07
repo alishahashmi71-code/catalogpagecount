@@ -59,7 +59,7 @@
    603,
    783
   ],
-  "basis": "Regions derived by scripts/derive_regions.py from this PDF's own geometry, then measured by Engine A. 47 pages, NON-CONTIGUOUS folios. Continental uses explicit 'Continued from previous page.' markers, so logo-less continuation pages are billed to the originating supplier per the catalog's own chain. Folio 739 is byte-identical to Brennan_Industries.pdf p6 and is measured in both runs. Bands pinned to this edition's confirmed values (header 45.0, footer 746.9) rather than each page's raw rule position (746.9375), so every run in this repo measures on one basis and a page measured in two runs gives identical digits."
+  "basis": "Regions derived by scripts/derive_regions.py from this PDF's own geometry, then measured by Engine A. 47 pages, NON-CONTIGUOUS folios. Continental uses explicit 'Continued from previous page.' markers, so logo-less continuation pages are billed to the originating supplier per the catalog's own chain. Folio 739 is byte-identical to Brennan_Industries.pdf p6 and is measured in both runs. Bands pinned to this edition's confirmed values (header 45.0, footer 746.9) rather than each page's raw rule position (746.9375), so every run in this repo measures on one basis and a page measured in two runs gives identical digits. CORRECTED 2026-08-07: folio 603's upper band was previously carried to Continental by the reading-order rule because no logo was recognised there. It carries a REELCRAFT mark whose left-hand art is an unfilled stroke, so the filled cluster started 18 pt inside the column margin and the strict column-edge test discarded it. With that test relaxed the mark is found and the band (0.718 pages) is Reelcraft's, not Continental's."
  },
  "regions": [
   {
@@ -545,7 +545,7 @@
   },
   {
    "page": 29,
-   "supplier": "Continental",
+   "supplier": "Reelcraft",
    "rect": [
     0.0,
     45.0,
@@ -554,7 +554,7 @@
    ],
    "billable": true,
    "section": "",
-   "note": "NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry | + NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry | + NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry"
+   "note": "logo Reelcraft@(36.3,54.2) | + logo Reelcraft@(36.3,241.6) | + logo Reelcraft@(36.3,402.3)"
   },
   {
    "page": 29,

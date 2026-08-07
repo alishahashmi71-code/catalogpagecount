@@ -33,6 +33,12 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 | Weatherhead | Danfoss | Logo lockup reads "Weatherhead **by Danfoss**" | Confirmed from page art (folios 685–687, 710) |
 | Synflex Eclipse | Danfoss | Logo lockup reads "Synflex Eclipse **by Danfoss**" | Confirmed from page art (folio 621) |
 | Canfield Connector | *(own entity — NOT merged)* | Own logo, no Danfoss lockup, appears inside the Danfoss extracts | **Roll-up unresolved** — see below |
+| Des-Case | Des-Case Corp. | Own logo — "DC" device + wordmark, 120×14 | Confirmed from page art (folios 631–633) |
+| Deublin | Deublin Co. | Own logo — "DEUBLIN" + ring/arrow, 126×29 | Confirmed from page art (folio 698) |
+| Reelcraft | Reelcraft | Own logo — boxed "REELCRAFT", 98×15 | Confirmed from page art (folios 603, 698) |
+| DynaQuip | DynaQuip Controls | Own logo — blue "DynaQuip" + orange swoosh, 75×29 / 77×30 / 94×36 | Confirmed from page art (folios 576, 654, 655, 742–745) |
+| Legris | *(own entity — NOT merged)* | Own logo — black "legris" wordmark, no Parker lockup | **Roll-up unresolved** — see below |
+| Applied *(own logo heading a product section)* | *(house — not billed)* | Applied owns the catalog; its own branded sections are not supplier space | Confirmed from page art (folio 634 "Filter Cart") |
 | Nycoil | *(own entity — NOT merged)* | Own logo (black letters + red swoosh, 63×20), no Danfoss lockup, appears inside `Danfoss.pdf` | **Roll-up unresolved** — see below |
 | Anchor Wiping Cloth | Anchor Wiping Cloth Co. | Own logo — raster "A+" device, no wordmark | Logo confirmed from page art (folio 184); **the brand name is not readable from the art** — identity rests on extract naming + product category, worth a nod from the supplier master |
 | Osborn | Osborn | Own logo — blue vector wordmark, fill `0.0,0.334,0.721` | Confirmed from page art |
@@ -69,6 +75,10 @@ are never silently merged, because either reading changes the invoice.
 6. **Canfield Connector → Danfoss?** Owns the lower half of folio 646 (0.414)
    inside `Danfoss.pdf`, own logo, no Danfoss lockup, directly beneath a Danfoss
    AxisPro section. Danfoss + Nycoil + Canfield combined would be **16.824**.
+7. **Legris → Parker Hannifin?** Owns folio 576's left column top (0.172) inside
+   `DynaQuip_Controls.pdf`. Parker owns the Legris brand commercially, but the mark
+   carries no Parker lockup, and this repo's standard is what the page says.
+   Combined with Parker would be **3.807**.
 
 ## House / non-billable content seen in this catalog
 
@@ -146,7 +156,18 @@ size (w 40–220 pt, h 12–45 pt). Same size signature identified Parker on fol
    column.** Folio 651 carries ten table-row borders at x 416–562 inside a column
    starting at x 305; treat those as section rules and the column shatters into
    slivers that then inherit a brand and look authoritative.
-3. **Merge clusters to a fixed point, not in one pass.** Elements are visited in
+3. **Allow a small inset on the column-edge test.** A mark's leftmost *filled*
+   element can sit inside the column margin when its left-hand art is an unfilled
+   stroke or an embedded image. DEUBLIN's mark begins at x=40.5 but its filled
+   cluster starts at 58.6, and an exact-match test discarded the logo entirely —
+   which also hid **Reelcraft** on folio 603 and cost Continental a 0.718-page
+   mis-attribution that was delivered before being caught.
+4. **Snap near-identical gutters to one value.** Donaldson folio 635 prints its
+   upper tier's gutter at x=299.25 and its lower tier's at x=299.00. Cells from the
+   two tiers then merge (0.5 pt tolerance) into a rect overlapping the neighbouring
+   column. The engine's no-overlap invariant catches it, but the fix belongs in the
+   deriver.
+5. **Merge clusters to a fixed point, not in one pass.** Elements are visited in
    y order, so a piece that bridges two halves of a mark can arrive after both
    halves have already become separate clusters — and a single-pass merge never
    joins them. Nycoil's mark on folio 608 split into a 13×18 "N" and a 37×20

@@ -1,0 +1,8 @@
+page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordinates,section,note
+1,Donaldson,162375.84,0.383644,0.383644,yes,"0.0,45.0,603.0,314.3",,"logo Donaldson@(36.0,54.0)"
+1,Des-Case,260869.86,0.616356,0.616356,yes,"0.0,314.3,603.0,746.9",,"logo Des-Case@(36.0,330.2) | + NO logo in cell - inherited from Des-Case@(36.0,330.2) above in the same column"
+2,Des-Case,213202.12,0.503731,0.503731,yes,"0.0,45.0,303.8,746.9",,"logo Des-Case@(40.5,54.3) | + logo Des-Case@(40.5,269.6) | + logo Des-Case@(40.5,538.0)"
+2,Donaldson,139046.51,0.328524,0.328524,yes,"303.8,45.0,603.0,509.6",,"logo Donaldson@(309.7,54.0) | + logo Donaldson@(309.7,295.2)"
+2,Des-Case,70997.06,0.167744,0.167744,yes,"303.8,509.6,603.0,746.9",,"logo Des-Case@(309.7,530.6)"
+3,Des-Case,293986.62,0.6946,0.6946,yes,"0.0,45.0,603.0,532.5",,"logo Des-Case@(36.0,54.0) | + logo Des-Case@(36.0,319.0)"
+3,Donaldson,129259.08,0.3054,0.3054,yes,"0.0,532.5,603.0,746.9",,"logo Donaldson@(36.0,560.2)"

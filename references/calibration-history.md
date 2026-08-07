@@ -567,6 +567,73 @@ tile, both shared pages agree with independently-built runs, the 9-folio subset
 reproduces 7.230). Visual: folios 608 and 646 inspected plus the two shared pages;
 the other 17 have overlays but were not individually eyeballed.
 
+### 2026-08-07 — Des-Case, Deublin, Dixon, Donaldson, DynaQuip (52 pages)
+
+| Run | Folios | Pages | Subject total | Others on those pages |
+|---|---|---|---|---|
+| Dixon | 621, 622, 681–683, 704–714, 716–722, 725–730, 732, 733, 742 | 32 | **25.818** | Continental 2.930, Danfoss 0.989, DynaQuip 0.658, GoldSpec 0.595, Synflex Eclipse 0.225, Hi-Tech Duravent 0.191, house 0.593 |
+| Donaldson | 628–635, 678 | 9 | **5.961** | Des-Case 1.982, Behringer 0.578, Vickers 0.235, house 0.243 |
+| DynaQuip Controls | 576, 654, 655, 742–745 | 7 | **4.934** | Parker 1.552, Hi-Tech Duravent 0.191, Legris 0.172, Dixon 0.150 |
+| Des-Case Corp. | 631–633 | 3 | **1.982** | Donaldson 1.018 |
+| Deublin Co. | 698 | 1 | **0.406** | Reelcraft 0.594 |
+
+All five: 0 invariant flags, 0 unresolved cells, every page tiles to 1.000.
+
+**A DELIVERED NUMBER CHANGED: Continental 38.764 → 38.047.** Folio 603's upper
+band (0.718 pages) was reported as Continental. It carries a **Reelcraft** mark
+whose left-hand art is an unfilled stroke and an embedded image, so the *filled*
+cluster starts 18 pt inside the column margin; the strict column-edge test
+discarded the whole logo, the section read as logo-less, and the reading-order rule
+carried it to Continental. Registering Reelcraft (found in the Deublin extract) and
+relaxing that test surfaced the error. Continental's workbook is rebuilt; Reelcraft
+now holds 0.718 there plus 0.594 on folio 698.
+
+**Three deriver fixes, all found by a page that refused to resolve:**
+
+1. **Column-edge test too strict.** DEUBLIN's mark begins at x=40.5 visually, but
+   its arrow shaft is an unfilled stroke and its ring is an image, so the filled
+   cluster starts at x=58.6 — 18 pt inside the margin — and the logo vanished,
+   leaving its whole page unattributed. The test now allows a small positive inset.
+   This is also what had hidden Reelcraft on folio 603.
+2. **Two gutters 0.25 pt apart.** Donaldson folio 635 prints the upper tier's
+   gutter at x=299.25 and the lower tier's at x=299.00. The cell merge (0.5 pt
+   tolerance) joined the two tiers' left columns into a rect that overlapped the
+   neighbouring column by 0.25 × 219 pt. **The engine's own no-overlap invariant
+   caught this** — the first time an invariant, rather than a human looking, found
+   a deriver bug. Gutters are now snapped to one value per page.
+3. **Applied's own logo heads a product section.** Folio 634's "Filter Cart"
+   carries the APPLIED Industrial Technologies mark. Applied owns the catalog, so
+   its own branded section is house content, not billable supplier space — the
+   deriver now treats any Applied-branded cell as non-billable (0.243 on that page).
+
+Notes:
+
+4. **Overlap density is now the norm, not the exception.** Ten of Dixon's 32 pages
+   were already measured (three in the Danfoss run, seven in Continental); all
+   three of Des-Case's pages are inside `Donaldson.pdf`; DynaQuip shares folio 742
+   with Dixon; Donaldson shares folio 678 with Behringer. Every shared page
+   reproduces the other run's rectangles.
+5. **Des-Case's own extract is 2/3 Des-Case.** Folio 631's upper band is
+   Donaldson's — a supplier's own extract leading with another supplier's section.
+6. **Legris held separate from Parker.** DynaQuip folio 576's left column carries a
+   *legris* mark with no Parker lockup. Parker owns Legris commercially, but the
+   page does not say so, so it goes to the pending-families list like Lake
+   Monitors, GoldSpec, Nycoil and Canfield. Its signature is pure black `53x22` —
+   generic enough to be worth re-checking for collisions as new extracts arrive;
+   verified unique across the corpus measured so far.
+7. **A correction to the previous entry's verification claim.** That entry said all
+   seven shared folios agreed "region for region". The comparison excluded the
+   subject brand's own rows, so Cross's rows on folios 644–653 were never compared.
+   Re-checked with nothing excluded: every share is identical, but folio 652 differs
+   in *granularity* — the hand spec records Cross's top tier as one full-width band
+   (0.473771), the deriver as two column cells (0.238653 + 0.235118 = 0.473771),
+   because it merges cells vertically within a column but not horizontally across a
+   gutter. Same number, different region count. No other folio differs in any way.
+
+**New brands:** Des-Case, Deublin, Reelcraft, DynaQuip, Legris, plus a second
+GoldSpec size variant. Eleven extract families in, filenames have understated the
+supplier count every single time.
+
 ### Pending
 
 None of the originally-listed five extracts is outstanding. Suppliers now known to

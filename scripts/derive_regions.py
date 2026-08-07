@@ -47,7 +47,17 @@ MIN_CELL_H = 12.0
 
 
 def at_column(x):
-    return any(abs(x - c) < 1.8 for c in COLX)
+    """Is x the left edge of a logo sitting at a column margin?
+
+    Exact-match was too strict. A mark's leftmost *filled* element can sit a little
+    inside the margin when its left-hand art is an unfilled stroke or an embedded
+    image: DEUBLIN's mark begins at x=40.5 visually, but its arrow shaft is a
+    stroke with no fill and the ring is an image, so the filled cluster starts at
+    x=58.6 and the whole logo was discarded. Allow a small positive inset - the
+    signature is unaffected, and an admitted cluster still has to match a known
+    signature to mean anything.
+    """
+    return any(-1.8 < x - c < 26.0 for c in COLX)
 
 
 # ---------------------------------------------------------------- page features
@@ -193,8 +203,26 @@ def derive_page(doc, pno, table, diag, carry):
     header_h, footer_y = bands(pg)
     W = pg.rect.width
     full, local, gutters = rules_and_gutters(pg, header_h, footer_y)
-    lg = logos(doc, pg, table, header_h, footer_y,
-               sorted({round(g.x0, 2) for g in gutters}))
+
+    # Snap near-identical gutter positions to one value. A page can print the
+    # upper tier's gutter at x=299.25 and the lower tier's at x=299.00 (Donaldson
+    # folio 635); the layout means one column boundary, but two values make two
+    # tiers' left columns almost-but-not-quite identical, and the cell merge
+    # (0.5 pt tolerance) then joins them into a rect that overlaps the neighbouring
+    # column by 0.25 pt x 219 pt. The engine's no-overlap invariant catches it,
+    # which is how this was found - but the fix belongs here.
+    snapped = []
+    for g in sorted({round(g.x0, 2) for g in gutters}):
+        if snapped and abs(g - snapped[-1]) < 1.5:
+            continue
+        snapped.append(g)
+    for g in gutters:
+        for s in snapped:
+            if abs(g.x0 - s) < 1.5:
+                g.x0 = g.x1 = s
+                break
+
+    lg = logos(doc, pg, table, header_h, footer_y, snapped)
     houses = house_boxes(pg, lg, header_h, footer_y)
 
     # Vertical cuts that apply across the whole width.
@@ -248,7 +276,9 @@ def derive_page(doc, pno, table, diag, carry):
         inside = [m for m in lg if x0 - 6 <= m["x"] < x1 and y0 - 6 <= m["y"] < y1]
         brands = sorted({m["brand"] for m in inside})
         if len(brands) == 1:
-            c.update(brand=brands[0], billable=True,
+            # Applied's own logo heading a product section makes it house content:
+            # Applied owns the catalog, so it is not buying space in it.
+            c.update(brand=brands[0], billable=not brands[0].startswith("Applied"),
                      why="logo " + ", ".join(f"{m['brand']}@({m['x']:.1f},{m['y']:.1f})" for m in inside))
         elif len(brands) > 1:
             c.update(brand="UNRESOLVED", billable=True,

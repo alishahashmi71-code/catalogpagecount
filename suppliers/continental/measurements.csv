@@ -36,7 +36,7 @@ page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordin
 26,Continental,423245.7,1.0,1.0,yes,"0.0,45.0,603.0,746.9",,NO logo - page carries 'Continued from previous page.' and the previous page ended in Continental; billed to the originating supplier per the continuation convention
 27,Continental,423245.7,1.0,1.0,yes,"0.0,45.0,603.0,746.9",,"logo Continental@(40.5,68.4)"
 28,Continental,423245.7,1.0,1.0,yes,"0.0,45.0,603.0,746.9",,"NO logo - page carries 'Continued from previous page.' and the previous page ended in Continental; billed to the originating supplier per the continuation convention | + logo Continental@(36.0,322.1)"
-29,Continental,303737.13,0.717638,0.717638,yes,"0.0,45.0,603.0,548.7",,"NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry | + NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry | + NO logo in cell - inherited from Continental as the preceding section in reading order; no other brand's logo appears below it in this column, so nothing contradicts the carry"
+29,Reelcraft,303737.13,0.717638,0.717638,yes,"0.0,45.0,603.0,548.7",,"logo Reelcraft@(36.3,54.2) | + logo Reelcraft@(36.3,241.6) | + logo Reelcraft@(36.3,402.3)"
 29,Continental,59308.36,0.140127,0.140127,yes,"0.0,548.7,299.2,746.9",,"logo Continental@(36.0,569.7)"
 29,Continental,60200.21,0.142235,0.142235,yes,"299.2,548.7,603.0,746.9",,"logo Continental@(305.2,569.7)"
 30,Continental,360973.89,0.852871,1.0,yes,"0.0,45.0,603.0,643.6",,"logo Continental@(40.5,54.0) | + logo Continental@(40.5,284.9)"

@@ -71,6 +71,14 @@ MAP = {
     "Martin": "Martin",
     "Hi-Tech Duravent": "Hi-Tech Duravent",
     "Northpointe Industries": "Northpointe Industries",
+    "Des-Case": "Des-Case Corp.",
+    "Deublin": "Deublin Co.",
+    "DynaQuip": "DynaQuip Controls",
+    "Reelcraft": "Reelcraft",
+    # NOT mapped to Parker Hannifin: Legris. Parker owns the Legris brand
+    # commercially, but the mark on folio 576 carries no Parker lockup - the same
+    # evidential standard applied to Lake Monitors, GoldSpec, Nycoil and Canfield.
+    "Legris": "Legris",
     "Behringer": "Behringer Corp.",
     "Brand Hydraulics": "Brand Hydraulics Co.",
     "Cross": "Cross",                  # own logo; no fuller legal name on the page
@@ -90,6 +98,8 @@ PENDING_FAMILIES = {
         ["Brand Hydraulics Co.", "GoldSpec"],
     "Danfoss / Canfield Connector / Nycoil (if either rolls up to Danfoss)":
         ["Danfoss", "Canfield Connector", "Nycoil"],
+    "Parker Hannifin / Legris (if Legris rolls up to Parker)":
+        ["Parker Hannifin", "Legris"],
 }
 
 HDR = Style(bold=True, bg="1F3864", color="FFFFFF", size=11)

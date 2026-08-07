@@ -1,0 +1,1091 @@
+{
+ "meta": {
+  "source_pdf": "Dixon_Valve__Coupling.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Dixon",
+  "printed_folios": [
+   621,
+   622,
+   681,
+   682,
+   683,
+   704,
+   705,
+   706,
+   707,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714,
+   716,
+   717,
+   718,
+   719,
+   720,
+   721,
+   722,
+   725,
+   726,
+   727,
+   728,
+   729,
+   730,
+   732,
+   733,
+   742
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "32 pages, NON-CONTIGUOUS folios. Regions derived by scripts/derive_regions.py, measured by Engine A. TEN of these pages were already measured in other runs (621, 622, 710 in the danfoss run; 704, 706, 714, 716, 722, 725, 733 in the continental run) - Dixon needs them so its own page set tiles, and every one reproduces the other run's rectangles exactly."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    589.05
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0)"
+  },
+  {
+   "page": 1,
+   "supplier": "Synflex Eclipse",
+   "rect": [
+    0.0,
+    589.05,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Synflex Eclipse@(36.4,593.7)"
+  },
+  {
+   "page": 2,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    385.5
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(40.5,54.0)"
+  },
+  {
+   "page": 2,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    385.5,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,394.6) | + logo Dixon@(40.8,582.2)"
+  },
+  {
+   "page": 3,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.2,574.7)"
+  },
+  {
+   "page": 3,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.3) | + logo Dixon@(305.2,554.4)"
+  },
+  {
+   "page": 4,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.78,
+    534.49
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0)"
+  },
+  {
+   "page": 4,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    534.49,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,553.0)"
+  },
+  {
+   "page": 4,
+   "supplier": "Dixon",
+   "rect": [
+    303.78,
+    45.0,
+    603.0,
+    534.49
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.0)"
+  },
+  {
+   "page": 5,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    292.19
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0)"
+  },
+  {
+   "page": 5,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    292.19,
+    299.25,
+    666.58
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,304.3)"
+  },
+  {
+   "page": 5,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    666.58,
+    299.25,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: We are All Things Industrial\u00ae ... Visit Applied.com/about to learn mor"
+  },
+  {
+   "page": 5,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    292.19,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,304.3)"
+  },
+  {
+   "page": 6,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    512.15
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.4,54.0) | + NO logo in cell - inherited from Continental@(40.4,54.0) above in the same column"
+  },
+  {
+   "page": 6,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    512.15,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,525.8)"
+  },
+  {
+   "page": 7,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    537.78
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0)"
+  },
+  {
+   "page": 7,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    537.78,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,558.9)"
+  },
+  {
+   "page": 7,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    537.78,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,558.9)"
+  },
+  {
+   "page": 8,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    379.1
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,179.0)"
+  },
+  {
+   "page": 8,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    379.1,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,386.2)"
+  },
+  {
+   "page": 9,
+   "supplier": "GoldSpec",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    462.63
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo GoldSpec@(36.0,54.3) | + logo GoldSpec@(36.0,349.4)"
+  },
+  {
+   "page": 9,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    462.63,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,471.8)"
+  },
+  {
+   "page": 9,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    462.63,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,471.8)"
+  },
+  {
+   "page": 10,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    338.71
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0)"
+  },
+  {
+   "page": 10,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    338.71,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,347.8)"
+  },
+  {
+   "page": 10,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    338.71,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,350.0)"
+  },
+  {
+   "page": 11,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    324.74
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0)"
+  },
+  {
+   "page": 11,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    324.74,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,353.7) | + logo Dixon@(35.9,537.8)"
+  },
+  {
+   "page": 11,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    324.74,
+    603.0,
+    552.61
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,352.9)"
+  },
+  {
+   "page": 11,
+   "supplier": "Applied (house)",
+   "rect": [
+    299.25,
+    552.61,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Technical Training Properly trained maintenance workers prevent and re"
+  },
+  {
+   "page": 12,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(40.5,54.1)"
+  },
+  {
+   "page": 12,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.3)"
+  },
+  {
+   "page": 13,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,238.8) | + logo Dixon@(36.0,474.3)"
+  },
+  {
+   "page": 13,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.4)"
+  },
+  {
+   "page": 14,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.1) | + logo Dixon@(40.5,237.5) | + logo Dixon@(40.5,478.4)"
+  },
+  {
+   "page": 14,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.0) | + logo Dixon@(309.7,290.7) | + logo Dixon@(309.7,481.5)"
+  },
+  {
+   "page": 15,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(35.9,54.0) | + logo Dixon@(35.9,312.6)"
+  },
+  {
+   "page": 15,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.3) | + logo Dixon@(305.2,234.6)"
+  },
+  {
+   "page": 16,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0)"
+  },
+  {
+   "page": 16,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    163.72
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.0)"
+  },
+  {
+   "page": 16,
+   "supplier": "Continental",
+   "rect": [
+    303.75,
+    163.72,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(309.7,186.1) | + logo Continental@(309.7,507.9)"
+  },
+  {
+   "page": 17,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    550.34
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(40.5,54.4) | + logo Continental@(40.5,318.7)"
+  },
+  {
+   "page": 17,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    550.34,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,559.5)"
+  },
+  {
+   "page": 17,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.0)"
+  },
+  {
+   "page": 18,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    605.19
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,259.5)"
+  },
+  {
+   "page": 18,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    605.19,
+    299.25,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Not Finding What You Need? Need something not shown in the catalog? Ap"
+  },
+  {
+   "page": 18,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.2,323.8)"
+  },
+  {
+   "page": 19,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0) | + logo Dixon@(40.5,252.3)"
+  },
+  {
+   "page": 19,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.0) | + logo Dixon@(309.7,528.2)"
+  },
+  {
+   "page": 20,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,561.2)"
+  },
+  {
+   "page": 20,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,53.9) | + logo Dixon@(305.2,433.2)"
+  },
+  {
+   "page": 21,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,53.9) | + logo Dixon@(40.5,236.2) | + logo Dixon@(40.5,390.0) | + logo Dixon@(40.5,569.6)"
+  },
+  {
+   "page": 21,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.0) | + logo Dixon@(309.7,355.2) | + logo Dixon@(309.7,567.4)"
+  },
+  {
+   "page": 22,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,53.9) | + logo Dixon@(36.0,288.7) | + logo Dixon@(36.0,514.9)"
+  },
+  {
+   "page": 22,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.2) | + logo Dixon@(305.2,250.4) | + logo Dixon@(305.2,495.2)"
+  },
+  {
+   "page": 23,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.1,54.0) | + logo Dixon@(40.1,285.1) | + logo Dixon@(40.1,542.4)"
+  },
+  {
+   "page": 23,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    511.86
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(310.2,54.3) | + logo Dixon@(310.2,325.8)"
+  },
+  {
+   "page": 23,
+   "supplier": "Continental",
+   "rect": [
+    303.75,
+    511.86,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(310.2,536.3)"
+  },
+  {
+   "page": 24,
+   "supplier": "Continental",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(36.0,54.0) | + logo Continental@(36.0,289.3) | + logo Continental@(36.1,546.6)"
+  },
+  {
+   "page": 24,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.3,329.0) | + logo Dixon@(305.2,550.1)"
+  },
+  {
+   "page": 25,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0) | + logo Dixon@(41.0,332.0) | + logo Dixon@(40.7,610.5)"
+  },
+  {
+   "page": 25,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.0) | + logo Dixon@(309.7,298.0) | + logo Dixon@(309.7,541.3)"
+  },
+  {
+   "page": 26,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    299.38,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,287.8) | + logo Dixon@(36.0,579.0)"
+  },
+  {
+   "page": 26,
+   "supplier": "Dixon",
+   "rect": [
+    299.38,
+    45.0,
+    603.0,
+    530.26
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.0) | + logo Dixon@(305.2,283.0)"
+  },
+  {
+   "page": 26,
+   "supplier": "Applied (house)",
+   "rect": [
+    299.38,
+    530.26,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Have You Registered on Applied.com? Why Wait? Get access to: \u2022 Order H"
+  },
+  {
+   "page": 27,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0) | + logo Dixon@(40.5,293.9) | + logo Dixon@(40.6,492.5)"
+  },
+  {
+   "page": 28,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    470.21
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0)"
+  },
+  {
+   "page": 28,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    470.21,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,510.8)"
+  },
+  {
+   "page": 28,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    470.21,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,510.8)"
+  },
+  {
+   "page": 29,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0) | + logo Dixon@(40.5,204.1) | + logo Dixon@(40.7,395.3) | + logo Dixon@(40.5,590.6)"
+  },
+  {
+   "page": 30,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    647.62
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.3) | + logo Dixon@(40.5,348.9)"
+  },
+  {
+   "page": 30,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    647.62,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Applied\u00ae Carries the Right Tool for the Right Job. Check out our tool "
+  },
+  {
+   "page": 30,
+   "supplier": "Dixon",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    647.62
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(309.7,54.3) | + logo Dixon@(309.7,348.9)"
+  },
+  {
+   "page": 31,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0) | + logo Dixon@(36.0,317.3) | + logo Dixon@(36.0,520.8)"
+  },
+  {
+   "page": 31,
+   "supplier": "Dixon",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    257.17
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(305.2,54.0)"
+  },
+  {
+   "page": 31,
+   "supplier": "Continental",
+   "rect": [
+    299.25,
+    257.17,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Continental@(305.2,272.6) | + logo Continental@(305.2,520.4)"
+  },
+  {
+   "page": 32,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    254.42
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0)"
+  },
+  {
+   "page": 32,
+   "supplier": "Hi-Tech Duravent",
+   "rect": [
+    0.0,
+    254.42,
+    303.75,
+    520.99
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Hi-Tech Duravent@(41.5,262.2)"
+  },
+  {
+   "page": 32,
+   "supplier": "DynaQuip",
+   "rect": [
+    0.0,
+    520.99,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(40.9,528.8)"
+  },
+  {
+   "page": 32,
+   "supplier": "DynaQuip",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(309.7,54.3) | + logo DynaQuip@(309.7,447.2)"
+  }
+ ]
+}
