@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "source_pdf": "Deublin_Co.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Deublin Co.",
+  "printed_folios": [
+   698
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Single page. Regions derived by scripts/derive_regions.py, measured by Engine A. DEUBLIN's mark exposed a detection gap: its left-hand art is an unfilled stroke plus an embedded image, so the filled cluster starts 18 pt inside the column margin and a strict column-edge test discarded the whole logo. The test now allows a small positive inset.",
+  "per_file_note": "Per-file view of the deublin run: only the pages that came from Deublin_Co.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Deublin Co. is in suppliers/deublin/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Deublin",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    330.19
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Deublin@(58.6,54.0)"
+  },
+  {
+   "page": 1,
+   "supplier": "Reelcraft",
+   "rect": [
+    0.0,
+    330.19,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Reelcraft@(40.8,339.8) | + logo Reelcraft@(40.8,516.8)"
+  }
+ ]
+}

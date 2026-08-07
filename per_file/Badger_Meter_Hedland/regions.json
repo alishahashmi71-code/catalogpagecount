@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "supplier": "Badger Meter",
+  "source_pdf": "Badger_Meter_Hedland.pdf",
+  "catalog": "Applied Industrial Technologies master catalog",
+  "printed_folios": [
+   667,
+   668,
+   669
+  ],
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "basis": "Badger Meter's space arrived as THREE separate extracts (Blancett 665, Flo-Tech 666, Hedland 667-669). The folios are contiguous with no page appearing twice, so the parts were reassembled in printed-folio order and measured as one run - each source page verified byte-identical to its origin by text+drawing hash (see assembled_from). Header/footer bands derived from the page art (masthead fill to y=45, full-width rule at 746.9). Section boundaries are the layout's own column-local rules; the house boundary is the callout box's own border. Regions run full-bleed so margins are attributed.",
+  "brand_fills": {
+   "Lake Monitors": [
+    0.299,
+    0.512,
+    0.766
+   ],
+   "MaintenancePRO (house)": [
+    0.118,
+    0.098,
+    0.415
+   ]
+  },
+  "per_file_note": "Per-file view of the badger_meter run: only the pages that came from Badger_Meter_Hedland.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Badger Meter is in suppliers/badger_meter/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Hedland",
+   "section": "Variable Area Flow Meter sections (2)",
+   "rect": [
+    0,
+    45.0,
+    603,
+    746.9
+   ],
+   "billable": true,
+   "note": "Whole page is Hedland: raster logos (107x22) at (36.0,54.0) and (36.0,414.4), rule y=370.9. No other supplier fill or logo on the page."
+  },
+  {
+   "page": 2,
+   "supplier": "Hedland",
+   "section": "Variable Area Flow Meter sections (3)",
+   "rect": [
+    0,
+    45.0,
+    603,
+    746.9
+   ],
+   "billable": true,
+   "note": "Whole page is Hedland: raster logos at (40.5,54.0), (40.5,277.8), (40.5,560.6), rules y=262.58 and y=545.33. No other supplier fill or logo on the page."
+  },
+  {
+   "page": 3,
+   "supplier": "Hedland",
+   "section": "Variable Area Flow Meter",
+   "rect": [
+    0,
+    45.0,
+    603,
+    746.9
+   ],
+   "billable": true,
+   "note": "Whole page is Hedland: single raster logo at (36.0,54.0), no separator rules - one section spanning the content band. No other supplier fill or logo on the page."
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "source_pdf": "Danfoss_CharLynn.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Danfoss",
+  "catalog": "Applied Industrial Technologies master catalog",
+  "printed_folios": [
+   656,
+   657,
+   658,
+   659
+  ],
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Danfoss space arrived as FOUR extracts: Danfoss.pdf (10 pp), Danfoss_Vickers.pdf (5 pp), Danfoss_CharLynn.pdf (4 pp) and Danfoss_Weatherhead.pdf (4 pp) - 23 pages carrying 21 unique folios. Two pages are duplicated across the extracts (folio 643 in Danfoss.pdf and Danfoss_Vickers.pdf; folio 685 in Danfoss.pdf and Danfoss_Weatherhead.pdf), both byte-identical, so each folio was taken once and reassembled in printed-folio order, every page hash-verified against its origin. Regions derived by scripts/derive_regions.py from the page geometry, then measured by Engine A. SUPERSEDES the earlier 9-page danfoss run, which covered only the Vickers and Char-Lynn extracts; its numbers were a subset, not a correction. Bands pinned to this edition's confirmed 45.0/746.9.",
+  "brand_fills": {
+   "Canfield Connector": [
+    0.0,
+    0.48,
+    0.76
+   ],
+   "Nycoil": [
+    0.88,
+    0.23,
+    0.24
+   ]
+  },
+  "per_file_note": "Per-file view of the danfoss run: only the pages that came from Danfoss_CharLynn.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Danfoss is in suppliers/danfoss/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Danfoss Char-Lynn",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss Char-Lynn@(40.5,54.3)"
+  },
+  {
+   "page": 2,
+   "supplier": "Danfoss Char-Lynn",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss Char-Lynn@(36.0,54.3)"
+  },
+  {
+   "page": 3,
+   "supplier": "Danfoss Char-Lynn",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    640.76
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss Char-Lynn@(40.5,54.3)"
+  },
+  {
+   "page": 3,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    640.76,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Applied\u00ae Reducer Build Centers Don\u2019t wait weeks for your reducer from "
+  },
+  {
+   "page": 4,
+   "supplier": "Danfoss Char-Lynn",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    618.08
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss Char-Lynn@(37.6,54.3) | + logo Danfoss Char-Lynn@(36.0,364.0)"
+  },
+  {
+   "page": 4,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    618.08,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Custom Hose Assemblies Weatherhead and Aeroquip hose centers \u2013 located"
+  }
+ ]
+}

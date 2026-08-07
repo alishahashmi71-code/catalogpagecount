@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "source_pdf": "DesCase_Corp.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Des-Case Corp.",
+  "printed_folios": [
+   631,
+   632,
+   633
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Regions derived by scripts/derive_regions.py, measured by Engine A. All THREE pages are byte-identical to pages of Donaldson.pdf and are measured in both runs; each supplier's share is counted once and the two runs produce identical rectangles.",
+  "per_file_note": "Per-file view of the descase run: only the pages that came from DesCase_Corp.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Des-Case Corp. is in suppliers/descase/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    314.28
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(36.0,54.0)"
+  },
+  {
+   "page": 1,
+   "supplier": "Des-Case",
+   "rect": [
+    0.0,
+    314.28,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Des-Case@(36.0,330.2) | + NO logo in cell - inherited from Des-Case@(36.0,330.2) above in the same column"
+  },
+  {
+   "page": 2,
+   "supplier": "Des-Case",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Des-Case@(40.5,54.3) | + logo Des-Case@(40.5,269.6) | + logo Des-Case@(40.5,538.0)"
+  },
+  {
+   "page": 2,
+   "supplier": "Donaldson",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    509.65
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(309.7,54.0) | + logo Donaldson@(309.7,295.2)"
+  },
+  {
+   "page": 2,
+   "supplier": "Des-Case",
+   "rect": [
+    303.75,
+    509.65,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Des-Case@(309.7,530.6)"
+  },
+  {
+   "page": 3,
+   "supplier": "Des-Case",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    532.54
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Des-Case@(36.0,54.0) | + logo Des-Case@(36.0,319.0)"
+  },
+  {
+   "page": 3,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    532.54,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(36.0,560.2)"
+  }
+ ]
+}

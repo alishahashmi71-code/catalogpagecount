@@ -1,0 +1,250 @@
+{
+ "meta": {
+  "source_pdf": "Donaldson.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Donaldson",
+  "printed_folios": [
+   628,
+   629,
+   630,
+   631,
+   632,
+   633,
+   634,
+   635,
+   678
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "9 pages. Regions derived by scripts/derive_regions.py, measured by Engine A. Folios 631-633 are byte-identical to the whole of DesCase_Corp.pdf and folio 678 to Behringer_Corp.pdf p1; all four reproduce those runs' rectangles exactly. Folio 634 carries an APPLIED-branded 'Filter Cart' section - Applied owns the catalog, so its own branded section is house content, not billable supplier space.",
+  "per_file_note": "Per-file view of the donaldson run: only the pages that came from Donaldson.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Donaldson is in suppliers/donaldson/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(40.5,54.0) | + logo Donaldson@(40.5,318.0) | + logo Donaldson@(40.5,482.4)"
+  },
+  {
+   "page": 2,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(36.0,54.0) | + logo Donaldson@(36.0,365.4) | + logo Donaldson@(36.0,614.4)"
+  },
+  {
+   "page": 3,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(40.5,54.0) | + logo Donaldson@(40.5,361.4) | + logo Donaldson@(40.5,611.9)"
+  },
+  {
+   "page": 4,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    314.28
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(36.0,54.0)"
+  },
+  {
+   "page": 4,
+   "supplier": "Des-Case",
+   "rect": [
+    0.0,
+    314.28,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Des-Case@(36.0,330.2) | + NO logo in cell - inherited from Des-Case@(36.0,330.2) above in the same column"
+  },
+  {
+   "page": 5,
+   "supplier": "Des-Case",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Des-Case@(40.5,54.3) | + logo Des-Case@(40.5,269.6) | + logo Des-Case@(40.5,538.0)"
+  },
+  {
+   "page": 5,
+   "supplier": "Donaldson",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    509.65
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(309.7,54.0) | + logo Donaldson@(309.7,295.2)"
+  },
+  {
+   "page": 5,
+   "supplier": "Des-Case",
+   "rect": [
+    303.75,
+    509.65,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Des-Case@(309.7,530.6)"
+  },
+  {
+   "page": 6,
+   "supplier": "Des-Case",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    532.54
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Des-Case@(36.0,54.0) | + logo Des-Case@(36.0,319.0)"
+  },
+  {
+   "page": 6,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    532.54,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(36.0,560.2)"
+  },
+  {
+   "page": 7,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    576.0
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(40.5,54.0) | + NO logo in cell - inherited from Donaldson@(40.5,54.0) above in the same column"
+  },
+  {
+   "page": 7,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    576.0,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Are Your MRO Parts Scattered Everywhere? Do You Frequently Find Obsole"
+  },
+  {
+   "page": 8,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    45.0,
+    299.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(36.0,54.0) | + logo Donaldson@(36.0,544.9)"
+  },
+  {
+   "page": 8,
+   "supplier": "Donaldson",
+   "rect": [
+    299.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(305.2,54.0) | + logo Donaldson@(305.2,335.2) | + NO logo in cell - inherited from Donaldson@(305.2,335.2) above in the same column"
+  },
+  {
+   "page": 9,
+   "supplier": "Vickers",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    209.71
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Vickers@(40.5,54.0)"
+  },
+  {
+   "page": 9,
+   "supplier": "Donaldson",
+   "rect": [
+    0.0,
+    209.71,
+    603.0,
+    340.95
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Donaldson@(40.5,218.8)"
+  },
+  {
+   "page": 9,
+   "supplier": "Behringer",
+   "rect": [
+    0.0,
+    340.95,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Behringer@(40.5,350.3)"
+  }
+ ]
+}

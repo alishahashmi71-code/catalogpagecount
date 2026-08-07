@@ -1,0 +1,328 @@
+{
+ "meta": {
+  "source_pdf": "Danfoss.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Danfoss",
+  "catalog": "Applied Industrial Technologies master catalog",
+  "printed_folios": [
+   608,
+   621,
+   622,
+   640,
+   643,
+   646,
+   660,
+   684,
+   685,
+   692
+  ],
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Danfoss space arrived as FOUR extracts: Danfoss.pdf (10 pp), Danfoss_Vickers.pdf (5 pp), Danfoss_CharLynn.pdf (4 pp) and Danfoss_Weatherhead.pdf (4 pp) - 23 pages carrying 21 unique folios. Two pages are duplicated across the extracts (folio 643 in Danfoss.pdf and Danfoss_Vickers.pdf; folio 685 in Danfoss.pdf and Danfoss_Weatherhead.pdf), both byte-identical, so each folio was taken once and reassembled in printed-folio order, every page hash-verified against its origin. Regions derived by scripts/derive_regions.py from the page geometry, then measured by Engine A. SUPERSEDES the earlier 9-page danfoss run, which covered only the Vickers and Char-Lynn extracts; its numbers were a subset, not a correction. Bands pinned to this edition's confirmed 45.0/746.9.",
+  "brand_fills": {
+   "Canfield Connector": [
+    0.0,
+    0.48,
+    0.76
+   ],
+   "Nycoil": [
+    0.88,
+    0.23,
+    0.24
+   ]
+  },
+  "per_file_note": "Per-file view of the danfoss run: only the pages that came from Danfoss.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Danfoss is in suppliers/danfoss/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Nycoil",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    579.12
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Nycoil@(40.5,54.4)"
+  },
+  {
+   "page": 1,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    579.12,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(40.5,594.9)"
+  },
+  {
+   "page": 2,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    589.05
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(36.0,54.0)"
+  },
+  {
+   "page": 2,
+   "supplier": "Synflex Eclipse",
+   "rect": [
+    0.0,
+    589.05,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Synflex Eclipse@(36.4,593.7)"
+  },
+  {
+   "page": 3,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    385.5
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(40.5,54.0)"
+  },
+  {
+   "page": 3,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    385.5,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,394.6) | + logo Dixon@(40.8,582.2)"
+  },
+  {
+   "page": 4,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(40.5,54.5)"
+  },
+  {
+   "page": 5,
+   "supplier": "Vickers",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    265.14
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Vickers@(36.0,54.0)"
+  },
+  {
+   "page": 5,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    265.14,
+    603.0,
+    542.92
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(36.0,273.7)"
+  },
+  {
+   "page": 5,
+   "supplier": "Northpointe Industries",
+   "rect": [
+    0.0,
+    542.92,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Northpointe Industries@(39.3,552.6) | + logo Northpointe Industries@(39.5,680.9)"
+  },
+  {
+   "page": 6,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    456.59
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(40.5,54.0)"
+  },
+  {
+   "page": 6,
+   "supplier": "Canfield Connector",
+   "rect": [
+    0.0,
+    456.59,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Canfield Connector@(40.5,493.0)"
+  },
+  {
+   "page": 7,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    364.37
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(40.5,54.3)"
+  },
+  {
+   "page": 7,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    364.37,
+    303.75,
+    583.0
+   ],
+   "billable": true,
+   "section": "",
+   "note": "NO logo in cell - inherited from Danfoss@(40.5,54.3) above in the same column"
+  },
+  {
+   "page": 7,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    583.0,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Conveyor Components: Smoother Handling, Increased Movement With so man"
+  },
+  {
+   "page": 7,
+   "supplier": "Danfoss",
+   "rect": [
+    303.75,
+    364.37,
+    603.0,
+    583.0
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(309.7,380.2)"
+  },
+  {
+   "page": 8,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(40.5,54.0) | + logo Danfoss@(40.5,363.8) | + logo Danfoss@(40.5,579.2)"
+  },
+  {
+   "page": 9,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    198.16
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(36.0,54.0)"
+  },
+  {
+   "page": 9,
+   "supplier": "Weatherhead",
+   "rect": [
+    0.0,
+    198.16,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Weatherhead@(36.0,208.4) | + logo Weatherhead@(36.0,425.5)"
+  },
+  {
+   "page": 10,
+   "supplier": "Brennan",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    284.04
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Brennan@(40.5,54.3)"
+  },
+  {
+   "page": 10,
+   "supplier": "Danfoss",
+   "rect": [
+    0.0,
+    284.04,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(40.5,299.3) | + logo Danfoss@(40.5,529.6)"
+  },
+  {
+   "page": 10,
+   "supplier": "Danfoss",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Danfoss@(309.7,54.3) | + logo Danfoss@(309.7,268.4) | + logo Danfoss@(309.4,486.4)"
+  }
+ ]
+}

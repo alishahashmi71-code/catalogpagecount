@@ -1,0 +1,261 @@
+{
+ "meta": {
+  "source_pdf": "DynaQuip_Controls.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "DynaQuip Controls",
+  "printed_folios": [
+   576,
+   654,
+   655,
+   742,
+   743,
+   744,
+   745
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "7 pages, NON-CONTIGUOUS folios. Regions derived by scripts/derive_regions.py, measured by Engine A. Folio 742 is byte-identical to Dixon_Valve__Coupling.pdf p32 and is measured in both runs.",
+  "per_file_note": "Per-file view of the dynaquip run: only the pages that came from DynaQuip_Controls.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for DynaQuip Controls is in suppliers/dynaquip/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Legris",
+   "rect": [
+    0.0,
+    45.0,
+    304.16,
+    284.88
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Legris@(59.4,54.0)"
+  },
+  {
+   "page": 1,
+   "supplier": "Parker",
+   "rect": [
+    0.0,
+    284.88,
+    304.16,
+    488.78
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Parker@(40.5,308.4)"
+  },
+  {
+   "page": 1,
+   "supplier": "DynaQuip",
+   "rect": [
+    0.0,
+    488.78,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(40.8,497.9)"
+  },
+  {
+   "page": 1,
+   "supplier": "DynaQuip",
+   "rect": [
+    304.16,
+    45.0,
+    603.0,
+    488.78
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(309.7,54.0)"
+  },
+  {
+   "page": 2,
+   "supplier": "Parker",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    282.8
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Parker@(40.5,54.0)"
+  },
+  {
+   "page": 2,
+   "supplier": "DynaQuip",
+   "rect": [
+    0.0,
+    282.8,
+    303.75,
+    615.19
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(40.5,291.9)"
+  },
+  {
+   "page": 2,
+   "supplier": "Parker",
+   "rect": [
+    0.0,
+    615.19,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Parker@(40.5,624.3)"
+  },
+  {
+   "page": 2,
+   "supplier": "DynaQuip",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    282.55
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(309.7,54.3)"
+  },
+  {
+   "page": 2,
+   "supplier": "Parker",
+   "rect": [
+    303.75,
+    282.55,
+    603.0,
+    615.19
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Parker@(309.7,291.9)"
+  },
+  {
+   "page": 3,
+   "supplier": "DynaQuip",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(36.0,54.0) | + logo DynaQuip@(36.0,298.3) | + logo DynaQuip@(36.4,494.8)"
+  },
+  {
+   "page": 4,
+   "supplier": "Dixon",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    254.42
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Dixon@(40.5,54.0)"
+  },
+  {
+   "page": 4,
+   "supplier": "Hi-Tech Duravent",
+   "rect": [
+    0.0,
+    254.42,
+    303.75,
+    520.99
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Hi-Tech Duravent@(41.5,262.2)"
+  },
+  {
+   "page": 4,
+   "supplier": "DynaQuip",
+   "rect": [
+    0.0,
+    520.99,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(40.9,528.8)"
+  },
+  {
+   "page": 4,
+   "supplier": "DynaQuip",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(309.7,54.3) | + logo DynaQuip@(309.7,447.2)"
+  },
+  {
+   "page": 5,
+   "supplier": "DynaQuip",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(36.0,54.0)"
+  },
+  {
+   "page": 6,
+   "supplier": "DynaQuip",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(40.4,68.9) | + logo DynaQuip@(40.5,453.4)"
+  },
+  {
+   "page": 7,
+   "supplier": "DynaQuip",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    177.3
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo DynaQuip@(36.0,54.0)"
+  },
+  {
+   "page": 7,
+   "supplier": "Parker",
+   "rect": [
+    0.0,
+    177.3,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Parker@(36.0,186.4)"
+  }
+ ]
+}

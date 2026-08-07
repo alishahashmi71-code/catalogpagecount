@@ -1,0 +1,299 @@
+{
+ "meta": {
+  "source_pdf": "Cross_Manufacturing_Inc.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Cross",
+  "printed_folios": [
+   644,
+   650,
+   651,
+   652,
+   653,
+   663
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Regions derived by scripts/derive_regions.py. Folios 644, 650, 651, 652 and 653 are byte-identical to pages of Brand_Hydraulics.pdf and were already measured BY HAND in the brand_hydraulics run; the deriver reproduced those hand-built rectangles exactly (Brand 1.666, Parker 1.217, house 0.337 to three decimals), which is what validates the deriver. Folio 663 is new to this run. Bands pinned to this edition's confirmed values (header 45.0, footer 746.9) rather than each page's raw rule position (746.9375), so every run in this repo measures on one basis and a page measured in two runs gives identical digits.",
+  "per_file_note": "Per-file view of the cross run: only the pages that came from Cross_Manufacturing_Inc.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Cross is in suppliers/cross/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Cross",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    507.08
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Cross@(40.5,54.0)"
+  },
+  {
+   "page": 1,
+   "supplier": "Brand Hydraulics",
+   "rect": [
+    0.0,
+    507.08,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Brand Hydraulics@(40.5,531.1)"
+  },
+  {
+   "page": 2,
+   "supplier": "Parker",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    537.32
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Parker@(40.5,54.0) | + logo Parker@(40.5,319.1)"
+  },
+  {
+   "page": 2,
+   "supplier": "Brand Hydraulics",
+   "rect": [
+    0.0,
+    537.32,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Brand Hydraulics@(40.4,550.8)"
+  },
+  {
+   "page": 2,
+   "supplier": "Parker",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    271.09
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Parker@(309.7,54.0)"
+  },
+  {
+   "page": 2,
+   "supplier": "Cross",
+   "rect": [
+    303.75,
+    271.09,
+    603.0,
+    537.32
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Cross@(309.7,303.6)"
+  },
+  {
+   "page": 3,
+   "supplier": "Cross",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    222.79
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Cross@(36.0,54.0)"
+  },
+  {
+   "page": 3,
+   "supplier": "Brand Hydraulics",
+   "rect": [
+    0.0,
+    222.79,
+    603.0,
+    410.84
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Brand Hydraulics@(36.0,229.8)"
+  },
+  {
+   "page": 3,
+   "supplier": "Parker",
+   "rect": [
+    0.0,
+    410.84,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Parker@(36.0,417.8)"
+  },
+  {
+   "page": 3,
+   "supplier": "Brand Hydraulics",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    222.79
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Brand Hydraulics@(305.2,53.1)"
+  },
+  {
+   "page": 4,
+   "supplier": "Cross",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    377.54
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Cross@(40.5,54.6)"
+  },
+  {
+   "page": 4,
+   "supplier": "Brand Hydraulics",
+   "rect": [
+    0.0,
+    377.54,
+    603.0,
+    589.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Brand Hydraulics@(40.5,388.5)"
+  },
+  {
+   "page": 4,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    589.9,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Are Your MRO Parts Scattered Everywhere? Do You Frequently Find Obsole"
+  },
+  {
+   "page": 4,
+   "supplier": "Cross",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    377.54
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Cross@(309.7,54.0)"
+  },
+  {
+   "page": 5,
+   "supplier": "Brand Hydraulics",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    275.29
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Brand Hydraulics@(36.0,54.0)"
+  },
+  {
+   "page": 5,
+   "supplier": "Cross",
+   "rect": [
+    0.0,
+    275.29,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Cross@(36.0,289.6) | + logo Cross@(36.0,486.3)"
+  },
+  {
+   "page": 5,
+   "supplier": "Parker",
+   "rect": [
+    299.25,
+    275.29,
+    603.0,
+    588.95
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Parker@(305.2,289.6)"
+  },
+  {
+   "page": 5,
+   "supplier": "Applied (house)",
+   "rect": [
+    299.25,
+    588.95,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Conveniently Located Wherever You Are. The Applied\u00ae network of locally"
+  },
+  {
+   "page": 6,
+   "supplier": "Cross",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    554.76
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Cross@(36.0,54.0)"
+  },
+  {
+   "page": 6,
+   "supplier": "Cross",
+   "rect": [
+    0.0,
+    554.76,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Cross@(36.0,568.2)"
+  },
+  {
+   "page": 6,
+   "supplier": "Cross",
+   "rect": [
+    299.25,
+    554.76,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Cross@(305.2,568.2)"
+  }
+ ]
+}

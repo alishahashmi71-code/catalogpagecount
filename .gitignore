@@ -8,3 +8,4 @@ suppliers/*/pages/
 deliver/
 __pycache__/
 *.pyc
+per_file/*/overlays/

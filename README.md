@@ -12,6 +12,7 @@ scripts/
   derive_regions.py             derive a regions spec from page geometry (multi-page runs)
   catalog_billing_workbook.py   measurement CSV -> 3-sheet .xlsx billing workbook
   subbrand_workbooks.py         one workbook per sub-brand, for every run
+  per_file_workbooks.py         one workbook per source PDF
   mini_xlsx.py                  stdlib-only .xlsx writer (no openpyxl dependency)
 references/
   supplier-registry.md          brand-as-logo'd -> billing entity, + edition geometry
@@ -23,7 +24,16 @@ suppliers/<name>/               one self-contained run per supplier (see below)
   <Name>_page_counts_DRAFT.xlsx the billing workbook (billing ENTITY scope)
   subbrands/<Brand>_...xlsx     one workbook per sub-brand (brand-as-logo'd scope)
   overlays/                     audit overlay PNGs (gitignored - catalog content)
+per_file/<pdf stem>/            one workbook per SOURCE PDF (see below)
 ```
+
+Three scopes, same measured geometry, different grouping:
+
+| Scope | Answers | Where |
+|---|---|---|
+| **Entity** | what to invoice this supplier | `suppliers/<run>/<Name>_page_counts_DRAFT.xlsx` |
+| **Sub-brand** | how one brand of a family performed | `suppliers/<run>/subbrands/<Brand>_...xlsx` |
+| **Per source file** | what is in the extract someone sent | `per_file/<pdf stem>/<stem>_...xlsx` |
 
 Runs are **one supplier at a time**: each supplier's extract is measured on its
 own, from its own PDF, with geometry re-derived from that file. Nothing is
@@ -51,7 +61,23 @@ python3 scripts/catalog_billing_workbook.py <out.csv> <folio_map.json> <billing.
 
 # 4. Sub-brand sheets: one workbook per brand-as-logo'd, for every run
 python3 scripts/subbrand_workbooks.py
+
+# 5. Per-file sheets: one workbook per source PDF (pass the dir holding the PDFs)
+python3 scripts/per_file_workbooks.py <dir with the source PDFs>
 ```
+
+A per-file sheet covers exactly the pages of the PDF it names, re-measured against
+that file. For a single-file run it is the run itself; for a reassembled run
+(Badger Meter's three extracts, Danfoss's four) the regions are split back out per
+file **by page content hash**, not by which file the merged run happened to take
+each folio from — otherwise `Danfoss.pdf`'s own sheet would be missing the two
+folios that the merged run sourced from its siblings.
+
+**Per-file sheets must not be summed either** where two files carry the same page:
+`Danfoss.pdf` shares folio 643 with `Danfoss_Vickers.pdf` and 685 with
+`Danfoss_Weatherhead.pdf`, so the four Danfoss per-file sheets sum to 17.358 for an
+entity total of 15.649 — the 1.709 difference is exactly those two folios. The
+script prints that comparison for every multi-file entity.
 
 Passing `brand` scopes a sheet to one brand **as logo'd** instead of to its billing
 entity — grouping by brand and keeping only the pages that brand appears on. The
