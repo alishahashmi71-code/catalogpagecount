@@ -1,0 +1,192 @@
+{
+ "meta": {
+  "source_pdf": "Essendant_Boardwalk.pdf",
+  "header_h": 45.0,
+  "footer_y": 746.9,
+  "derived_by": "scripts/derive_regions.py",
+  "supplier": "Boardwalk",
+  "printed_folios": [
+   182,
+   183,
+   186
+  ],
+  "catalog": "Applied Industrial Technologies master catalog",
+  "page_size_pt": [
+   603,
+   783
+  ],
+  "basis": "Janitorial/breakroom pages. Regions derived by scripts/derive_regions.py from the page geometry, then measured by Engine A. This run adds NO new folios: 182 and 183 were measured in the essendant_kimberlyclark run and 186 in the essendant_rubbermaid run, and all three reproduce those runs' rectangles exactly, region for region. Its value is confirmation rather than coverage - Boardwalk's 1.189 was previously known only as space found incidentally inside other suppliers' extracts, and this extract independently produces the same figure from a file Boardwalk's own name is on. Every logo mark matched a signature already registered in the earlier Essendant batches. Boardwalk holds several separate regions per page (folio 182: a four-block merged column plus a lower cell; folio 186: a full-width tier plus a column cell) because the same-brand merge rule joins vertically adjacent cells only WITHIN one column - a full-width tier and a half-width cell are not merged. The per-page totals are the sums: 0.487 on 182, 0.104 on 183, 0.599 on 186. Essendant is a distributor, so if it is the billing entity these extracts' subjects roll up to it; that is UNCONFIRMED and reported as a pending family, never merged.",
+  "per_file_note": "Per-file view of the essendant_boardwalk run: only the pages that came from Essendant_Boardwalk.pdf, renumbered to that file's own page numbers and re-measured against it. The entity total for Boardwalk is in suppliers/essendant_boardwalk/."
+ },
+ "regions": [
+  {
+   "page": 1,
+   "supplier": "Rust-Oleum",
+   "rect": [
+    0.0,
+    45.0,
+    303.75,
+    288.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Rust-Oleum@(40.4,54.5)"
+  },
+  {
+   "page": 1,
+   "supplier": "Scott",
+   "rect": [
+    0.0,
+    288.9,
+    303.75,
+    605.91
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Scott@(40.4,307.0)"
+  },
+  {
+   "page": 1,
+   "supplier": "Boardwalk",
+   "rect": [
+    0.0,
+    605.91,
+    303.75,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Boardwalk@(40.6,623.9)"
+  },
+  {
+   "page": 1,
+   "supplier": "Boardwalk",
+   "rect": [
+    303.75,
+    45.0,
+    603.0,
+    590.39
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Boardwalk@(309.4,54.2) | + logo Boardwalk@(309.6,186.9) | + logo Boardwalk@(309.7,321.1) | + logo Boardwalk@(309.9,456.4)"
+  },
+  {
+   "page": 1,
+   "supplier": "Kleenex",
+   "rect": [
+    303.75,
+    590.39,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Kleenex@(310.9,600.0)"
+  },
+  {
+   "page": 2,
+   "supplier": "Boardwalk",
+   "rect": [
+    0.0,
+    45.0,
+    299.25,
+    191.59
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Boardwalk@(36.0,53.9)"
+  },
+  {
+   "page": 2,
+   "supplier": "Scott",
+   "rect": [
+    0.0,
+    191.59,
+    299.25,
+    537.41
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Scott@(36.0,197.7)"
+  },
+  {
+   "page": 2,
+   "supplier": "WypAll",
+   "rect": [
+    0.0,
+    537.41,
+    299.25,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo WypAll@(35.7,543.5)"
+  },
+  {
+   "page": 2,
+   "supplier": "WypAll",
+   "rect": [
+    299.25,
+    45.0,
+    603.0,
+    746.9
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo WypAll@(304.9,54.0) | + logo WypAll@(304.9,322.8) | + logo WypAll@(304.9,542.2)"
+  },
+  {
+   "page": 3,
+   "supplier": "Boardwalk",
+   "rect": [
+    0.0,
+    45.0,
+    603.0,
+    339.85
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Boardwalk@(40.5,54.1) | + logo Boardwalk@(40.5,202.0)"
+  },
+  {
+   "page": 3,
+   "supplier": "Boardwalk",
+   "rect": [
+    0.0,
+    339.85,
+    303.75,
+    588.95
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Boardwalk@(40.5,349.2)"
+  },
+  {
+   "page": 3,
+   "supplier": "Applied (house)",
+   "rect": [
+    0.0,
+    588.95,
+    603.0,
+    746.9
+   ],
+   "billable": false,
+   "section": "",
+   "note": "house box: Enhance Your Operations. Document Your Savings. Improve Your Bottom Li"
+  },
+  {
+   "page": 3,
+   "supplier": "Rubbermaid Commercial",
+   "rect": [
+    303.75,
+    339.85,
+    603.0,
+    588.95
+   ],
+   "billable": true,
+   "section": "",
+   "note": "logo Rubbermaid Commercial@(310.1,349.1)"
+  }
+ ]
+}

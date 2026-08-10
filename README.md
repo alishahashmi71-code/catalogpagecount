@@ -95,7 +95,7 @@ both the Behringer and Danfoss runs; folios 644–653 in both Brand Hydraulics a
 Cross), so a brand appearing in two runs has its shared folios in both sheets.
 `subbrand_workbooks.py` prints the folio-deduplicated cross-run figure, and each
 sheet's stamp names the other runs it must not be added to. Summing the sheets
-naively inflates Parker from 2.084 to 3.301 and Brennan from 5.011 to 5.945.
+naively inflates Parker from 3.635 to 4.852 and Brennan from 5.011 to 5.945.
 
 Always pass `subject` on a per-supplier run. A shared page forces you to measure
 other suppliers too (otherwise the page won't tile), so without a subject the
@@ -226,10 +226,10 @@ does not move when a dependency moves**.
 | Rubbermaid Commercial | `Essendant_Rubbermaid.pdf` | 185, 186 | **0.423** pages, 0 flags — done (regions derived) |
 | Simple Green | `Essendant_Simple_Green.pdf` | 174 | **0.212** pages, 0 flags — done (regions derived) |
 | Kimberly-Clark *(WypAll extract)* | `Essendant_WypAll.pdf` | 183 | **0.896** on this folio (WypAll 0.652 + Scott 0.245), 0 flags. **Already inside the 1.438 above — do not add** |
+| Boardwalk | `Essendant_Boardwalk.pdf` | 182, 183, 186 | **1.189** pages, 0 flags — done (regions derived). Adds no new folios; independently confirms the 1.189 previously found only inside other suppliers' extracts |
 | Precision Brand | *(shares folio 704)* | 704 | 0.209 measured there; no run of its own yet |
 | Reelcraft | *(shares 698, 701)* | 698, 701 | 1.311 measured so far; no run of its own yet |
 | Legris | *(shares folio 576)* | 576 | 0.172 measured there; roll-up to Parker unresolved |
-| Boardwalk | *(shares 182, 183, 186)* | 182, 183, 186 | 1.189 measured so far; no run of its own yet |
 | fantastik, Windex, Ziploc, Drano, OFF!, Raid, Scrubbing Bubbles | *(share the janitorial folios)* | 170–185 | 2.124 combined; all SC Johnson brands, **roll-up unresolved** — no SCJ extract supplied |
 | Master Lock, Rust-Oleum, PIP, Permatex, Roto-Rooter, Concrobium, Loctite, CRC, Pure Bright, Sprayon, Krud Kutter, Mean Green | *(share the janitorial folios)* | 49, 170–186 | each below 0.51; see the Pending table in `references/calibration-history.md` |
 

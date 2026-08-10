@@ -1,0 +1,14 @@
+page,supplier,sq_pts,pct_of_content_page,pct_of_billable,billable,region_coordinates,section,note
+1,Rust-Oleum,74084.62,0.175039,0.175039,yes,"0.0,45.0,303.8,288.9",,"logo Rust-Oleum@(40.4,54.5)"
+1,Scott,96291.79,0.227508,0.227508,yes,"0.0,288.9,303.8,605.9",,"logo Scott@(40.4,307.0)"
+1,Boardwalk,42825.71,0.101184,0.101184,yes,"0.0,605.9,303.8,746.9",,"logo Boardwalk@(40.6,623.9)"
+1,Boardwalk,163207.96,0.38561,0.38561,yes,"303.8,45.0,603.0,590.4",,"logo Boardwalk@(309.4,54.2) | + logo Boardwalk@(309.6,186.9) | + logo Boardwalk@(309.7,321.1) | + logo Boardwalk@(309.9,456.4)"
+1,Kleenex,46835.62,0.110658,0.110658,yes,"303.8,590.4,603.0,746.9",,"logo Kleenex@(310.9,600.0)"
+2,Boardwalk,43867.06,0.103644,0.103644,yes,"0.0,45.0,299.2,191.6",,"logo Boardwalk@(36.0,53.9)"
+2,Scott,103486.63,0.244507,0.244507,yes,"0.0,191.6,299.2,537.4",,"logo Scott@(36.0,197.7)"
+2,WypAll,62689.88,0.148117,0.148117,yes,"0.0,537.4,299.2,746.9",,"logo WypAll@(35.7,543.5)"
+2,WypAll,213202.12,0.503731,0.503731,yes,"299.2,45.0,603.0,746.9",,"logo WypAll@(304.9,54.0) | + logo WypAll@(304.9,322.8) | + logo WypAll@(304.9,542.2)"
+3,Boardwalk,177794.55,0.420074,0.542053,yes,"0.0,45.0,603.0,339.9",,"logo Boardwalk@(40.5,54.1) | + logo Boardwalk@(40.5,202.0)"
+3,Boardwalk,75664.12,0.178771,0.230682,yes,"0.0,339.9,303.8,589.0",,"logo Boardwalk@(40.5,349.2)"
+3,Applied (house),95243.85,0.225032,0.0,no,"0.0,589.0,603.0,746.9",,house box: Enhance Your Operations. Document Your Savings. Improve Your Bottom Li
+3,Rubbermaid Commercial,74543.18,0.176123,0.227264,yes,"303.8,339.9,603.0,589.0",,"logo Rubbermaid Commercial@(310.1,349.1)"

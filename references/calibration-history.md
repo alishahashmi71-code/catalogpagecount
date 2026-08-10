@@ -759,6 +759,33 @@ committed signature table, which is the check that says the recovery was faithfu
 that no delivered figure changed. The signature table's committed copy,
 `references/logo-signatures.json`, is now the table the commands actually take.
 
+### 2026-08-07 — Essendant Boardwalk (a run that adds no pages, and why it still counts)
+
+`Essendant_Boardwalk.pdf`, 3 pages, folios **182, 183, 186**. Not one of them is new:
+182 and 183 were measured in the `essendant_kimberlyclark` run, 186 in
+`essendant_rubbermaid`. **Boardwalk: 1.189 pages**, 0 flags, 0 unresolved cells,
+every page tiling to 1.000, and all three folios reproduce the earlier runs'
+rectangles exactly, region for region.
+
+The value here is not coverage, it is **confirmation of an inferred figure**.
+Boardwalk's 1.189 was previously known only as space found incidentally inside other
+suppliers' extracts — nobody had sent a file with Boardwalk's name on it. Measuring
+the supplier's own extract reproduces the number to the digit. That is the strongest
+check this repo can run on an incidental figure: the geometry was never in doubt, but
+the *attribution* rested on logo detection alone, and a supplier-named extract is
+independent evidence that the marks were read correctly.
+
+Per-page: 0.487 on folio 182, 0.104 on 183, 0.599 on 186. Each is a **sum of separate
+regions**, because Boardwalk holds a full-width tier and a column cell on 186, and a
+four-block merged column plus a lower cell on 182. The same-brand merge rule joins
+vertically adjacent cells only *within one column*, so a full-width tier is never
+merged into a half-width cell below it. Worth restating because a reader counting rows
+sees two or three Boardwalk lines on a single page and may read them as duplicates.
+
+No new logo signatures were needed — every mark was already registered. Across the
+repo there are now **32 shared folios and still exactly one disagreement** (folio 652,
+granularity only, per-supplier areas identical).
+
 ### Pending
 
 No requested extract is outstanding. **25 runs now cover 146 unique printed folios.**

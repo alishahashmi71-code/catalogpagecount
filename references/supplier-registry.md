@@ -48,7 +48,7 @@ invoiced. Kept in sync with `MAP` in `scripts/catalog_billing_workbook.py`.
 | Rubbermaid Commercial | Rubbermaid Commercial | Own logo — "Rubbermaid" + "Commercial Products" lockup, 72×36 | Confirmed from page art (folios 185, 186); own extract `Essendant_Rubbermaid.pdf` |
 | Reckitt Benckiser | Reckitt Benckiser | Own CORPORATE logo, 66×29. **LYSOL is its product line, not a separate mark** — every Lysol section is headed by the Reckitt Benckiser logo, so Lysol space bills to Reckitt Benckiser | Confirmed from page art (folios 170–172, 174); own extract `Essendant_Reckitt_Benckiser_LYSOL.pdf` |
 | Simple Green | Simple Green | Own logo — green wordmark, 55×36 | Confirmed from page art (folio 174); own extract `Essendant_Simple_Green.pdf` |
-| Boardwalk | Boardwalk | Own logo — boxed "BOARDWALK" raster, 96×25 | Confirmed from page art (folios 182, 183, 185, 186) |
+| Boardwalk | Boardwalk | Own logo — boxed "BOARDWALK" raster, 96×25 | Confirmed from page art (folios 182, 183, 185, 186); own extract `Essendant_Boardwalk.pdf` |
 | Rust-Oleum, PIP, Master Lock, Mean Green, Concrobium, Roto-Rooter, Permatex, Krud Kutter, Sprayon, Pure Bright, CRC, Loctite | *(own entities)* | Own logos on the janitorial pages | Confirmed from page art (folios 49, 170–186) |
 | Applied *(own logo heading a product section)* | *(house — not billed)* | Applied owns the catalog; its own branded sections are not supplier space | Confirmed from page art (folio 634 "Filter Cart") |
 | Nycoil | *(own entity — NOT merged)* | Own logo (black letters + red swoosh, 63×20), no Danfoss lockup, appears inside `Danfoss.pdf` | **Roll-up unresolved** — see below |
