@@ -150,7 +150,7 @@ def main():
                     f"{meta.get('basis','')[:300]}")
             out = os.path.join(d, f"{stem(pdf)}_page_counts_DRAFT.xlsx")
             subprocess.run([sys.executable, BUILDER, csv_path,
-                            os.path.join(d, "folio_map.json"), out, "", note, subject],
+                            os.path.join(d, "folio_map.json"), out, "", note, subject, "", pdf],
                            check=True, stdout=subprocess.DEVNULL)
             made.append((os.path.basename(pdf), rd, subject, total, len(fm)))
 

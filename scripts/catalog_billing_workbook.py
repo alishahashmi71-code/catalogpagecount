@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Turn a measurement CSV into a supplier space billing workbook (.xlsx).
 
-    python3 catalog_billing_workbook.py <measure.csv> <pages> <out.xlsx> [ad_pages] [note] [subject] [brand]
+    python3 catalog_billing_workbook.py <measure.csv> <pages> <out.xlsx> \
+            [ad_pages] [note] [subject] [brand] [pdf_path]
 
 <pages> maps each measured PDF page to the number PRINTED on it:
   * an integer offset for a contiguous run (printed = pdf page + offset), or
@@ -18,6 +19,10 @@ Unmapped pages are labelled "~N?" rather than silently mislabelled.
             the page tile. Naming the subject puts its total in the headline and
             files everyone else under "other suppliers on these pages", so the
             all-supplier total can never be misread as the subject's number.
+<pdf_path>  the source PDF measurements.csv was measured against. Used only to read
+            the printed CHAPTER title off each page's own masthead for the
+            "Per-page detail" sheet - never guessed, never keyword-matched. Omit
+            to leave the Chapter column blank (e.g. the source PDF is unavailable).
 
 Every sheet is stamped DRAFT - FOR FINANCE REVIEW - NOT FOR INVOICING. That is
 unconditional: this tool does not finalize supplier charges.
@@ -144,6 +149,31 @@ def load_folio(spec):
     return lambda p: table.get(p)
 
 
+_CHAPTER_CACHE = {}
+
+
+def page_chapters(pdf_path):
+    """1-based PDF page -> the chapter title printed in that page's own masthead.
+
+    Every page in this catalog prints its chapter ("Hydraulic Products",
+    "Janitorial Products", ...) in the header band - the same band
+    derive_regions.py excludes from supplier space. Read directly off the page,
+    never matched against a keyword list, so a run spanning several chapters
+    (Continental's 47 pages cross three) gets the right title per page rather
+    than one guessed for the whole run.
+    """
+    if not pdf_path or not os.path.exists(pdf_path):
+        return {}
+    if pdf_path not in _CHAPTER_CACHE:
+        import fitz  # deferred: this module has no PDF dependency unless pdf_path is passed
+        doc = fitz.open(pdf_path)
+        _CHAPTER_CACHE[pdf_path] = {
+            pg.number + 1: pg.get_text("text", clip=fitz.Rect(0, 0, pg.rect.width, 48)).strip()
+            for pg in doc
+        }
+    return _CHAPTER_CACHE[pdf_path]
+
+
 def stamp(sheet, note, ncols=1):
     sheet.row([DRAFT_STAMP], style=DRAFTS)
     if note:
@@ -151,7 +181,8 @@ def stamp(sheet, note, ncols=1):
     sheet.blank()
 
 
-def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject="", brand=""):
+def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject="", brand="",
+          pdf_path=""):
     """Build a billing workbook.
 
     Normally the sheet is scoped to a billing ENTITY: brands are rolled up through
@@ -163,6 +194,7 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject="", br
     """
     folio_of = load_folio(pages_spec)
     ads = {int(p.strip()) for p in ad_pages.split(",") if p.strip()} if ad_pages else set()
+    chapter_of = page_chapters(pdf_path)
 
     rows = []
     with open(csv_path) as fh:
@@ -173,6 +205,7 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject="", br
                 "pdf_page": pno,
                 "folio": f if f is not None else f"~{pno}?",
                 "folio_sort": f if f is not None else 10 ** 6 + pno,
+                "chapter": chapter_of.get(pno, ""),
                 "brand": r["supplier"],
                 "entity": MAP.get(r["supplier"], r["supplier"]),
                 "sq_pts": float(r["sq_pts"]),
@@ -299,21 +332,21 @@ def build(csv_path, pages_spec, out_xlsx, ad_pages=None, note="", subject="", br
 
     # ---------------- Sheet 2: Per-page detail ----------------------------
     sh2 = wb.add_sheet("Per-page detail")
-    sh2.set_widths([12, 10, 30, 30, 46, 12, 12, 11])
+    sh2.set_widths([12, 34, 10, 30, 30, 46, 12, 12, 11])
     stamp(sh2, note)
-    sh2.row(["Printed page", "PDF page", "Brand (as logo'd)", "Bills to (entity)", "Section",
-             "Share of page", "% of billable", "Billable"], style=HDR)
+    sh2.row(["Printed page", "Chapter", "PDF page", "Brand (as logo'd)", "Bills to (entity)",
+             "Section", "Share of page", "% of billable", "Billable"], style=HDR)
     sh2.freeze(row=len(sh2.rows))
     for r in rows:
         st = None if r["billable"] else HOUSE
         # Always the real billing entity here, even in brand scope, where
         # r["entity"] has been remapped to the brand for grouping purposes.
         # A sub-brand sheet is more useful when it still shows the roll-up.
-        sh2.row([r["folio"], r["pdf_page"], r["brand"], MAP.get(r["brand"], r["brand"]),
-                 r["section"],
+        sh2.row([r["folio"], r["chapter"], r["pdf_page"], r["brand"],
+                 MAP.get(r["brand"], r["brand"]), r["section"],
                  round(r["pct_content"], 3), round(r["pct_billable"], 4) if r["billable"] else "",
                  "yes" if r["billable"] else "no (house)"],
-                styles=[st, st, st, st, st, NUM3, PCT, st])
+                styles=[st, st, st, st, st, st, NUM3, PCT, st])
 
     # ---------------- Sheet 3: Measurements -------------------------------
     sh3 = wb.add_sheet("Measurements")
@@ -346,4 +379,5 @@ if __name__ == "__main__":
           sys.argv[4] if len(sys.argv) > 4 else None,
           sys.argv[5] if len(sys.argv) > 5 else "",
           sys.argv[6] if len(sys.argv) > 6 else "",
-          sys.argv[7] if len(sys.argv) > 7 else "")
+          sys.argv[7] if len(sys.argv) > 7 else "",
+          sys.argv[8] if len(sys.argv) > 8 else "")

@@ -92,6 +92,7 @@ def main():
         csv_path = os.path.join(rd, "measurements.csv")
         folio_path = os.path.join(rd, "folio_map.json")
         meta = json.load(open(os.path.join(rd, "regions.json")))["meta"]
+        pdf_path = os.path.join(rd, meta.get("source_pdf", "").split(" (")[0])
         rows = list(csv.DictReader(open(csv_path)))
         present = sorted({r["supplier"] for r in rows
                           if r["billable"] == "yes" and r["supplier"] in subs})
@@ -126,7 +127,7 @@ def main():
                     f"differs | {meta.get('supplier', run)} run provenance: "
                     f"Engine A PyMuPDF 1.28.0, 0 invariant flags" + cross)
             subprocess.run([sys.executable, BUILDER, csv_path, folio_path, out,
-                            "", note, "", brand], check=True,
+                            "", note, "", brand, pdf_path], check=True,
                            stdout=subprocess.DEVNULL)
             made.append((run, brand, entity_of(brand), share, len(folios)))
 
